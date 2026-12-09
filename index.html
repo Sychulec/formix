@@ -2,351 +2,164 @@
 <html lang="pl" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Formix — Trening i Dieta 100% Natural</title>
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formix — Trening i Dieta</title>
   <script src="https://tailwindcss.com"></script>
   <style>
-    body { background-color: #090d16; color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-    .card { background-color: #111827; border: 1px solid #1f2937; border-radius: 16px; }
-    .btn-primary { background-color: #10b981; color: #052e16; font-weight: 700; border-radius: 12px; transition: all 0.15s; }
-    .btn-primary:active { transform: scale(0.98); background-color: #059669; }
-    .input-dark { background-color: #1f2937; border: 1px solid #374151; color: #f8fafc; border-radius: 10px; padding: 10px 12px; width: 100%; outline: none; }
-    .input-dark:focus { border-color: #10b981; }
-    .tab-active { color: #10b981; }
-    .tab-inactive { color: #6b7280; }
+    body { background: #090d16; color: #f8fafc; font-family: sans-serif; }
+    .card { background: #111827; border: 1px solid #1f2937; border-radius: 16px; }
+    .btn { background: #10b981; color: #052e16; font-weight: 700; border-radius: 12px; cursor: pointer; }
+    .inp { background: #1f2937; border: 1px solid #374151; color: #fff; border-radius: 10px; padding: 10px; width: 100%; }
   </style>
 </head>
-<body class="pb-24 max-w-md mx-auto min-h-screen relative">
+<body class="pb-24 max-w-md mx-auto min-h-screen">
 
-  <!-- EKRAN 1: LOGOWANIE KODEM DOSTĘPU -->
-  <div id="screen-auth" class="hidden min-h-screen flex flex-col justify-center p-6">
-    <div class="text-center mb-8">
-      <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-3xl font-black mb-4">F</div>
-      <h1 class="text-3xl font-extrabold tracking-tight text-white">FORMIX</h1>
-      <p class="text-sm text-gray-400 mt-1">Twój algorytm formy • 100% Natural • Bez ściemy</p>
-    </div>
-
-    <div class="card p-6 space-y-4">
-      <div>
-        <label class="block text-xs uppercase tracking-wider text-gray-400 mb-2">Masz kod dostępu? Wpisz go poniżej:</label>
-        <input id="access-code-input" type="text" placeholder="np. FORMIX2026" class="input-dark text-center font-mono text-lg uppercase tracking-widest" />
-        <p id="auth-error" class="text-xs text-red-400 mt-2 hidden">Nieprawidłowy kod. Użyj FORMIX2026 lub kliknij okres próbny.</p>
-      </div>
-      <button onclick="activateCode()" class="btn-primary w-full py-3.5 text-base">ODBLOKUJ APLIKACJĘ</button>
-      
-      <div class="relative flex py-2 items-center">
-        <div class="flex-grow border-t border-gray-800"></div>
-        <span class="flex-shrink mx-3 text-xs text-gray-500">LUB</span>
-        <div class="flex-grow border-t border-gray-800"></div>
-      </div>
-
-      <button onclick="startTrial()" class="w-full py-3 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-200 font-semibold text-sm border border-gray-700">
-        Testuj za darmo przez 7 dni (bez karty)
-      </button>
-    </div>
-    <p class="text-center text-xs text-gray-500 mt-6">Twoje treningi i pomiary zapisują się bezpiecznie w telefonie.</p>
-  </div>
-
-  <!-- EKRAN 2: ANKIETA STARTOWA (ONBOARDING) -->
-  <div id="screen-onboarding" class="hidden p-5 space-y-5">
-    <div class="pt-2">
-      <div class="flex justify-between items-center text-xs text-emerald-400 font-semibold mb-1">
-        <span>KONFIGURACJA PLANU</span>
-        <span id="step-indicator">Krok 1 z 4</span>
-      </div>
-      <div class="w-full bg-gray-800 h-2 rounded-full overflow-hidden">
-        <div id="onboarding-progress" class="bg-emerald-500 h-full transition-all duration-300" style="width: 25%"></div>
-      </div>
-    </div>
-
-    <!-- KROK 1: PARAMETRY -->
-    <div id="ob-step-1" class="card p-5 space-y-4">
-      <h2 class="text-xl font-bold">1. Twoje parametry</h2>
-      <p class="text-xs text-gray-400">Algorytm dopasuje kalorie oraz tempo regeneracji pod Twój wiek i obwód pasa.</p>
-      
-      <div class="grid grid-cols-2 gap-3">
-        <div>
-          <label class="text-xs text-gray-400">Płeć</label>
-          <select id="ob-gender" class="input-dark mt-1">
-            <option value="male">Mężczyzna</option>
-            <option value="female">Kobieta</option>
-          </select>
-        </div>
-        <div>
-          <label class="text-xs text-gray-400">Wiek (lata)</label>
-          <input id="ob-age" type="number" value="41" class="input-dark mt-1" />
-        </div>
-      </div>
-
-      <div class="grid grid-cols-3 gap-3">
-        <div>
-          <label class="text-xs text-gray-400">Wzrost (cm)</label>
-          <input id="ob-height" type="number" value="180" class="input-dark mt-1" />
-        </div>
-        <div>
-          <label class="text-xs text-gray-400">Waga (kg)</label>
-          <input id="ob-weight" type="number" step="0.1" value="85" class="input-dark mt-1" />
-        </div>
-        <div>
-          <label class="text-xs text-gray-400">Pas (cm)</label>
-          <input id="ob-waist" type="number" value="95" class="input-dark mt-1" />
-        </div>
-      </div>
-
-      <div>
-        <label class="text-xs text-gray-400">Średnia długość snu</label>
-        <select id="ob-sleep" class="input-dark mt-1">
-          <option value="6">Poniżej 6.5 godziny (mało snu)</option>
-          <option value="7" selected>6.5 – 7.5 godziny</option>
-          <option value="8">Powyżej 7.5 godziny</option>
-        </select>
-      </div>
-
-      <div>
-        <label class="text-xs text-gray-400">Tryb pracy w ciągu dnia</label>
-        <select id="ob-work" class="input-dark mt-1">
-          <option value="1.35">Praca siedząca / biurowa</option>
-          <option value="1.5" selected>Praca mieszana / w ruchu</option>
-          <option value="1.65">Ciężka praca fizyczna</option>
-        </select>
-      </div>
-
-      <button onclick="nextObStep(2)" class="btn-primary w-full py-3.5 mt-2">Dalej →</button>
-    </div>
-
-    <!-- KROK 2: CEL I PRIORYTET -->
-    <div id="ob-step-2" class="hidden card p-5 space-y-4">
-      <h2 class="text-xl font-bold">2. Twój główny cel</h2>
-      
-      <div>
-        <label class="text-xs text-gray-400">Co chcesz osiągnąć w najbliższych 8–12 tygodniach?</label>
-        <select id="ob-goal" class="input-dark mt-1">
-          <option value="recomp" selected>Spalić brzuch i zbudować mięśnie (Rekompozycja)</option>
-          <option value="cut">Szybsza redukcja wagi i pasa</option>
-          <option value="bulk">Czysta masa mięśniowa (kontrola pasa)</option>
-        </select>
-      </div>
-
-      <div>
-        <label class="text-xs text-gray-400">Partia priorytetowa (na początek treningu)</label>
-        <select id="ob-priority" class="input-dark mt-1">
-          <option value="arms" selected>Barki i Ręce (szerokość i obwód ramienia)</option>
-          <option value="chest">Klatka piersiowa i Plecy</option>
-          <option value="legs">Nogi i Pośladki</option>
-          <option value="balanced">Równomierny rozwój całości</option>
-        </select>
-      </div>
-
-      <div class="flex gap-3 pt-2">
-        <button onclick="nextObStep(1)" class="w-1/3 py-3 rounded-xl bg-gray-800 text-gray-300 font-semibold">← Wróć</button>
-        <button onclick="nextObStep(3)" class="btn-primary w-2/3 py-3">Dalej →</button>
-      </div>
-    </div>
-
-    <!-- KROK 3: GDZIE ĆWICZYSZ I SPRZĘT -->
-    <div id="ob-step-3" class="hidden card p-5 space-y-4">
-      <h2 class="text-xl font-bold">3. Miejsce i czas treningu</h2>
-
-      <div>
-        <label class="text-xs text-gray-400">Gdzie będziesz trenować? (możesz zmienić w każdej chwili)</label>
-        <select id="ob-place" onchange="toggleHomeEquipmentInfo()" class="input-dark mt-1">
-          <option value="gym" selected>Pełna siłownia (maszyny, wyciągi, wolne ciężary)</option>
-          <option value="home_gear">Domowa siłownia ze sprzętem (hantle, drążek, gumy)</option>
-          <option value="home_body">Trening w domu bez sprzętu</option>
-        </select>
-      </div>
-
-      <div id="home-gear-tip" class="hidden p-3.5 rounded-xl bg-emerald-950/50 border border-emerald-800/60 text-xs text-emerald-200 space-y-1.5">
-        <p class="font-bold text-emerald-400">💡 Podpowiedź sprzętu do domu (bez przepłacania):</p>
-        <p>• <strong>Zestaw minimum (~120 zł):</strong> 3 gumy oporowe (power band) + mata.</p>
-        <p>• <strong>Złoty środek (~380 zł):</strong> Hantle regulowane 2×15–20 kg + drążek rozporowy. Wystarczy na pełny plan Góra/Dół!</p>
-      </div>
-
-      <div class="grid grid-cols-2 gap-3">
-        <div>
-          <label class="text-xs text-gray-400">Dni w tygodniu</label>
-          <select id="ob-days" class="input-dark mt-1">
-            <option value="3" selected>3 dni (Góra / Dół / Góra)</option>
-            <option value="4">4 dni (Góra / Dół ×2)</option>
-          </select>
-        </div>
-        <div>
-          <label class="text-xs text-gray-400">Czas na sesję</label>
-          <select id="ob-duration" class="input-dark mt-1">
-            <option value="60" selected>45–60 min (Standard)</option>
-            <option value="35">30–35 min (Szybki / Superserie)</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="flex gap-3 pt-2">
-        <button onclick="nextObStep(2)" class="w-1/3 py-3 rounded-xl bg-gray-800 text-gray-300 font-semibold">← Wróć</button>
-        <button onclick="nextObStep(4)" class="btn-primary w-2/3 py-3">Dalej →</button>
-      </div>
-    </div>
-
-    <!-- KROK 4: JEDZENIE KTÓRE LUBISZ -->
-    <div id="ob-step-4" class="hidden card p-5 space-y-4">
-      <h2 class="text-xl font-bold">4. Jedzenie bez męczarni</h2>
-      <p class="text-xs text-gray-400">Zaznacz produkty, które lubisz — aplikacja podpowie posiłki tylko z nich.</p>
-
-      <div class="grid grid-cols-2 gap-2 text-sm" id="food-preferences">
-        <label class="flex items-center gap-2 p-2.5 rounded-lg bg-gray-800/80 border border-gray-700"><input type="checkbox" value="Kurczak / Indyk" checked class="accent-emerald-500"> Kurczak / Indyk</label>
-        <label class="flex items-center gap-2 p-2.5 rounded-lg bg-gray-800/80 border border-gray-700"><input type="checkbox" value="Jajka" checked class="accent-emerald-500"> Jajka</label>
-        <label class="flex items-center gap-2 p-2.5 rounded-lg bg-gray-800/80 border border-gray-700"><input type="checkbox" value="Twaróg / Skyr" checked class="accent-emerald-500"> Twaróg / Skyr</label>
-        <label class="flex items-center gap-2 p-2.5 rounded-lg bg-gray-800/80 border border-gray-700"><input type="checkbox" value="Schab / Wołowina" checked class="accent-emerald-500"> Schab / Wołowina</label>
-        <label class="flex items-center gap-2 p-2.5 rounded-lg bg-gray-800/80 border border-gray-700"><input type="checkbox" value="Ziemniaki" checked class="accent-emerald-500"> Ziemniaki</label>
-        <label class="flex items-center gap-2 p-2.5 rounded-lg bg-gray-800/80 border border-gray-700"><input type="checkbox" value="Pieczywo / Bułki" checked class="accent-emerald-500"> Chleb / Bułki</label>
-        <label class="flex items-center gap-2 p-2.5 rounded-lg bg-gray-800/80 border border-gray-700"><input type="checkbox" value="Ryż / Makaron" checked class="accent-emerald-500"> Ryż / Makaron</label>
-        <label class="flex items-center gap-2 p-2.5 rounded-lg bg-gray-800/80 border border-gray-700"><input type="checkbox" value="Ryby / Tuńczyk" class="accent-emerald-500"> Ryby / Tuńczyk</label>
-      </div>
-
-      <div class="flex gap-3 pt-2">
-        <button onclick="nextObStep(3)" class="w-1/3 py-3 rounded-xl bg-gray-800 text-gray-300 font-semibold">← Wróć</button>
-        <button onclick="finishOnboarding()" class="btn-primary w-2/3 py-3.5">OBLICZ MÓJ PLAN ✓</button>
-      </div>
+  <!-- LOGOWANIE KODEM -->
+  <div id="screen-auth" class="hidden min-h-screen flex flex-col justify-center p-6 space-y-4">
+    <h1 class="text-3xl font-black text-center text-emerald-400">FORMIX</h1>
+    <div class="card p-5 space-y-3">
+      <input id="code-inp" type="text" placeholder="Wpisz kod: FORMIX2026" class="inp text-center uppercase" />
+      <button onclick="loginCode()" class="btn w-full py-3">ODBLOKUJ</button>
+      <button onclick="startTrial()" class="w-full py-2.5 bg-gray-800 rounded-xl text-sm">Testuj 7 dni za darmo</button>
     </div>
   </div>
 
-  <!-- EKRAN 3: GŁÓWNA APLIKACJA -->
+  <!-- ANKIETA -->
+  <div id="screen-ob" class="hidden p-4 space-y-4">
+    <div class="card p-4 space-y-3">
+      <h2 class="text-lg font-bold">Konfiguracja Planu Formix</h2>
+      <div class="grid grid-cols-2 gap-2">
+        <div><label class="text-xs text-gray-400">Wiek</label><input id="ob-age" type="number" value="41" class="inp" /></div>
+        <div><label class="text-xs text-gray-400">Waga (kg)</label><input id="ob-weight" type="number" value="85" class="inp" /></div>
+        <div><label class="text-xs text-gray-400">Wzrost (cm)</label><input id="ob-height" type="number" value="180" class="inp" /></div>
+        <div><label class="text-xs text-gray-400">Pas (cm)</label><input id="ob-waist" type="number" value="95" class="inp" /></div>
+      </div>
+      <div>
+        <label class="text-xs text-gray-400">Miejsce treningu</label>
+        <select id="ob-place" class="inp">
+          <option value="gym">Pełna siłownia</option>
+          <option value="home_gear">Dom ze sprzętem (hantle/drążek)</option>
+          <option value="home_body">Dom bez sprzętu</option>
+        </select>
+      </div>
+      <div>
+        <label class="text-xs text-gray-400">Sen (godziny)</label>
+        <input id="ob-sleep" type="number" value="7" class="inp" />
+      </div>
+      <button onclick="saveOb()" class="btn w-full py-3.5">ZAPISZ I OBLICZ PLAN ✓</button>
+    </div>
+  </div>
+
+  <!-- GŁÓWNA APLIKACJA -->
   <div id="app-main" class="hidden">
-    <!-- GÓRNY PASEK -->
-    <header class="px-5 pt-5 pb-3 flex justify-between items-center border-b border-gray-800/80 sticky top-0 bg-[#090d16]/95 backdrop-blur z-20">
+    <header class="p-4 border-b border-gray-800 flex justify-between items-center sticky top-0 bg-[#090d16] z-10">
       <div>
-        <div class="flex items-center gap-2">
-          <span class="font-black text-lg tracking-tight text-white">FORMIX</span>
-          <span id="badge-place" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Siłownia</span>
-        </div>
-        <p id="header-subtitle" class="text-xs text-gray-400">Waga: 85 kg • Pas: 95 cm</p>
+        <span class="font-black text-lg">FORMIX</span>
+        <span id="badge-place" class="ml-2 text-xs bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded">Siłownia</span>
+        <p id="sub-info" class="text-xs text-gray-400">85 kg • Pas 95 cm</p>
       </div>
-      <div class="text-right">
-        <span id="days-left-badge" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-gray-800 text-gray-300 border border-gray-700">Dostęp: 30 dni</span>
-      </div>
+      <button onclick="cyclePlace()" class="text-xs bg-gray-800 px-2.5 py-1.5 rounded-lg text-emerald-400">Zmień tryb</button>
     </header>
 
-    <!-- ZAKŁADKA: START (DASHBOARD) -->
+    <!-- START -->
     <main id="tab-dashboard" class="p-4 space-y-4">
-      <!-- BANER CHECK-IN -->
-      <div onclick="switchTab('checkin')" class="p-3.5 rounded-2xl bg-gradient-to-r from-emerald-950/80 to-gray-900 border border-emerald-500/40 flex justify-between items-center cursor-pointer">
-        <div>
-          <p class="text-xs font-bold text-emerald-400 uppercase">Algorytm Korekt</p>
-          <p class="text-sm font-semibold text-white">Cotygodniowy Check-in (Waga / Pas / Sen)</p>
+      <div class="card p-4 space-y-3">
+        <div class="flex justify-between items-center">
+          <span class="text-xs font-bold text-gray-400">DZISIEJSZA DIETA</span>
+          <button onclick="resetDay()" class="text-xs text-gray-500">Reset</button>
         </div>
-        <span class="text-emerald-400 font-bold text-lg">→</span>
+        <div class="flex justify-between items-center">
+          <div class="text-2xl font-black"><span id="cal-now">0</span> / <span id="cal-max">2300</span> kcal</div>
+          <button onclick="showTab('diet')" class="btn px-3 py-2 text-xs">+ Posiłek</button>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-xs text-center">
+          <div class="bg-gray-900 p-2 rounded">Białko: <b id="p-now">0</b>/<span id="p-max">170</span>g</div>
+          <div class="bg-gray-900 p-2 rounded">Tłuszcz: <b id="f-now">0</b>/<span id="f-max">65</span>g</div>
+          <div class="bg-gray-900 p-2 rounded">Węgle: <b id="c-now">0</b>/<span id="c-max">260</span>g</div>
+        </div>
       </div>
 
-      <!-- KARTA DIETY -->
-      <section class="card p-4 space-y-3">
+      <div class="card p-4 space-y-3">
         <div class="flex justify-between items-center">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-gray-400">Dzisiejsza Dieta</h2>
-          <button onclick="resetTodayMacros()" class="text-[11px] text-gray-500 hover:text-gray-300">Resetuj dzień</button>
-        </div>
-
-        <div class="flex items-center justify-between">
-          <div>
-            <div class="text-2xl font-black text-white"><span id="cal-eaten">0</span> <span class="text-sm font-normal text-gray-400">/ <span id="cal-target">2300</span> kcal</span></div>
-            <p class="text-xs text-emerald-400 mt-0.5">Zostało: <span id="cal-left">2300</span> kcal</p>
-          </div>
-          <button onclick="switchTab('diet')" class="btn-primary px-3.5 py-2 text-xs">+ Dodaj posiłek</button>
-        </div>
-
-        <!-- MAKRO PASKI -->
-        <div class="grid grid-cols-3 gap-2.5 pt-1">
-          <div class="bg-gray-900/90 p-2.5 rounded-xl border border-gray-800">
-            <div class="flex justify-between text-[11px] mb-1"><span class="text-gray-400">Białko</span><span class="font-bold text-white"><span id="p-eaten">0</span>/<span id="p-target">170</span>g</span></div>
-            <div class="w-full bg-gray-800 h-1.5 rounded-full"><div id="p-bar" class="bg-emerald-500 h-1.5 rounded-full" style="width: 0%"></div></div>
-          </div>
-          <div class="bg-gray-900/90 p-2.5 rounded-xl border border-gray-800">
-            <div class="flex justify-between text-[11px] mb-1"><span class="text-gray-400">Tłuszcze</span><span class="font-bold text-white"><span id="f-eaten">0</span>/<span id="f-target">65</span>g</span></div>
-            <div class="w-full bg-gray-800 h-1.5 rounded-full"><div id="f-bar" class="bg-amber-400 h-1.5 rounded-full" style="width: 0%"></div></div>
-          </div>
-          <div class="bg-gray-900/90 p-2.5 rounded-xl border border-gray-800">
-            <div class="flex justify-between text-[11px] mb-1"><span class="text-gray-400">Węgle</span><span class="font-bold text-white"><span id="c-eaten">0</span>/<span id="c-target">260</span>g</span></div>
-            <div class="w-full bg-gray-800 h-1.5 rounded-full"><div id="c-bar" class="bg-sky-400 h-1.5 rounded-full" style="width: 0%"></div></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- KARTA DZISIEJSZEGO TRENINGU -->
-      <section class="card p-4 space-y-3">
-        <div class="flex justify-between items-center">
-          <div>
-            <h2 class="text-xs font-bold uppercase tracking-wider text-gray-400">Plan Treningowy</h2>
-            <p id="dash-workout-title" class="text-base font-bold text-white mt-0.5">GÓRA A (Priorytet: Ręce i Barki)</p>
-          </div>
-          <select id="workout-selector" onchange="changeWorkoutDay()" class="bg-gray-800 text-xs text-white px-2.5 py-1.5 rounded-lg border border-gray-700 outline-none">
+          <span id="w-title" class="font-bold">Dzień 1: GÓRA A</span>
+          <select id="w-select" onchange="changeDay()" class="bg-gray-800 text-xs p-1.5 rounded">
             <option value="0">Dzień 1: Góra A</option>
-            <option value="1">Dzień 2: Nogi + Brzuch</option>
+            <option value="1">Dzień 2: Nogi</option>
             <option value="2">Dzień 3: Góra B</option>
           </select>
         </div>
+        <button onclick="showTab('workout')" class="btn w-full py-3.5 text-sm">▶ ROZPOCZNIJ TRENING</button>
+      </div>
 
-        <div id="dash-exercise-preview" class="space-y-2 text-xs text-gray-300"></div>
-
-        <button onclick="switchTab('workout')" class="btn-primary w-full py-3.5 text-sm flex items-center justify-center gap-2">
-          <span>▶ ROZPOCZNIJ TRENING (ZAPISZ CIĘŻARY)</span>
-        </button>
-      </section>
-
-      <!-- KARTA KROKÓW I SNU -->
-      <section class="grid grid-cols-2 gap-3">
-        <div class="card p-3.5">
-          <div class="flex justify-between items-center mb-1">
-            <span class="text-[11px] font-bold text-gray-400 uppercase">Kroki dziś</span>
-            <button onclick="addSteps(1000)" class="text-[11px] bg-gray-800 px-2 py-0.5 rounded text-emerald-400 font-bold">+1000</button>
-          </div>
-          <div class="text-xl font-black text-white"><span id="steps-today">0</span> <span class="text-xs font-normal text-gray-400">/ <span id="steps-target">8500</span></span></div>
-        </div>
-        <div class="card p-3.5">
-          <span class="text-[11px] font-bold text-gray-400 uppercase block mb-1">Ostatni sen</span>
-          <div class="text-xl font-black text-white"><span id="sleep-display">7.0</span> h</div>
-          <p id="sleep-tip" class="text-[10px] text-emerald-400 mt-0.5">Dobra regeneracja</p>
-        </div>
-      </section>
-
-      <!-- PRZEŁĄCZNIK MIEJSCA TRENINGU -->
-      <div class="card p-3.5 flex justify-between items-center">
+      <div class="card p-4 flex justify-between items-center">
         <div>
-          <p class="text-xs font-semibold text-white">Ćwiczysz dziś w innym miejscu?</p>
-          <p class="text-[11px] text-gray-400">Przełącz błyskawicznie tryb Siłownia ↔ Dom</p>
+          <span class="text-xs text-gray-400 block">Kroki dziś</span>
+          <span class="text-xl font-bold"><span id="steps-now">0</span> / 8500</span>
         </div>
-        <button onclick="cycleTrainingPlace()" class="px-3 py-2 rounded-xl bg-gray-800 border border-gray-700 text-xs font-bold text-emerald-400">Zmień tryb</button>
+        <button onclick="addSteps()" class="bg-gray-800 px-3 py-2 rounded-lg text-emerald-400 text-xs font-bold">+1000 kroków</button>
       </div>
     </main>
 
-    <!-- ZAKŁADKA: AKTYWNY TRENING -->
+    <!-- TRENING -->
     <main id="tab-workout" class="hidden p-4 space-y-4">
-      <!-- STOPER PRZERWY -->
-      <div class="card p-3.5 sticky top-16 z-10 bg-gray-900/95 backdrop-blur border-emerald-500/40 flex justify-between items-center">
+      <div class="card p-3 sticky top-14 bg-gray-900 border-emerald-500/40 flex justify-between items-center z-10">
         <div>
-          <span class="text-[10px] font-bold uppercase text-emerald-400 block">Stoper przerwy (Dźwięk + Wibracja)</span>
-          <span id="rest-timer-display" class="text-2xl font-mono font-black text-white">00:00</span>
+          <span class="text-[10px] text-emerald-400 block">STOPER PRZERWY</span>
+          <span id="timer-txt" class="text-2xl font-mono font-bold">00:00</span>
         </div>
         <div class="flex gap-2">
-          <button onclick="startRestTimer(90)" class="px-3 py-2 rounded-lg bg-gray-800 text-xs font-bold text-white border border-gray-700">90s</button>
-          <button onclick="startRestTimer(180)" class="px-3 py-2 rounded-lg bg-emerald-600/20 text-xs font-bold text-emerald-400 border border-emerald-500/40">3m</button>
-          <button onclick="stopRestTimer()" class="px-2.5 py-2 rounded-lg bg-gray-800 text-xs text-gray-400">✕</button>
+          <button onclick="startTimer(90)" class="bg-gray-800 px-3 py-1.5 rounded text-xs">90s</button>
+          <button onclick="startTimer(180)" class="bg-emerald-600/30 text-emerald-400 px-3 py-1.5 rounded text-xs">3m</button>
+          <button onclick="stopTimer()" class="bg-gray-800 px-2 py-1.5 rounded text-xs">✕</button>
         </div>
       </div>
-
-      <div class="flex justify-between items-center">
-        <h2 id="active-workout-title" class="text-lg font-extrabold text-white">GÓRA A</h2>
-        <span class="text-xs text-gray-400">Zostaw 1–2 powt. w zapasie</span>
-      </div>
-
-      <div id="workout-exercises-list" class="space-y-3"></div>
-
-      <button onclick="finishWorkoutSession()" class="btn-primary w-full py-4 text-base">ZAKOŃCZ I ZAPISZ TRENING ✓</button>
+      <div id="ex-list" class="space-y-3"></div>
+      <button onclick="finishWorkout()" class="btn w-full py-3.5">ZAKOŃCZ TRENING ✓</button>
     </main>
 
-    <!-- ZAKŁADKA: DIETA -->
+    <!-- DIETA -->
     <main id="tab-diet" class="hidden p-4 space-y-4">
       <div class="card p-4 space-y-3">
-        <h2 class="text-base font-bold text-white">Szybkie dodawanie posiłku</h2>
-        <div class="grid grid-cols-2 gap-2.5">
-          <div>
-            <label class="text-[11px] text-gray-400">Białko (g)</label>
-            <input id="add-p" type="number" placeholder="np. 40" class="input-dark mt-1" />
-          </div>
-          <div>
+        <h2 class="font-bold">Dodaj makro posiłku</h2>
+        <div class="grid grid-cols-3 gap-2">
+          <input id="in-p" type="number" placeholder="Białko (g)" class="inp" />
+          <input id="in-f" type="number" placeholder="Tłuszcz (g)" class="inp" />
+          <input id="in-c" type="number" placeholder="Węgle (g)" class="inp" />
+        </div>
+        <button onclick="addMacro()" class="btn w-full py-3">+ Dodaj do dnia</button>
+      </div>
+      <div class="card p-4 space-y-2 text-xs">
+        <p class="font-bold text-emerald-400">Szybkie zestawy (kliknij, aby dodać):</p>
+        <button onclick="quickMeal(35,20,50)" class="w-full text-left p-2.5 bg-gray-900 rounded-lg">🍳 Jajecznica (4 jajka) + 2 bułki (B:35 T:20 W:50)</button>
+        <button onclick="quickMeal(46,8,55)" class="w-full text-left p-2.5 bg-gray-900 rounded-lg">🍗 Pierś z kurczaka 200g + ziemniaki (B:46 T:8 W:55)</button>
+        <button onclick="quickMeal(45,10,55)" class="w-full text-left p-2.5 bg-gray-900 rounded-lg">🧀 Twaróg 200g + skyr + banan (B:45 T:10 W:55)</button>
+      </div>
+    </main>
+
+    <!-- KOREKTA -->
+    <main id="tab-checkin" class="hidden p-4 space-y-4">
+      <div class="card p-4 space-y-3">
+        <h2 class="font-bold">Cotygodniowy Check-in</h2>
+        <div class="grid grid-cols-3 gap-2">
+          <div><label class="text-xs text-gray-400">Waga</label><input id="ci-w" type="number" step="0.1" class="inp" /></div>
+          <div><label class="text-xs text-gray-400">Pas</label><input id="ci-waist" type="number" class="inp" /></div>
+          <div><label class="text-xs text-gray-400">Sen (h)</label><input id="ci-sleep" type="number" class="inp" /></div>
+        </div>
+        <button onclick="runCheckin()" class="btn w-full py-3">PRZELICZ PLAN</button>
+        <div id="ci-msg" class="hidden p-3 bg-emerald-950/60 border border-emerald-500/40 rounded-xl text-xs"></div>
+      </div>
+      <button onclick="resetOb()" class="w-full py-2.5 bg-gray-800 rounded-xl text-xs text-red-400">Wypełnij ankietę od nowa</button>
+    </main>
+
+    <!-- NAWIGACJA -->
+    <nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-[#0f172a] border-t border-gray-800 grid grid-cols-4 py-2.5 text-xs text-center z-20">
+      <button onclick="showTab('dashboard')" id="nav-dashboard" class="text-emerald-400 font-bold">🏠<br>Start</button>
+      <button onclick="showTab('workout')" id="nav-workout" class="text-gray-400">🏋️<br>Trening</button>
+      <button onclick="showTab('diet')" id="nav-diet" class="text-gray-400">🥩<br>Dieta</button>
+      <button onclick="showTab('checkin')" id="nav-checkin" class="text-gray-400">📈<br>Korekta</button>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
