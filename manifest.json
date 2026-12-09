@@ -1,0 +1,15 @@
+{
+  "name": "FORMIX — Twój Algorytm Formy",
+  "short_name": "FORMIX",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#05070b",
+  "theme_color": "#76ff03",
+  "icons": [
+    {
+      "src": "tlo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
