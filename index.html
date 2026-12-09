@@ -1,220 +1,163 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FORMIX — Twój Algorytm Formy</title>
+<link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#05070b">
-<title>FORMIX | Trener 1 na 1</title>
 <style>
-:root{--bg:#05070b;--panel:#10151d;--panel2:#151d27;--green:#84ff00;--muted:#91a0ad;--line:#26313d;--white:#f4f8f1}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.45 Inter,system-ui,Arial,sans-serif}
-body:before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 50% 0%,#18300d 0,transparent 48%);pointer-events:none;z-index:-1}
-.app{max-width:480px;min-height:100vh;margin:auto;padding:18px 16px 100px}
-header{display:flex;align-items:center;justify-content:space-between;margin:5px 0 22px}
-.logo{font-size:25px;font-weight:950;letter-spacing:3px;color:var(--green);text-shadow:0 0 18px #84ff0055}
-.tag{font-size:10px;color:var(--muted);letter-spacing:2px}
-h1{font-size:27px;line-height:1.12;margin:8px 0 7px}h2{font-size:19px;margin:0 0 12px}h3{font-size:16px;margin:0 0 7px}
-p{color:var(--muted);margin:5px 0 12px}.muted{color:var(--muted)}.small{font-size:12px}
-.card{background:linear-gradient(145deg,#151d27ee,#0c1118ee);border:1px solid var(--line);border-radius:19px;padding:16px;margin:13px 0;box-shadow:0 10px 30px #0005}
-.hero{padding:21px;border-color:#41651d;background:linear-gradient(135deg,#17230f,#0d141b 70%)}
-button,.btn{border:0;border-radius:12px;background:var(--green);color:#101509;font-weight:850;padding:13px 16px;font-size:14px;cursor:pointer}
-button.secondary{background:#202a35;color:var(--white);border:1px solid var(--line)}
-button.ghost{background:transparent;color:var(--green);border:1px solid #4d7026}
-button:disabled{opacity:.4;cursor:not-allowed}
-.row{display:flex;gap:10px;align-items:center}.between{justify-content:space-between}.grow{flex:1}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:#0b1118;border:1px solid var(--line);padding:12px;border-radius:14px}.stat b{display:block;font-size:21px;color:var(--green)}
-label{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px}
-input,select,textarea{width:100%;background:#080d13;color:var(--white);border:1px solid #34414e;border-radius:11px;padding:12px;font:inherit;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--green)}
-.check{display:flex;align-items:center;gap:9px;color:var(--white);font-size:13px}.check input{width:19px;height:19px;accent-color:var(--green)}
-.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);display:grid;grid-template-columns:repeat(4,1fr);background:#090e15f5;border-top:1px solid var(--line);padding:9px 7px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(16px);z-index:5}
-.nav button{background:transparent;color:var(--muted);padding:8px 3px;font-size:11px}.nav button.active{color:var(--green)}
-.page{display:none}.page.active{display:block}
-.exercise{border:1px solid var(--line);border-radius:14px;padding:13px;margin:10px 0;background:#0a1017}
-.setrow{display:grid;grid-template-columns:34px 1fr 1fr 42px;gap:7px;align-items:center;margin-top:8px}
-.setrow input{padding:9px 6px;text-align:center;min-width:0}.setnum{color:var(--green);font-weight:900;text-align:center}
-.pill{font-size:11px;color:var(--green);border:1px solid #466a21;border-radius:30px;padding:4px 8px}
-.timer{font-size:42px;font-weight:900;text-align:center;color:var(--green);font-variant-numeric:tabular-nums;margin:10px}
-.progress{height:7px;background:#26313d;border-radius:9px;overflow:hidden}.progress span{display:block;height:100%;background:var(--green);width:0}
-.item{padding:11px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
-.hidden{display:none!important}.notice{font-size:12px;color:#c1d0dc;background:#111b24;padding:10px;border-radius:10px}
-@media(min-width:520px){.app{padding-top:25px}}
+*{box-sizing:border-box;font-family:'Segoe UI',Roboto,sans-serif}
+html,body{margin:0;padding:0;min-height:100vh;background:#05070b;color:#f8fafc}
+.bg-fixed{position:fixed;inset:0;background:#05070b url('Formix_%20Si%C5%82a%20w%20neonowej%20po%C5%9Bwiacie.png') center top/100% auto no-repeat;z-index:0}
+.bg-tint{position:fixed;inset:0;background:linear-gradient(180deg,rgba(5,7,11,0.05) 0%,rgba(5,7,11,0.45) 55%,rgba(5,7,11,0.85) 100%);z-index:1}
+.wrap{position:relative;z-index:2;max-width:410px;margin:0 auto;padding:190px 14px 95px}
+.box{background:rgba(12,16,23,0.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(118,255,3,0.28);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 10px 30px rgba(0,0,0,0.7)}
+.btn{background:linear-gradient(135deg,#84ff00 0%,#4caf50 100%);color:#041a08;border:none;border-radius:12px;padding:14px;width:100%;font-weight:900;font-size:14px;letter-spacing:0.8px;text-transform:uppercase;cursor:pointer}
+.btn2{background:rgba(255,255,255,0.07);color:#e2e8f0;border:1px solid rgba(118,255,3,0.3);border-radius:12px;padding:11px;cursor:pointer;font-weight:600}
+input,select{background:rgba(8,11,16,0.9);color:#fff;border:1px solid rgba(118,255,3,0.35);border-radius:10px;padding:11px;width:100%;margin-top:4px;font-size:15px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;align-items:center}
+.nav{position:fixed;bottom:0;left:0;right:0;max-width:440px;margin:0 auto;background:rgba(8,10,15,0.95);border-top:1px solid rgba(118,255,3,0.28);display:grid;grid-template-columns:1fr 1fr 1fr 1fr;padding:12px 0;z-index:20;backdrop-filter:blur(10px)}
+.nav button{background:none;border:none;color:#64748b;font-weight:700;font-size:12px;text-transform:uppercase;cursor:pointer}
+.nav .on{color:#84ff00}
+.row{display:flex;justify-content:space-between;align-items:center}
+.grn{color:#84ff00}.sub{color:#94a3b8;font-size:12px}
 </style>
 </head>
 <body>
-<div class="app">
-<header><div><div class="logo">FORMIX</div><div class="tag">TRENER 1 NA 1</div></div><span class="pill" id="status">GOTOWY</span></header>
-
-<section id="onboarding" class="page">
- <div class="hero card"><span class="pill">TWÓJ TRENING. TWOJE TEMPO.</span><h1>Zbuduj swój plan.</h1><p>FORMIX dopasuje plan do Twojego doświadczenia, sprzętu i dostępnego czasu.</p></div>
- <div class="card">
-  <h2>Krótka ankieta</h2>
-  <label>Jakie masz doświadczenie?</label><select id="level"><option value="beginner">Początkujący</option><option value="intermediate">Średniozaawansowany</option><option value="advanced">Zaawansowany</option></select>
-  <label>Gdzie trenujesz?</label><select id="place"><option value="gym">Siłownia</option><option value="home">W domu</option><option value="body">Masa własnego ciała</option></select>
-  <label>Ile dni w tygodniu możesz trenować?</label><select id="days"><option>2</option><option selected>3</option><option>4</option><option>5</option></select>
-  <label>Ile minut zwykle masz?</label><select id="duration"><option>30</option><option selected>45</option><option>60</option><option>75</option><option>90</option></select>
-  <label>Na czym najbardziej Ci zależy?</label><select id="goal"><option value="strength">Nauka techniki i siła</option><option value="fitness">Sprawność i kondycja</option><option value="general">Ogólna sprawność</option></select>
-  <label>Ograniczenia, urazy lub ćwiczenia, których unikasz</label><textarea id="limits" rows="2" placeholder="Np. ćwiczenia nad głowę, dyskomfort kolana..."></textarea>
-  <p class="notice">Plan jest punktem startowym. Jeśli coś powoduje ból lub nie czujesz się pewnie z techniką, przerwij ćwiczenie i poproś o pomoc trenera.</p>
-  <button style="width:100%;margin-top:12px" onclick="createPlan()">UTWÓRZ MÓJ PLAN</button>
- </div>
-</section>
-
-<section id="dashboard" class="page">
- <div class="hero card"><span class="pill">PANEL GŁÓWNY</span><h1>Trening zaczyna się tutaj.</h1><p id="welcome">Twój plan jest gotowy.</p><button onclick="startWorkout()">ROZPOCZNIJ TRENING</button></div>
- <div class="grid">
-  <div class="stat"><span class="small muted">Treningi zapisane</span><b id="sessionsCount">0</b></div>
-  <div class="stat"><span class="small muted">Serii zapisanych</span><b id="setsCount">0</b></div>
- </div>
- <div class="card"><h2>Najbliższy trening</h2><div id="nextWorkout" class="muted">Utwórz plan, aby zobaczyć szczegóły.</div></div>
- <div class="card"><h2>Wskazówka FORMIX</h2><p id="coachTip">Najważniejsza jest regularność, dobra technika i regeneracja.</p></div>
-</section>
-
-<section id="workout" class="page">
- <div class="row between"><div><span class="pill">TRYB TRENINGU</span><h1 id="workoutTitle">Trening</h1></div><button class="secondary" onclick="stopWorkout()">ZAKOŃCZ</button></div>
- <div class="card">
-  <div class="row between"><span class="muted small" id="exercisePosition">Ćwiczenie 1</span><span class="pill" id="exercisePlan">3 serie</span></div>
-  <div class="progress"><span id="workProgress"></span></div>
-  <h2 id="exerciseName" style="margin-top:14px">Ćwiczenie</h2><p id="exerciseInfo"></p>
-  <div id="setsArea"></div>
-  <div class="notice" id="coachNote">Zapisz serię po jej wykonaniu.</div>
-  <div class="row" style="margin-top:12px"><button class="secondary grow" onclick="previousExercise()">WSTECZ</button><button class="grow" onclick="nextExercise()">DALEJ</button></div>
- </div>
- <div class="card">
-  <h3>Przerwa</h3><div class="timer" id="timer">01:30</div>
-  <div class="row"><button class="secondary grow" onclick="timerStart()">START / WZNÓW</button><button class="ghost grow" onclick="timerReset()">RESET</button></div>
- </div>
-</section>
-<section id="history" class="page">
- <h1>Historia</h1><p>Twoje zapisane treningi i wyniki serii.</p>
- <div class="card" id="historyList">Brak zapisanych treningów.</div>
- <div class="card"><h2>Progres ćwiczeń</h2><div id="progressList" class="muted">Po treningu zobaczysz tu podsumowanie.</div></div>
-</section>
-
-<section id="profile" class="page">
- <h1>Twój profil</h1>
- <div class="card"><h2>Ustawienia planu</h2><div id="profileDetails" class="muted">Najpierw wypełnij ankietę.</div><button class="secondary" style="margin-top:12px;width:100%" onclick="showPage('onboarding')">EDYTUJ ANKIETĘ</button></div>
- <div class="card"><h2>Dane aplikacji</h2><p class="small">Dane zapisują się lokalnie w tej przeglądarce na tym urządzeniu.</p><button class="ghost" onclick="exportData()">EKSPORTUJ DANE</button> <button class="secondary" onclick="clearData()">WYCZYŚĆ DANE</button></div>
-</section>
+<div class="bg-fixed"></div>
+<div class="bg-tint"></div>
+<div class="wrap">
+<div id="p1" style="padding-top:40px;text-align:center">
+  <div class="box">
+    <div style="font-size:11px;letter-spacing:2.5px;color:#84ff00;margin-bottom:6px;font-weight:700">100% NATURAL • BEZ ŚCIEMY</div>
+    <p style="color:#e2e8f0;font-size:13px;margin:0 0 14px">Twój osobisty algorytm treningu i diety</p>
+    <input id="cin" value="FORMIX2026" style="text-align:center;letter-spacing:2px;font-weight:700;margin-bottom:12px">
+    <button type="button" class="btn" onclick="openOb()">ODBLOKUJ SWÓJ PLAN</button>
+    <button type="button" class="btn2" style="width:100%;margin-top:10px;font-size:13px" onclick="openOb()">Rozpocznij 7-dniowy test za 0 zł</button>
+  </div>
+  <div class="box" style="text-align:center">
+    <div style="font-size:11px;letter-spacing:2px;color:#84ff00;margin-bottom:6px;font-weight:700">NASZ MANIFEST • BEZ FILTRÓW</div>
+    <p style="font-size:12px;color:#cbd5e1;line-height:1.5;margin:0">„Nie potrzebujesz cudownych spalaczy ani przerobionych zdjęć. Potrzebujesz planu, który pilnuje Twojego snu, obwodu pasa i ciężaru.”</p>
+  </div>
 </div>
-<nav class="nav">
-<button id="nav-dashboard" class="active" onclick="showPage('dashboard')">⌂<br>Start</button>
-<button id="nav-workout" onclick="startWorkout()">＋<br>Trening</button>
-<button id="nav-history" onclick="showPage('history')">▤<br>Historia</button>
-<button id="nav-profile" onclick="showPage('profile')">◉<br>Profil</button>
-</nav>
+<div id="p2" class="box" style="display:none;margin-top:40px">
+  <div style="font-size:11px;letter-spacing:2px;color:#84ff00;text-align:center;font-weight:700">KROK 1 • PERSONALIZACJA</div>
+  <h2 style="text-align:center;margin:6px 0 14px">Wybierz profil</h2>
+  <div class="g2" style="margin-bottom:12px">
+    <button type="button" id="btn-f" class="btn2" onclick="setG('female')">♀ ONA</button>
+    <button type="button" id="btn-m" class="btn2" style="border-color:#84ff00;color:#84ff00" onclick="setG('male')">♂ ON</button>
+  </div>
+  <div class="g2">
+    <div><span class="sub">Wiek</span><input id="iw" type="number" value="41"></div>
+    <div><span class="sub">Waga (kg)</span><input id="im" type="number" value="85"></div>
+    <div><span class="sub">Wzrost (cm)</span><input id="ih" type="number" value="180"></div>
+    <div><span class="sub">Pas (cm)</span><input id="ip" type="number" value="95"></div>
+  </div>
+  <div style="margin-top:10px"><span class="sub">Gdzie ćwiczysz?</span>
+    <select id="imj"><option value="gym">Pełna siłownia</option><option value="home">Dom ze sprzętem (hantle/drążek)</option><option value="body">Dom bez sprzętu</option></select>
+  </div>
+  <div style="margin-top:10px"><span class="sub">Średni sen (godz.)</span><input id="is" type="number" value="7"></div>
+  <button type="button" class="btn" style="margin-top:16px" onclick="saveP()">STWÓRZ MÓJ ALGORYTM</button>
+</div>
+
+<div id="p3" style="display:none">
+  <div class="box row" style="padding:12px 16px">
+    <div><b class="grn" style="font-size:20px;letter-spacing:2px">FORMIX</b> <span id="t-m" style="font-size:11px;background:rgba(132,255,0,0.15);color:#84ff00;padding:3px 8px;border-radius:6px"></span><div id="t-i" class="sub" style="margin-top:2px"></div></div>
+    <button type="button" class="btn2" style="font-size:12px;padding:8px 12px" onclick="chgM()">Zmień tryb</button>
+  </div>
+
+  <div id="v-dash">
+    <div class="box">
+      <div class="row"><span class="sub" style="letter-spacing:1px">BILANS DNIA</span><button type="button" class="btn2" style="padding:4px 8px;font-size:11px" onclick="rstF()">Reset</button></div>
+      <div class="row" style="margin:10px 0"><b style="font-size:22px"><span id="kn">0</span> / <span id="km">2300</span> <span class="grn" style="font-size:14px">kcal</span></b><button type="button" class="btn" style="width:auto;padding:9px 14px;font-size:12px" onclick="tab('diet')">+ Posiłek</button></div>
+      <div class="g3" style="text-align:center;font-size:12px">
+        <div class="btn2">B: <b id="pn" class="grn">0</b>/<span id="pm">170</span>g</div>
+        <div class="btn2">T: <b id="fn" class="grn">0</b>/<span id="fm">65</span>g</div>
+        <div class="btn2">W: <b id="cn" class="grn">0</b>/<span id="cm">260</span>g</div>
+      </div>
+    </div>
+    <div class="box">
+      <div class="row" style="margin-bottom:10px"><b id="wn">Dzień 1: GÓRA A</b>
+        <select id="wd" style="width:auto;margin:0;padding:6px 10px;font-size:12px" onchange="setD()"><option value="0">Dzień 1: Góra A</option><option value="1">Dzień 2: Nogi</option><option value="2">Dzień 3: Góra B</option></select>
+      </div>
+      <button type="button" class="btn" onclick="tab('work')">▶ ROZPOCZNIJ TRENING</button>
+    </div>
+    <div class="box row">
+      <div><span class="sub">Aktywność (Kroki)</span><div style="font-size:20px;font-weight:700"><span id="sn">0</span> <span class="sub">/ 8500</span></div></div>
+      <button type="button" class="btn2" style="color:#84ff00" onclick="addS()">+1000 kroków</button>
+    </div>
+  </div>
+  <div id="v-work" style="display:none">
+    <div class="box row" style="position:sticky;top:8px;z-index:10">
+      <div><span class="sub">STOPER PRZERWY</span><div id="tm" class="grn" style="font-size:24px;font-weight:800">00:00</div></div>
+      <div style="display:flex;gap:6px"><button type="button" class="btn2" onclick="stT(90)">90s</button><button type="button" class="btn2" onclick="stT(180)">3m</button><button type="button" class="btn2" onclick="spT()">X</button></div>
+    </div>
+    <div id="exl"></div>
+    <button type="button" class="btn" onclick="endW()">ZAKOŃCZ I ZAPISZ TRENING ✓</button>
+  </div>
+
+  <div id="v-diet" style="display:none">
+    <div class="box">
+      <b class="grn">Dodaj makro posiłku</b>
+      <div class="g3" style="margin:8px 0"><input id="ap" type="number" placeholder="Białko"><input id="af" type="number" placeholder="Tłuszcz"><input id="ac" type="number" placeholder="Węgle"></div>
+      <button type="button" class="btn" onclick="addF()">+ Dodaj do bilansu</button>
+    </div>
+    <div class="box">
+      <b class="grn" style="font-size:13px">Ulubione zestawy (kliknij, aby dodać):</b>
+      <button type="button" class="btn2" style="width:100%;text-align:left;margin-top:8px;font-size:12px" onclick="qF(35,20,50)">🍳 Jajecznica (4 jajka) + 2 bułki (B:35 T:20 W:50)</button>
+      <button type="button" class="btn2" style="width:100%;text-align:left;margin-top:8px;font-size:12px" onclick="qF(46,8,55)">🍗 Pierś z kurczaka 200g + ziemniaki (B:46 T:8 W:55)</button>
+      <button type="button" class="btn2" style="width:100%;text-align:left;margin-top:8px;font-size:12px" onclick="qF(45,10,55)">🧀 Twaróg 200g + skyr + banan (B:45 T:10 W:55)</button>
+    </div>
+  </div>
+
+  <div id="v-check" style="display:none">
+    <div class="box">
+      <b class="grn">Cotygodniowy Check-in Algorytmu</b>
+      <div class="g3" style="margin:8px 0">
+        <div><span class="sub">Waga</span><input id="cw" type="number" step="0.1"></div>
+        <div><span class="sub">Pas</span><input id="cp" type="number"></div>
+        <div><span class="sub">Sen (h)</span><input id="cs" type="number"></div>
+      </div>
+      <button type="button" class="btn" onclick="chk()">PRZELICZ MÓJ PLAN</button>
+      <div id="cout" style="display:none;margin-top:10px;padding:12px;background:rgba(132,255,0,0.15);border:1px solid #84ff00;border-radius:10px;font-size:13px"></div>
+    </div>
+    <button type="button" class="btn2" style="width:100%;color:#f87171" onclick="openOb()">Zmień ankietę od nowa</button>
+  </div>
+
+  <div class="nav">
+    <button type="button" id="nd" class="on" onclick="tab('dash')">Start</button>
+    <button type="button" id="nw" onclick="tab('work')">Trening</button>
+    <button type="button" id="ni" onclick="tab('diet')">Dieta</button>
+    <button type="button" id="nc" onclick="tab('check')">Korekta</button>
+  </div>
+</div>
+</div>
+
 <script>
-const $=id=>document.getElementById(id);
-const defaults={
- profile:null,plan:[],history:[],active:null,exerciseIndex:0,rest:90,
- lastResults:{}
-};
-let data=loadData(),timerHandle=null,remaining=90;
-function loadData(){try{return {...defaults,...JSON.parse(localStorage.getItem('formix_v1')||'{}')}}catch(e){return {...defaults}}}
-function save(){localStorage.setItem('formix_v1',JSON.stringify(data));renderDashboard()}
-function showPage(name){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- $(name).classList.add('active');
- document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
- if($('nav-'+name))$('nav-'+name).classList.add('active');
- if(name==='history')renderHistory();if(name==='profile')renderProfile();
-}
-function createPlan(){
- data.profile={level:$('level').value,place:$('place').value,days:+$('days').value,duration:+$('duration').value,goal:$('goal').value,limits:$('limits').value};
- data.plan=buildPlan(data.profile);data.history=data.history||[];save();showPage('dashboard');
-}
-function buildPlan(p){
- const gym=[
- [{name:'Wyciskanie na maszynie',sets:3,reps:'8–12',rest:90,info:'Prowadź ruch spokojnie i bez bólu.'},{name:'Wiosłowanie siedząc',sets:3,reps:'8–12',rest:90,info:'Kontroluj ruch, nie szarp ciężarem.'},{name:'Wyciskanie hantli siedząc',sets:2,reps:'8–12',rest:90,info:'Dobierz wygodny zakres ruchu.'},{name:'Ściąganie drążka',sets:3,reps:'8–12',rest:90,info:'Nie odchylaj mocno tułowia.'}],
- [{name:'Przysiad do ławki',sets:3,reps:'8–10',rest:90,info:'Zakres ruchu dopasuj do komfortu.'},{name:'Uginanie nóg na maszynie',sets:3,reps:'10–12',rest:75,info:'Wykonuj ruch płynnie.'},{name:'Most biodrowy',sets:3,reps:'10–12',rest:75,info:'Nie przeprostowuj pleców.'}],
- [{name:'Wiosłowanie na maszynie',sets:3,reps:'8–12',rest:90,info:'Kontroluj opuszczanie.'},{name:'Wyciskanie na skosie',sets:3,reps:'8–12',rest:90,info:'Ustaw stabilnie stopy.'},{name:'Face pull',sets:2,reps:'12–15',rest:60,info:'Lekki opór i spokojna technika.'},{name:'Uginanie ramion',sets:2,reps:'10–12',rest:60,info:'Bez bujania tułowiem.'}]
- ];
- const home=[
- [{name:'Pompki przy podwyższeniu',sets:3,reps:'6–12',rest:75,info:'Wybierz wysokość, przy której utrzymasz technikę.'},{name:'Wiosłowanie gumą',sets:3,reps:'10–15',rest:75,info:'Ściągaj łopatki bez szarpania.'},{name:'Wyciskanie gumy nad głowę',sets:2,reps:'8–12',rest:75,info:'Tylko w bezbolesnym zakresie.'}],
- [{name:'Przysiad do krzesła',sets:3,reps:'8–12',rest:75,info:'Kontroluj zejście.'},{name:'Most biodrowy',sets:3,reps:'10–15',rest:60,info:'Zatrzymaj ruch na chwilę u góry.'},{name:'Wspięcia na palce',sets:2,reps:'10–15',rest:60,info:'Trzymaj równowagę.'}],
- [{name:'Pompki przy podwyższeniu',sets:3,reps:'6–12',rest:75,info:'Zachowaj stabilny tułów.'},{name:'Wiosłowanie gumą',sets:3,reps:'10–15',rest:75,info:'Kontroluj powrót.'},{name:'Dead bug',sets:2,reps:'8–10 na stronę',rest:60,info:'Nie odrywaj odcinka lędźwiowego.'}]
- ];
- const body=[
- [{name:'Pompki przy ścianie lub podwyższeniu',sets:3,reps:'6–12',rest:75,info:'Dobierz łatwy wariant.'},{name:'Wiosłowanie ręcznikiem*',sets:2,reps:'8–12',rest:75,info:'Wybierz bezpieczny wariant z nadzorem; bez mocowania do drzwi.'},{name:'Deska na kolanach',sets:2,reps:'15–25 s',rest:60,info:'Oddychaj swobodnie.'}],
- [{name:'Przysiad do krzesła',sets:3,reps:'8–12',rest:75,info:'Ruch spokojny i kontrolowany.'},{name:'Most biodrowy',sets:3,reps:'10–15',rest:60,info:'Nie wyginaj nadmiernie pleców.'}],
- [{name:'Pompki przy podwyższeniu',sets:3,reps:'6–12',rest:75,info:'Zachowaj komfortowy wariant.'},{name:'Bird dog',sets:2,reps:'8–10 na stronę',rest:60,info:'Poruszaj się powoli.'},{name:'Deska na kolanach',sets:2,reps:'15–25 s',rest:60,info:'Przerwij, gdy tracisz stabilność.'}]
- ];
- let base=p.place==='gym'?gym:p.place==='home'?home:body;
- let count=Math.min(p.days,base.length);return base.slice(0,count).map((arr,i)=>arr.map(x=>({...x})));
-}
-function renderDashboard(){
- $('sessionsCount').textContent=(data.history||[]).length;
- $('setsCount').textContent=(data.history||[]).reduce((n,s)=>n+s.sets.length,0);
- $('welcome').textContent=data.profile?'Plan gotowy. Masz '+data.profile.days+' dni treningowe w tygodniu.':'Wypełnij ankietę, aby utworzyć plan.';
- $('nextWorkout').textContent=data.plan.length?'Dzień '+((data.history.length%data.plan.length)+1)+' · '+data.plan[data.history.length%data.plan.length].map(x=>x.name).slice(0,2).join(', '):'Najpierw wypełnij ankietę.';
- $('coachTip').textContent=data.history.length?'Ostatni trening zapisany. Daj sobie czas na regenerację.':'Zacznij spokojnie. Dobra technika jest ważniejsza niż ciężar.';
-}
-function startWorkout(){
- if(!data.plan.length){showPage('onboarding');return}
- data.active={date:new Date().toISOString(),day:data.history.length%data.plan.length,sets:[]};
- data.exerciseIndex=0;showPage('workout');renderExercise();
-}
-function renderExercise(){
- const arr=data.plan[data.active.day],ex=arr[data.exerciseIndex];if(!ex){finishWorkout();return}
- $('workoutTitle').textContent='Dzień '+(data.active.day+1);
- $('exercisePosition').textContent='Ćwiczenie '+(data.exerciseIndex+1)+' z '+arr.length;
- $('exercisePlan').textContent=ex.sets+' serie · '+ex.reps+' powt.';
- $('exerciseName').textContent=ex.name;$('exerciseInfo').textContent=ex.info;
- $('workProgress').style.width=(data.exerciseIndex/arr.length*100)+'%';
- $('setsArea').innerHTML='';
- for(let i=1;i<=ex.sets;i++){
-  const prior=data.lastResults[ex.name]?.[i-1]||{};
-  const row=document.createElement('div');row.className='setrow';
-  row.innerHTML='<span class="setnum">'+i+'</span><input type="number" min="0" step="0.5" placeholder="kg" aria-label="Obciążenie serii '+i+'" value="'+(prior.weight??'')+'" id="w'+i+'"><input type="number" min="0" step="1" placeholder="powt." aria-label="Powtórzenia serii '+i+'" id="r'+i+'"><button class="ghost" id="s'+i+'" onclick="saveSet('+i+')">✓</button>';
-  $('setsArea').appendChild(row);
-  if(data.active.sets.some(s=>s.exercise===ex.name&&s.set===i)){$('s'+i).textContent='OK';$('s'+i).disabled=true}
- }
- $('coachNote').textContent='Wpisz wynik po serii i naciśnij ✓. Obciążenie jest opcjonalne, jeśli ćwiczenie go nie używa.';
-}
-  function saveSet(i){
- const ex=data.plan[data.active.day][data.exerciseIndex],w=$('w'+i).value,r=$('r'+i).value;
- if(!r){alert('Wpisz liczbę powtórzeń lub czas.');return}
- data.active.sets.push({exercise:ex.name,set:i,weight:w===''?null:+w,reps:r,date:new Date().toISOString()});
- data.lastResults[ex.name]=data.lastResults[ex.name]||[];data.lastResults[ex.name][i-1]={weight:w===''?null:+w,reps:r};
- $('s'+i).textContent='OK';$('s'+i).disabled=true;save();remaining=ex.rest;timerReset();timerStart();
- $('coachNote').textContent='Seria zapisana. Odpocznij i przygotuj się do następnej.';
-}
-function nextExercise(){
- const arr=data.plan[data.active.day],ex=arr[data.exerciseIndex];
- const done=data.active.sets.filter(s=>s.exercise===ex.name).length;
- if(done<ex.sets){if(!confirm('Nie wszystkie serie są zapisane. Przejść dalej?'))return}
- data.exerciseIndex++;renderExercise();
-}
-function previousExercise(){if(data.exerciseIndex>0){data.exerciseIndex--;renderExercise()}}
-function finishWorkout(){
- clearInterval(timerHandle);timerHandle=null;
- data.history.unshift({date:new Date().toISOString(),day:data.active.day,sets:data.active.sets});
- const total=data.active.sets.length;data.active=null;save();showPage('dashboard');
- alert('Trening zapisany. Zapisane serie: '+total+'. Sprawdź historię i daj sobie czas na regenerację.');
-}
-function stopWorkout(){if(confirm('Zakończyć i zapisać dotychczasowe serie?'))finishWorkout()}
-function timerStart(){
- if(timerHandle)return;
- timerHandle=setInterval(()=>{remaining=Math.max(0,remaining-1);renderTimer();if(remaining===0){clearInterval(timerHandle);timerHandle=null; $('status').textContent='PRZERWA KONIEC'}},1000);
-}
-function timerReset(){clearInterval(timerHandle);timerHandle=null;remaining=90;renderTimer();$('status').textContent='GOTOWY'}
-function renderTimer(){$('timer').textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0')}
-function renderHistory(){
- if(!data.history.length){$('historyList').textContent='Brak zapisanych treningów.';$('progressList').textContent='Po treningu zobaczysz tu podsumowanie.';return}
- $('historyList').innerHTML=data.history.map((s,i)=>'<div class="item"><b>Trening '+(data.history.length-i)+'</b><div class="small muted">'+new Date(s.date).toLocaleString('pl-PL')+' · dzień '+(s.day+1)+' · '+s.sets.length+' serii</div>'+s.sets.map(x=>'<div class="small">'+x.exercise+' · seria '+x.set+': '+(x.weight===null?'bez obciążenia':x.weight+' kg')+' × '+x.reps+'</div>').join('')+'</div>').join('');
- const names=[...new Set(data.history.flatMap(s=>s.sets.map(x=>x.exercise)))];
- $('progressList').innerHTML=names.map(n=>{let rows=data.history.flatMap(s=>s.sets.filter(x=>x.exercise===n));let last=rows[0];return '<div class="item"><b>'+n+'</b><div class="small muted">Ostatni zapis: '+(last.weight===null?'bez obciążenia':last.weight+' kg')+' × '+last.reps+'</div><div class="small muted">FORMIX analizuje trend. Zmiana obciążenia wymaga dobrej techniki i komfortu.</div></div>'}).join('');
-}
-function renderProfile(){
- $('profileDetails').innerHTML=data.profile?'<div class="item">Poziom: '+data.profile.level+'</div><div class="item">Miejsce: '+data.profile.place+'</div><div class="item">Dni: '+data.profile.days+'</div><div class="item">Czas: '+data.profile.duration+' min</div><div class="item">Cel: '+data.profile.goal+'</div><div class="item">Uwagi: '+(data.profile.limits||'brak')+'</div>':'Brak profilu.';
-}
-function exportData(){
- const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='formix-dane.json';a.click();URL.revokeObjectURL(url);
-}
-function clearData(){if(confirm('Usunąć cały profil, plan i historię z tego urządzenia?')){localStorage.removeItem('formix_v1');data={...defaults};location.reload()}}
-if(data.profile){$('onboarding').classList.remove('active');showPage('dashboard')}else showPage('onboarding');
-renderDashboard();renderTimer();
+var PL={gym:[{n:"Dzień 1: GÓRA A",e:[["g1","Modlitewnik EZ","3x8-10",25],["g2","Podciąganie / Drążek","4x6-10",55],["g3","Wyciskanie hantli skos","4x8-10",24],["g4","Wiosłowanie sztangą","3x8-10",60],["g5","Wznosy bokiem","4x12-15",10],["g6","Face Pull + Triceps","3x12-15",20]]},{n:"Dzień 2: NOGI",e:[["g7","Przysiad sztanga","4x6-10",80],["g8","RDL sztanga","3x8-10",70],["g9","Bułgary","3x8-12",14],["g10","Hip Thrust","3x8-12",90]]},{n:"Dzień 3: GÓRA B",e:[["g11","Prostowanie nad głową","3x10-12",22],["g12","Ławka pozioma","4x6-8",75],["g13","Wiosłowanie siedząc","4x8-12",55],["g14","OHP","3x6-10",42.5],["g15","Dipy + Wznosy bokiem","3x10-15",12]]}],home:[{n:"Góra A (Dom)",e:[["h1","Uginanie hantlami","3x8-12",12],["h2","Drążek / Guma","4x6-12",0],["h3","Wyciskanie hantli","4x8-12",18],["h4","Wiosłowanie hantlem","3x10-12",20]]},{n:"Nogi (Dom)",e:[["h5","Bułgary hantlami","4x8-12",12],["h6","RDL hantlami","4x10-12",18],["h7","Goblet + Plank","3x12-15",20]]},{n:"Góra B (Dom)",e:[["h8","Wyciskanie nad głowę","4x8-12",14],["h9","Pompki podwyższenie","4x10-15",0],["h10","Wiosło + Młotki","4x10-15",16]]}],body:[{n:"Góra (Bez sprzętu)",e:[["b1","Pompki klasyczne","4x8-15",0],["b2","Wiosłowanie pod stołem","4x8-12",0],["b3","Pike + Dipy krzesło","3x8-15",0]]},{n:"Nogi (Bez sprzętu)",e:[["b4","Bułgary kanapa","4x10-15",0],["b5","Mostek jednonóż","3x12-15",0]]},{n:"Góra B (Bez sprzętu)",e:[["b6","Pompki diamentowe","4x6-12",0],["b7","Pompki szerokie + Plank","3x10-15",0]]}]};
+var d={g:"male",w:41,m:85,h:180,p:95,s:7,mj:"gym",k:2300,bp:170,tf:65,wc:260,pn:0,fn:0,cn:0,st:0,dy:0,lg:{}};
+try{var s=localStorage.getItem("fx_neon");if(s){d=JSON.parse(s);showApp()}}catch(e){}
+function sv(){try{localStorage.setItem("fx_neon",JSON.stringify(d))}catch(e){}}
+function setG(x){d.g=x;document.getElementById("btn-m").style.borderColor=(x==="male")?"#84ff00":"rgba(118,255,3,0.3)";document.getElementById("btn-f").style.borderColor=(x==="female")?"#84ff00":"rgba(118,255,3,0.3)"}
+function openOb(){document.getElementById("p1").style.display="none";document.getElementById("p2").style.display="block";document.getElementById("p3").style.display="none"}
+function showApp(){document.getElementById("p1").style.display="none";document.getElementById("p2").style.display="none";document.getElementById("p3").style.display="block";drw()}
+function saveP(){d.w=+document.getElementById("iw").value||41;d.m=+document.getElementById("im").value||85;d.h=+document.getElementById("ih").value||180;d.p=+document.getElementById("ip").value||95;d.mj=document.getElementById("imj").value;d.s=+document.getElementById("is").value||7;var base=(d.g==="male")?5:-161;var td=Math.round(((10*d.m)+(6.25*d.h)-(5*d.w)+base)*1.45);d.bp=Math.round(d.m*2);d.tf=Math.round(d.m*0.8);d.k=td-350;d.wc=Math.max(100,Math.round((d.k-(d.bp*4+d.tf*9))/4));sv();showApp()}
+function drw(){var mp={gym:"Siłownia",home:"Dom+Sprzęt",body:"Dom"};document.getElementById("t-m").innerText=mp[d.mj];document.getElementById("t-i").innerText=d.m+"kg • Pas "+d.p+"cm";document.getElementById("kn").innerText=d.pn*4+d.fn*9+d.cn*4;document.getElementById("km").innerText=d.k;document.getElementById("pn").innerText=d.pn;document.getElementById("pm").innerText=d.bp;document.getElementById("fn").innerText=d.fn;document.getElementById("fm").innerText=d.tf;document.getElementById("cn").innerText=d.cn;document.getElementById("cm").innerText=d.wc;document.getElementById("sn").innerText=d.st;document.getElementById("wd").value=d.dy;document.getElementById("cw").value=d.m;document.getElementById("cp").value=d.p;document.getElementById("cs").value=d.s;var pl=PL[d.mj][d.dy]||PL.gym[0];document.getElementById("wn").innerText=pl.n;var h="";for(var i=0;i<pl.e.length;i++){var x=pl.e[i],w=(d.lg[x[0]]!==undefined)?d.lg[x[0]]:x[3];h+='<div class="box"><div class="row" style="margin-bottom:8px"><b>'+x[1]+'</b><span class="grn">'+x[2]+'</span></div>';for(var s=1;s<=3;s++){h+='<div class="g4" style="margin-top:6px"><span class="sub">S'+s+'</span><input type="number" step="0.5" value="'+w+'" onchange="uw(\''+x[0]+'\',this.value)"><input type="number" placeholder="powt"><input type="checkbox" onchange="if(this.checked)stT(120)" style="width:22px;height:22px"></div>'}h+='</div>'}document.getElementById("exl").innerHTML=h}
+function uw(i,v){d.lg[i]=+v||0;sv()}
+function setD(){d.dy=+document.getElementById("wd").value;sv();drw()}
+function endW(){alert("Trening zapisany!");d.dy=(d.dy+1)%3;sv();drw();tab("dash")}
+function chgM(){var a=["gym","home","body"];d.mj=a[(a.indexOf(d.mj)+1)%3];sv();drw()}
+function addS(){d.st+=1000;sv();drw()}
+function rstF(){d.pn=0;d.fn=0;d.cn=0;sv();drw()}
+function addF(){d.pn+=+document.getElementById("ap").value||0;d.fn+=+document.getElementById("af").value||0;d.cn+=+document.getElementById("ac").value||0;sv();drw();tab("dash")}
+function qF(p,f,c){d.pn+=p;d.fn+=f;d.cn+=c;sv();drw();tab("dash")}
+function chk(){var nw=+document.getElementById("cw").value,np=+document.getElementById("cp").value,ns=+document.getElementById("cs").value,o=document.getElementById("cout");o.style.display="block";if(ns<6.5)o.innerText="Krótki sen (<6.5h). Nie ucinamy kalorii — śpij dłużej!";else if(np<d.p)o.innerText="Pas spada! Zostawiamy "+d.k+" kcal.";else{d.k-=150;d.wc-=37;o.innerText="Zastój: obniżam o -150 kcal (do "+d.k+" kcal)."}d.m=nw;d.p=np;d.s=ns;sv();drw()}
+var ti=null;function stT(s){clearInterval(ti);var r=s;ti=setInterval(function(){r--;var m=Math.floor(r/60),sc=r%60;document.getElementById("tm").innerText=(m<10?"0":"")+m+":"+(sc<10?"0":"")+sc;if(r<=0){clearInterval(ti);document.getElementById("tm").innerText="KONIEC!"}},1000)}
+function spT(){clearInterval(ti);document.getElementById("tm").innerText="00:00"}
+function tab(t){var a=["dash","work","diet","check"],b=["nd","nw","ni","nc"];for(var i=0;i<4;i++){document.getElementById("v-"+a[i]).style.display=(a[i]===t)?"block":"none";document.getElementById(b[i]).className=(a[i]===t)?"on":""}}
 </script>
 </body>
 </html>
