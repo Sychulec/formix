@@ -100,18 +100,70 @@ input,select{background:rgba(8,11,16,0.9);color:#fff;border:1px solid rgba(118,2
   </div>
 
   <div id="v-diet" style="display:none">
-    <div class="box">
-      <b class="grn">Dodaj makro posiłku</b>
-      <div class="g3" style="margin:8px 0"><input id="ap" type="number" placeholder="Białko"><input id="af" type="number" placeholder="Tłuszcz"><input id="ac" type="number" placeholder="Węgle"></div>
-      <button type="button" class="btn" onclick="addF()">+ Dodaj do bilansu</button>
+<div id="v-diet" style="display:none">
+  <div class="box" style="display:flex;gap:6px;padding:8px">
+    <button type="button" id="dt1" class="btn" style="padding:8px;font-size:11px" onclick="dTab(1)">1. Wpisz + Asystent</button>
+    <button type="button" id="dt2" class="btn2" style="padding:8px;font-size:11px;flex:1" onclick="dTab(2)">2. Gotowy Jadłospis</button>
+    <button type="button" id="dt3" class="btn2" style="padding:8px;font-size:11px;flex:1" onclick="dTab(3)">3. Przelicznik</button>
+  </div>
+
+  <div id="dv1">
+    <div class="box" style="border-color:#84ff00;background:rgba(132,255,0,0.07)">
+      <b class="grn">Mądry Asystent Dnia i Suplementów</b>
+      <div id="d-advice" style="font-size:12px;line-height:1.45;margin-top:6px;color:#e2e8f0"></div>
     </div>
     <div class="box">
-      <b class="grn" style="font-size:13px">Ulubione zestawy (kliknij, aby dodać):</b>
-      <button type="button" class="btn2" style="width:100%;text-align:left;margin-top:8px;font-size:12px" onclick="qF(35,20,50)">🍳 Jajecznica (4 jajka) + 2 bułki (B:35 T:20 W:50)</button>
-      <button type="button" class="btn2" style="width:100%;text-align:left;margin-top:8px;font-size:12px" onclick="qF(46,8,55)">🍗 Pierś z kurczaka 200g + ziemniaki (B:46 T:8 W:55)</button>
-      <button type="button" class="btn2" style="width:100%;text-align:left;margin-top:8px;font-size:12px" onclick="qF(45,10,55)">🧀 Twaróg 200g + skyr + banan (B:45 T:10 W:55)</button>
+      <b class="grn">Kliknij, co zjadłeś (szybkie produkty)</b>
+      <div class="g2" style="margin-top:8px">
+        <button type="button" class="btn2" style="font-size:12px;padding:10px" onclick="qF(28,20,2,'4 jajka')">+ 4 jajka (300 kcal)</button>
+        <button type="button" class="btn2" style="font-size:12px;padding:10px" onclick="qF(54,3,0,'250g piersi z kurczaka')">+ 250g piersi (245 kcal)</button>
+        <button type="button" class="btn2" style="font-size:12px;padding:10px" onclick="qF(107,6,0,'500g piersi z kurczaka')">+ 500g piersi (495 kcal)</button>
+        <button type="button" class="btn2" style="font-size:12px;padding:10px" onclick="qF(7,1,78,'100g ryżu / kaszy')">+ 100g ryżu (350 kcal)</button>
+        <button type="button" class="btn2" style="font-size:12px;padding:10px" onclick="qF(18,0,6,'Skyr naturalny')">+ Skyr 150g (96 kcal)</button>
+        <button type="button" class="btn2" style="font-size:12px;padding:10px" onclick="qF(24,2,3,'Odżywka białkowa')">+ Białko WPC (126 kcal)</button>
+      </div>
+      <div style="margin-top:10px;border-top:1px solid #1e293b;padding-top:10px">
+        <span class="sub">Lub wpisz własne makro (g):</span>
+        <div class="g3" style="margin:6px 0">
+          <input id="ap" type="number" placeholder="Białko (g)">
+          <input id="af" type="number" placeholder="Tłuszcz (g)">
+          <input id="ac" type="number" placeholder="Węgle (g)">
+        </div>
+        <button type="button" class="btn" onclick="addF()">+ Dodaj do bilansu dnia</button>
+      </div>
+    </div>
+    <div class="box">
+      <div class="row"><b class="grn">Zegar Dnia i Suplementów</b><span class="sub">Start: <input id="wake" type="time" value="07:00" onchange="updClock()" style="width:auto;padding:2px 6px;font-size:12px"></span></div>
+      <div id="d-clock" style="margin-top:8px;font-size:12px;line-height:1.6;color:#cbd5e1"></div>
     </div>
   </div>
+
+  <div id="dv2" style="display:none">
+    <div class="box">
+      <div class="row"><b class="grn">Gotowy Jadłospis pod Twój cel</b><button type="button" class="btn2" style="width:auto;padding:5px 10px;font-size:11px" onclick="nextMenu()">Inny zestaw</button></div>
+      <div id="d-menu" style="margin-top:8px"></div>
+    </div>
+  </div>
+
+  <div id="dv3" style="display:none">
+    <div class="box">
+      <b class="grn">Przelicznik Zamienników (1:1)</b>
+      <div class="sub" style="margin:6px 0">Wybierz produkt i wpisz gramy, a zobaczysz dokładne zamienniki:</div>
+      <div class="g2" style="margin-bottom:8px">
+        <select id="sw-item" onchange="calcSwap()">
+          <option value="p_chick">Pierś z kurczaka (g)</option>
+          <option value="p_egg">Jajka (sztuki)</option>
+          <option value="c_rice">Ryż / Makaron / Kasza (g)</option>
+          <option value="c_pot">Ziemniaki surowe (g)</option>
+          <option value="f_oil">Oliwa z oliwek / Masło (g)</option>
+        </select>
+        <input id="sw-val" type="number" value="200" oninput="calcSwap()">
+      </div>
+      <div id="sw-out" style="background:#09090b;padding:10px;border-radius:8px;font-size:12px;line-height:1.6;color:#e2e8f0"></div>
+    </div>
+  </div>
+</div>
+
 
   <div id="v-check" style="display:none">
     <div class="box">
@@ -242,7 +294,7 @@ function drw(){
     var w=(d.lg[id]!==undefined)?d.lg[id]:dfW;
     var sets=parseInt(sc.split("x")[0])||3;
     var tip=(d.pr&&d.pr[id])?d.pr[id]:"Cel na dziś: zrób dolną granicę zakresu ("+sc+") z 1-2 powtórzeniami zapasu.";
-    var yt="https://youtube.com"+encodeURIComponent(nm.split("(")[0]+" technika");
+        var yt="https://youtube.com"+encodeURIComponent(nm.split("(")[0]+" technika");
     h+='<div class="box"><div class="row" style="margin-bottom:4px"><b>'+nm+'</b><span class="grn">'+sc+'</span></div>';
     h+='<div style="font-size:12px;color:#84ff00;margin-bottom:6px"><b>Asystent:</b> '+tip+'</div>';
     h+='<details style="margin-bottom:8px;font-size:12px;color:#cbd5e1"><summary style="cursor:pointer;color:#93c5fd">Pokaż technikę (3 kroki) i wideo</summary><div style="margin-top:6px;line-height:1.45;background:#09090b;padding:8px;border-radius:8px">• '+t1+'<br>• '+t2+'<br>• <span style="color:#fca5a5">'+t3+'</span><br><a href="'+yt+'" target="_blank" style="display:inline-block;margin-top:6px;color:#84ff00;font-weight:bold">▶ Zobacz pokaz ruchu na YouTube</a></div></details>';
@@ -255,6 +307,7 @@ function drw(){
     h+='</div>';
   }
   document.getElementById("exl").innerHTML=h;
+  updDietUI();
 }
 function uw(i,v){d.lg[i]=+v||0;sv()}
 function ur(k,v){if(!d.rp)d.rp={};d.rp[k]=v;sv()}
@@ -265,22 +318,13 @@ function endW(){
   var list=getPlanList(),p=list[d.dy];
   if(!d.pr)d.pr={};
   for(var i=0;i<p.e.length;i++){
-    var x=p.e[i];
-    var id=x[0],sc=x[2],dfW=x[3];
+    var x=p.e[i],id=x[0],sc=x[2],dfW=x[3];
     var sp=sc.split("x"),sets=parseInt(sp[0])||3,rng=sp[1]||"8-10",parts=rng.split("-"),mx=parseInt(parts[1]||parts[0])||10;
     var allMax=true,minR=999,anyR=false;
-    for(var s=1;s<=sets;s++){
-      var r=+(d.rp[id+"_"+s]||0);
-      if(r>0){anyR=true;if(r<minR)minR=r;}
-      if(r<mx)allMax=false;
-    }
+    for(var s=1;s<=sets;s++){var r=+(d.rp[id+"_"+s]||0);if(r>0){anyR=true;if(r<minR)minR=r;}if(r<mx)allMax=false;}
     var curW=(d.lg[id]!==undefined)?+d.lg[id]:dfW;
-    if(allMax&&curW>0){
-      var nw=curW+2.5;d.lg[id]=nw;
-      d.pr[id]="Brawo! Osiągnąłeś "+mx+" powt. w "+sets+" seriach! Podniosłem ciężar do "+nw+" kg — celuj w "+(parseInt(parts[0])||8)+" powt.";
-    }else if(anyR){
-      d.pr[id]="Ostatnio zrobiłeś min. "+minR+" powt. przy "+curW+" kg. Spróbuj dziś dołożyć +1 powtórzenie!";
-    }
+    if(allMax&&curW>0){var nw=curW+2.5;d.lg[id]=nw;d.pr[id]="Brawo! Osiągnąłeś "+mx+" powt. w "+sets+" seriach! Podniosłem ciężar do "+nw+" kg — celuj w "+(parseInt(parts[0])||8)+" powt.";}
+    else if(anyR){d.pr[id]="Ostatnio zrobiłeś min. "+minR+" powt. przy "+curW+" kg. Spróbuj dziś dołożyć +1 powtórzenie!";}
   }
   alert("Trening zapisany! Asystent przeliczył Twoje cele na kolejną sesję.");
   d.ck={};d.dy=(d.dy+1)%list.length;sv();drw();tab("dash");
@@ -288,8 +332,47 @@ function endW(){
 function chgM(){var a=["gym","home","body"];d.mj=a[(a.indexOf(d.mj)+1)%3];d.dy=0;sv();drw()}
 function addS(){d.st+=1000;sv();drw()}
 function rstF(){d.pn=0;d.fn=0;d.cn=0;sv();drw()}
-function addF(){d.pn+=+document.getElementById("ap").value||0;d.fn+=+document.getElementById("af").value||0;d.cn+=+document.getElementById("ac").value||0;sv();drw();tab("dash")}
-function qF(p,f,c){d.pn+=p;d.fn+=f;d.cn+=c;sv();drw();tab("dash")}
+function addF(){d.pn+=+document.getElementById("ap").value||0;d.fn+=+document.getElementById("af").value||0;d.cn+=+document.getElementById("ac").value||0;sv();drw();alert("Dodano do bilansu dnia!")}
+function qF(p,f,c,nm){d.pn+=p;d.fn+=f;d.cn+=c;sv();drw();if(nm)alert("Dodano: "+nm)}
+function dTab(n){for(var i=1;i<=3;i++){document.getElementById("dv"+i).style.display=(i===n)?"block":"none";document.getElementById("dt"+i).className=(i===n)?"btn":"btn2"}}
+var mIdx=0;function nextMenu(){mIdx=(mIdx+1)%2;updDietUI()}
+function updClock(){d.wk=document.getElementById("wake").value||"07:00";sv();updDietUI()}
+function addH(t,add){var p=t.split(":"),m=(+p[0]||7)*60+(+p[1]||0)+add*60;m=(m+1440)%1440;var hh=Math.floor(m/60),mm=m%60;return (hh<10?"0":"")+hh+":"+(mm<10?"0":"")+mm}
+function updDietUI(){
+  var remP=Math.max(0,d.bp-d.pn),remC=Math.max(0,d.wc-d.cn),remF=Math.max(0,(d.tf||65)-d.fn);
+  var adv="Brakuje Ci dziś jeszcze: <b>"+remP+"g białka</b>, <b>"+remC+"g węgli</b>, <b>"+remF+"g tłuszczu</b>.<br>";
+  if(remP>40)adv+="• Dorzuć porcję mięsa, jajek, twarogu lub miarkę odżywki WPC.<br>";
+  else adv+="• Białko masz już świetnie dopięte! Odżywka nie jest dziś potrzebna.<br>";
+  if(remC>60)adv+="• Brakuje energii (węglowodanów) — dorzuć ryż, ziemniaki, makaron lub owoce przed/po treningu.";
+  var elA=document.getElementById("d-advice");if(elA)elA.innerHTML=adv;
+  var wk=d.wk||"07:00";if(document.getElementById("wake"))document.getElementById("wake").value=wk;
+  var clk="<b>"+addH(wk,0.5)+"</b> — Śniadanie + <b>Witamina D3 & Omega-3</b> (do tłuszczu)<br>"+
+          "<b>"+addH(wk,4.5)+"</b> — Obiad (Białko + Węgle złożone)<br>"+
+          "<b>"+addH(wk,8.5)+"</b> — Posiłek przed treningiem (lekki, bez ciężkiego tłuszczu)<br>"+
+          "<b>"+addH(wk,10)+"</b> — <b>TRENING</b> (po treningu: <b>5g Kreatyny</b>)<br>"+
+          "<b>"+addH(wk,11.5)+"</b> — Kolacja (uzupełnij brakujące makro)<br>"+
+          "<b>"+addH(wk,14.5)+"</b> — <b>Magnez (200-400mg)</b> 45 min przed snem";
+  var elC=document.getElementById("d-clock");if(elC)elC.innerHTML=clk;
+  var p1=Math.round(d.bp*0.3),p2=Math.round(d.bp*0.4),p3=Math.round(d.bp*0.3),c1=Math.round(d.wc*0.35),c2=Math.round(d.wc*0.4),c3=Math.round(d.wc*0.25);
+  var m0='<div class="box" style="margin-bottom:8px"><b>1. Śniadanie:</b> 4 jajka + '+Math.round(c1*1.8)+'g chleba żytniego + pomidor <button type="button" class="btn" style="padding:6px;margin-top:6px;font-size:11px" onclick="qF(28,20,'+c1+',\'Śniadanie\')">Odhacz posiłek</button></div>'+
+         '<div class="box" style="margin-bottom:8px"><b>2. Obiad (Przed/Po treningu):</b> '+Math.round(p2*4.5)+'g piersi z kurczaka + '+Math.round(c2*1.3)+'g ryżu + 10g oliwy + warzywa <button type="button" class="btn" style="padding:6px;margin-top:6px;font-size:11px" onclick="qF('+p2+',12,'+c2+',\'Obiad\')">Odhacz posiłek</button></div>'+
+         '<div class="box"><b>3. Kolacja:</b> '+Math.round(p3*5)+'g twarogu chudego lub skyru + '+Math.round(c3*1.5)+'g płatków owsianych + garść orzechów <button type="button" class="btn" style="padding:6px;margin-top:6px;font-size:11px" onclick="qF('+p3+',12,'+c3+',\'Kolacja\')">Odhacz posiłek</button></div>';
+  var m1='<div class="box" style="margin-bottom:8px"><b>1. Śniadanie na słodko:</b> 300g Skyru naturalnego + '+Math.round(c1*1.5)+'g płatków owsianych + banan + 15g masła orzechowego <button type="button" class="btn" style="padding:6px;margin-top:6px;font-size:11px" onclick="qF(36,9,'+c1+',\'Śniadanie\')">Odhacz posiłek</button></div>'+
+         '<div class="box" style="margin-bottom:8px"><b>2. Obiad domowy:</b> '+Math.round(p2*4.8)+'g chudej wołowiny lub indyka + '+Math.round(c2*5)+'g ziemniaków + surówka <button type="button" class="btn" style="padding:6px;margin-top:6px;font-size:11px" onclick="qF('+p2+',14,'+c2+',\'Obiad\')">Odhacz posiłek</button></div>'+
+         '<div class="box"><b>3. Kolacja:</b> 3 jajka na miękko + '+Math.round(c3*1.8)+'g pieczywa żytniego + warzywa <button type="button" class="btn" style="padding:6px;margin-top:6px;font-size:11px" onclick="qF(22,16,'+c3+',\'Kolacja\')">Odhacz posiłek</button></div>';
+  var elM=document.getElementById("d-menu");if(elM)elM.innerHTML=(mIdx===0)?m0:m1;
+  calcSwap();
+}
+function calcSwap(){
+  var it=document.getElementById("sw-item"),vl=document.getElementById("sw-val"),out=document.getElementById("sw-out");
+  if(!it||!vl||!out)return;
+  var v=+vl.value||100,t=it.value;
+  if(t==="p_chick")out.innerHTML="<b>"+v+"g piersi z kurczaka</b> odpowiada:<br>• <b>"+Math.round(v*1.1)+"g</b> chudej wołowiny lub indyka<br>• <b>"+Math.round(v*1.2)+"g</b> twarogu chudego<br>• <b>"+Math.round(v*1.8)+"g</b> skyru naturalnego<br>• <b>"+Math.max(1,Math.round(v/32))+" szt.</b> całych jajek";
+  else if(t==="p_egg")out.innerHTML="<b>"+v+" jajka</b> odpowiadają:<br>• <b>"+Math.round(v*32)+"g</b> piersi z kurczaka + 5g oliwy<br>• <b>"+Math.round(v*40)+"g</b> twarogu półtłustego<br>• <b>"+Math.round(v*60)+"g</b> skyru + 10g orzechów";
+  else if(t==="c_rice")out.innerHTML="<b>"+v+"g suchego ryżu</b> odpowiada:<br>• <b>"+v+"g</b> suchego makaronu lub kaszy<br>• <b>"+Math.round(v*4.2)+"g</b> surowych ziemniaków<br>• <b>"+Math.round(v*1.5)+"g</b> chleba żytniego<br>• <b>"+Math.round(v*1.1)+"g</b> płatków owsianych";
+  else if(t==="c_pot")out.innerHTML="<b>"+v+"g surowych ziemniaków</b> odpowiada:<br>• <b>"+Math.round(v*0.24)+"g</b> suchego ryżu, kaszy lub makaronu<br>• <b>"+Math.round(v*0.36)+"g</b> chleba żytniego<br>• <b>"+Math.round(v*0.9)+"g</b> bananów";
+  else if(t==="f_oil")out.innerHTML="<b>"+v+"g oliwy z oliwek</b> odpowiada:<br>• <b>"+Math.round(v*1.2)+"g</b> masła 82%<br>• <b>"+Math.round(v*1.6)+"g</b> masła orzechowego lub orzechów<br>• <b>"+Math.round(v*5.5)+"g</b> awokado";
+}
 function chk(){var nw=+document.getElementById("cw").value,np=+document.getElementById("cp").value,ns=+document.getElementById("cs").value,o=document.getElementById("cout");o.style.display="block";if(ns<6.5)o.innerText="Krótki sen (<6.5h). Nie ucinamy kalorii — śpij dłużej!";else if(np<d.p)o.innerText="Pas spada! Zostawiamy "+d.k+" kcal.";else{d.k-=150;d.wc-=37;o.innerText="Zastój: obniżam o -150 kcal (do "+d.k+" kcal)."}d.m=nw;d.p=np;d.s=ns;sv();drw()}
 var ti=null;function stT(s){clearInterval(ti);var r=s;ti=setInterval(function(){r--;var m=Math.floor(r/60),sc=r%60;document.getElementById("tm").innerText=(m<10?"0":"")+m+":"+(sc<10?"0":"")+sc;if(r<=0){clearInterval(ti);document.getElementById("tm").innerText="KONIEC!"}},1000)}
 function spT(){clearInterval(ti);document.getElementById("tm").innerText="00:00"}
