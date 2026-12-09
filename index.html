@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Formix — Trening i Dieta 100% Natural</title>
+  <meta name="theme-color" content="#0f172a" />
+  <script src="https://tailwindcss.com"></script>
+  <style>
+    body { background-color: #090d16; color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+    .card { background-color: #111827; border: 1px solid #1f2937; border-radius: 16px; }
+    .btn-primary { background-color: #10b981; color: #052e16; font-weight: 700; border-radius: 12px; transition: all 0.15s; }
+    .btn-primary:active { transform: scale(0.98); background-color: #059669; }
+    .input-dark { background-color: #1f2937; border: 1px solid #374151; color: #f8fafc; border-radius: 10px; padding: 10px 12px; width: 100%; outline: none; }
+    .input-dark:focus { border-color: #10b981; }
+    .tab-active { color: #10b981; }
+    .tab-inactive { color: #6b7280; }
+  </style>
+</head>
+<body class="pb-24 max-w-md mx-auto min-h-screen relative">
+
+  <!-- EKRAN 1: LOGOWANIE KODEM DOSTĘPU -->
+  <div id="screen-auth" class="hidden min-h-screen flex flex-col justify-center p-6">
+    <div class="text-center mb-8">
+      <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-3xl font-black mb-4">F</div>
+      <h1 class="text-3xl font-extrabold tracking-tight text-white">FORMIX</h1>
+      <p class="text-sm text-gray-400 mt-1">Twój algorytm formy • 100% Natural • Bez ściemy</p>
+    </div>
+
+    <div class="card p-6 space-y-4">
+      <div>
+        <label class="block text-xs uppercase tracking-wider text-gray-400 mb-2">Masz kod dostępu? Wpisz go poniżej:</label>
+        <input id="access-code-input" type="text" placeholder="np. FORMIX2026" class="input-dark text-center font-mono text-lg uppercase tracking-widest" />
+        <p id="auth-error" class="text-xs text-red-400 mt-2 hidden">Nieprawidłowy kod. Użyj FORMIX2026 lub kliknij okres próbny.</p>
+      </div>
+      <button onclick="activateCode()" class="btn-primary w-full py-3.5 text-base">ODBLOKUJ APLIKACJĘ</button>
+      
+      <div class="relative flex py-2 items-center">
+        <div class="flex-grow border-t border-gray-800"></div>
+        <span class="flex-shrink mx-3 text-xs text-gray-500">LUB</span>
+        <div class="flex-grow border-t border-gray-800"></div>
+      </div>
+
+      <button onclick="startTrial()" class="w-full py-3 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-200 font-semibold text-sm border border-gray-700">
+        Testuj za darmo przez 7 dni (bez karty)
+      </button>
+    </div>
+    <p class="text-center text-xs text-gray-500 mt-6">Twoje treningi i pomiary zapisują się bezpiecznie w telefonie.</p>
+  </div>
+
+  <!-- EKRAN 2: ANKIETA STARTOWA (ONBOARDING) -->
+  <div id="screen-onboarding" class="hidden p-5 space-y-5">
+    <div class="pt-2">
+      <div class="flex justify-between items-center text-xs text-emerald-400 font-semibold mb-1">
+        <span>KONFIGURACJA PLANU</span>
+        <span id="step-indicator">Krok 1 z 4</span>
+      </div>
+      <div class="w-full bg-gray-800 h-2 rounded-full overflow-hidden">
+        <div id="onboarding-progress" class="bg-emerald-500 h-full transition-all duration-300" style="width: 25%"></div>
+      </div>
+    </div>
+
+    <!-- KROK 1: PARAMETRY -->
+    <div id="ob-step-1" class="card p-5 space-y-4">
+      <h2 class="text-xl font-bold">1. Twoje parametry</h2>
+      <p class="text-xs text-gray-400">Algorytm dopasuje kalorie oraz tempo regeneracji pod Twój wiek i obwód pasa.</p>
+      
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="text-xs text-gray-400">Płeć</label>
+          <select id="ob-gender" class="input-dark mt-1">
+            <option value="male">Mężczyzna</option>
+            <option value="female">Kobieta</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-xs text-gray-400">Wiek (lata)</label>
+          <input id="ob-age" type="number" value="41" class="input-dark mt-1" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-3">
+        <div>
+          <label class="text-xs text-gray-400">Wzrost (cm)</label>
+          <input id="ob-height" type="number" value="180" class="input-dark mt-1" />
+        </div>
+        <div>
+          <label class="text-xs text-gray-400">Waga (kg)</label>
+          <input id="ob-weight" type="number" step="0.1" value="85" class="input-dark mt-1" />
+        </div>
+        <div>
+          <label class="text-xs text-gray-400">Pas (cm)</label>
+          <input id="ob-waist" type="number" value="95" class="input-dark mt-1" />
+        </div>
+      </div>
+
+      <div>
+        <label class="text-xs text-gray-400">Średnia długość snu</label>
+        <select id="ob-sleep" class="input-dark mt-1">
+          <option value="6">Poniżej 6.5 godziny (mało snu)</option>
+          <option value="7" selected>6.5 – 7.5 godziny</option>
+          <option value="8">Powyżej 7.5 godziny</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="text-xs text-gray-400">Tryb pracy w ciągu dnia</label>
+        <select id="ob-work" class="input-dark mt-1">
+          <option value="1.35">Praca siedząca / biurowa</option>
+          <option value="1.5" selected>Praca mieszana / w ruchu</option>
+          <option value="1.65">Ciężka praca fizyczna</option>
+        </select>
+      </div>
+
+      <button onclick="nextObStep(2)" class="btn-primary w-full py-3.5 mt-2">Dalej →</button>
+    </div>
+
+    <!-- KROK 2: CEL I PRIORYTET -->
+    <div id="ob-step-2" class="hidden card p-5 space-y-4">
+      <h2 class="text-xl font-bold">2. Twój główny cel</h2>
+      
+      <div>
+        <label class="text-xs text-gray-400">Co chcesz osiągnąć w najbliższych 8–12 tygodniach?</label>
+        <select id="ob-goal" class="input-dark mt-1">
+          <option value="recomp" selected>Spalić brzuch i zbudować mięśnie (Rekompozycja)</option>
+          <option value="cut">Szybsza redukcja wagi i pasa</option>
+          <option value="bulk">Czysta masa mięśniowa (kontrola pasa)</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="text-xs text-gray-400">Partia priorytetowa (na początek treningu)</label>
+        <select id="ob-priority" class="input-dark mt-1">
+          <option value="arms" selected>Barki i Ręce (szerokość i obwód ramienia)</option>
+          <option value="chest">Klatka piersiowa i Plecy</option>
+          <option value="legs">Nogi i Pośladki</option>
+          <option value="balanced">Równomierny rozwój całości</option>
+        </select>
+      </div>
+
+      <div class="flex gap-3 pt-2">
+        <button onclick="nextObStep(1)" class="w-1/3 py-3 rounded-xl bg-gray-800 text-gray-300 font-semibold">← Wróć</button>
+        <button onclick="nextObStep(3)" class="btn-primary w-2/3 py-3">Dalej →</button>
+      </div>
+    </div>
+
+    <!-- KROK 3: GDZIE ĆWICZYSZ I SPRZĘT -->
+    <div id="ob-step-3" class="hidden card p-5 space-y-4">
+      <h2 class="text-xl font-bold">3. Miejsce i czas treningu</h2>
+
+      <div>
+        <label class="text-xs text-gray-400">Gdzie będziesz trenować? (możesz zmienić w każdej chwili)</label>
+        <select id="ob-place" onchange="toggleHomeEquipmentInfo()" class="input-dark mt-1">
+          <option value="gym" selected>Pełna siłownia (maszyny, wyciągi, wolne ciężary)</option>
+          <option value="home_gear">Domowa siłownia ze sprzętem (hantle, drążek, gumy)</option>
+          <option value="home_body">Trening w domu bez sprzętu</option>
+        </select>
+      </div>
+
+      <div id="home-gear-tip" class="hidden p-3.5 rounded-xl bg-emerald-950/50 border border-emerald-800/60 text-xs text-emerald-200 space-y-1.5">
+        <p class="font-bold text-emerald-400">💡 Podpowiedź sprzętu do domu (bez przepłacania):</p>
+        <p>• <strong>Zestaw minimum (~120 zł):</strong> 3 gumy oporowe (power band) + mata.</p>
+        <p>• <strong>Złoty środek (~380 zł):</strong> Hantle regulowane 2×15–20 kg + drążek rozporowy. Wystarczy na pełny plan Góra/Dół!</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="text-xs text-gray-400">Dni w tygodniu</label>
+          <select id="ob-days" class="input-dark mt-1">
+            <option value="3" selected>3 dni (Góra / Dół / Góra)</option>
+            <option value="4">4 dni (Góra / Dół ×2)</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-xs text-gray-400">Czas na sesję</label>
+          <select id="ob-duration" class="input-dark mt-1">
+            <option value="60" selected>45–60 min (Standard)</option>
+            <option value="35">30–35 min (Szybki / Superserie)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex gap-3 pt-2">
+        <button onclick="nextObStep(2)" class="w-1/3 py-3 rounded-xl bg-gray-800 text-gray-300 font-semibold">← Wróć</button>
+        <button onclick="nextObStep(4)" class="btn-primary w-2/3 py-3">Dalej →</button>
+      </div>
+    </div>
+
+    <!-- KROK 4: JEDZENIE KTÓRE LUBISZ -->
+    <div id="ob-step-4" class="hidden card p-5 space-y-4">
+      <h2 class="text-xl font-bold">4. Jedzenie bez męczarni</h2>
+      <p class="text-xs text-gray-400">Zaznacz produkty, które lubisz — aplikacja podpowie posiłki tylko z nich.</p>
+
+      <div class="grid grid-cols-2 gap-2 text-sm" id="food-preferences">
+        <label class="flex items-center gap-2 p-2.5 rounded-lg bg-gray-800/80 border border-gray-700"><input type="checkbox" value="Kurczak / Indyk" checked class="accent-emerald-500"> Kurczak / Indyk</label>
+        <label class="flex items-center gap-2 p-2.5 rounded-lg bg-gray-800/80 border border-gray-700"><input type="checkbox" value="Jajka" checked class="accent-emerald-500"> Jajka</label>
