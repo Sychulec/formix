@@ -29,7 +29,6 @@ input,select{background:#1f2937;color:#fff;border:1px solid #374151;border-radiu
   <button type="button" class="btn" onclick="openOb()">ODBLOKUJ APLIKACJĘ</button>
   <button type="button" class="btn2" style="width:100%;margin-top:10px" onclick="openOb()">Testuj 7 dni za darmo</button>
 </div>
-
 <div id="p2" class="box" style="display:none">
   <h2 style="margin-top:0">Twój Profil Formix</h2>
   <div class="g2">
@@ -72,7 +71,6 @@ input,select{background:#1f2937;color:#fff;border:1px solid #374151;border-radiu
       <button type="button" class="btn2" onclick="addS()">+1000 kroków</button>
     </div>
   </div>
-
   <div id="v-work" style="display:none">
     <div class="box row" style="position:sticky;top:8px">
       <div><span class="sub">STOPER PRZERWY</span><div id="tm" style="font-size:24px;font-weight:700">00:00</div></div>
@@ -121,8 +119,23 @@ input,select{background:#1f2937;color:#fff;border:1px solid #374151;border-radiu
 <script>
 var PL={gym:[{n:"Dzień 1: GÓRA A",e:[["g1","Modlitewnik EZ","3x8-10",25],["g2","Podciąganie / Drążek","4x6-10",55],["g3","Wyciskanie hantli skos","4x8-10",24],["g4","Wiosłowanie sztangą","3x8-10",60],["g5","Wznosy bokiem","4x12-15",10],["g6","Face Pull + Triceps","3x12-15",20]]},{n:"Dzień 2: NOGI",e:[["g7","Przysiad sztanga","4x6-10",80],["g8","RDL sztanga","3x8-10",70],["g9","Bułgary","3x8-12",14],["g10","Hip Thrust","3x8-12",90]]},{n:"Dzień 3: GÓRA B",e:[["g11","Prostowanie nad głową","3x10-12",22],["g12","Ławka pozioma","4x6-8",75],["g13","Wiosłowanie siedząc","4x8-12",55],["g14","OHP","3x6-10",42.5],["g15","Dipy + Wznosy bokiem","3x10-15",12]]}],home:[{n:"Góra A (Dom)",e:[["h1","Uginanie hantlami","3x8-12",12],["h2","Drążek / Guma","4x6-12",0],["h3","Wyciskanie hantli","4x8-12",18],["h4","Wiosłowanie hantlem","3x10-12",20]]},{n:"Nogi (Dom)",e:[["h5","Bułgary hantlami","4x8-12",12],["h6","RDL hantlami","4x10-12",18],["h7","Goblet + Plank","3x12-15",20]]},{n:"Góra B (Dom)",e:[["h8","Wyciskanie nad głowę","4x8-12",14],["h9","Pompki podwyższenie","4x10-15",0],["h10","Wiosło + Młotki","4x10-15",16]]}],body:[{n:"Góra (Bez sprzętu)",e:[["b1","Pompki klasyczne","4x8-15",0],["b2","Wiosłowanie pod stołem","4x8-12",0],["b3","Pike + Dipy krzesło","3x8-15",0]]},{n:"Nogi (Bez sprzętu)",e:[["b4","Bułgary kanapa","4x10-15",0],["b5","Mostek jednonóż","3x12-15",0]]},{n:"Góra B (Bez sprzętu)",e:[["b6","Pompki diamentowe","4x6-12",0],["b7","Pompki szerokie + Plank","3x10-15",0]]}]};
 var d={w:41,m:85,h:180,p:95,s:7,mj:"gym",k:2300,bp:170,tf:65,wc:260,pn:0,fn:0,cn:0,st:0,dy:0,lg:{}};
-try{var s=localStorage.getItem("fx5");if(s){d=JSON.parse(s);showApp()}}catch(e){}
-function sv(){try{localStorage.setItem("fx5",JSON.stringify(d))}catch(e){}}
+function sv(){try{localStorage.setItem("fx6",JSON.stringify(d))}catch(e){}}
 function openOb(){document.getElementById("p1").style.display="none";document.getElementById("p2").style.display="block";document.getElementById("p3").style.display="none"}
 function showApp(){document.getElementById("p1").style.display="none";document.getElementById("p2").style.display="none";document.getElementById("p3").style.display="block";drw()}
 function saveP(){d.w=+document.getElementById("iw").value||41;d.m=+document.getElementById("im").value||85;d.h=+document.getElementById("ih").value||180;d.p=+document.getElementById("ip").value||95;d.mj=document.getElementById("imj").value;d.s=+document.getElementById("is").value||7;var td=Math.round(((10*d.m)+(6.25*d.h)-(5*d.w)+5)*1.45);d.bp=Math.round(d.m*2);d.tf=Math.round(d.m*0.8);d.k=td-350;d.wc=Math.max(100,Math.round((d.k-(d.bp*4+d.tf*9))/4));sv();showApp()}
+function drw(){var mp={gym:"Siłownia",home:"Dom+Sprzęt",body:"Dom"};document.getElementById("t-m").innerText=mp[d.mj];document.getElementById("t-i").innerText=d.m+"kg • Pas "+d.p+"cm";document.getElementById("kn").innerText=d.pn*4+d.fn*9+d.cn*4;document.getElementById("km").innerText=d.k;document.getElementById("pn").innerText=d.pn;document.getElementById("pm").innerText=d.bp;document.getElementById("fn").innerText=d.fn;document.getElementById("fm").innerText=d.tf;document.getElementById("cn").innerText=d.cn;document.getElementById("cm").innerText=d.wc;document.getElementById("sn").innerText=d.st;document.getElementById("wd").value=d.dy;document.getElementById("cw").value=d.m;document.getElementById("cp").value=d.p;document.getElementById("cs").value=d.s;var pl=PL[d.mj][d.dy]||PL.gym[0];document.getElementById("wn").innerText=pl.n;var h="";for(var i=0;i<pl.e.length;i++){var x=pl.e[i],w=(d.lg[x[0]]!==undefined)?d.lg[x[0]]:x[3];h+='<div class="box"><div class="row" style="margin-bottom:8px"><b>'+x[1]+'</b><span class="grn">'+x[2]+'</span></div>';for(var s=1;s<=3;s++){h+='<div class="g4" style="margin-top:6px"><span class="sub">S'+s+'</span><input type="number" step="0.5" value="'+w+'" onchange="uw(\''+x[0]+'\',this.value)"><input type="number" placeholder="powt"><input type="checkbox" onchange="if(this.checked)stT(120)" style="width:22px;height:22px"></div>'}h+='</div>'}document.getElementById("exl").innerHTML=h}
+function uw(i,v){d.lg[i]=+v||0;sv()}
+function setD(){d.dy=+document.getElementById("wd").value;sv();drw()}
+function endW(){alert("Trening zapisany!");d.dy=(d.dy+1)%3;sv();drw();tab("dash")}
+function chgM(){var a=["gym","home","body"];d.mj=a[(a.indexOf(d.mj)+1)%3];sv();drw()}
+function addS(){d.st+=1000;sv();drw()}
+function rstF(){d.pn=0;d.fn=0;d.cn=0;sv();drw()}
+function addF(){d.pn+=+document.getElementById("ap").value||0;d.fn+=+document.getElementById("af").value||0;d.cn+=+document.getElementById("ac").value||0;sv();drw();tab("dash")}
+function qF(p,f,c){d.pn+=p;d.fn+=f;d.cn+=c;sv();drw();tab("dash")}
+function chk(){var nw=+document.getElementById("cw").value,np=+document.getElementById("cp").value,ns=+document.getElementById("cs").value,o=document.getElementById("cout");o.style.display="block";if(ns<6.5)o.innerText="Krótki sen (<6.5h). Nie ucinamy kalorii — śpij dłużej!";else if(np<d.p)o.innerText="Pas spada! Zostawiamy "+d.k+" kcal.";else{d.k-=150;d.wc-=37;o.innerText="Zastój: obniżam o -150 kcal (do "+d.k+" kcal)."}d.m=nw;d.p=np;d.s=ns;sv();drw()}
+var ti=null;function stT(s){clearInterval(ti);var r=s;ti=setInterval(function(){r--;var m=Math.floor(r/60),sc=r%60;document.getElementById("tm").innerText=(m<10?"0":"")+m+":"+(sc<10?"0":"")+sc;if(r<=0){clearInterval(ti);document.getElementById("tm").innerText="KONIEC!"}},1000)}
+function spT(){clearInterval(ti);document.getElementById("tm").innerText="00:00"}
+function tab(t){var a=["dash","work","diet","check"],b=["nd","nw","ni","nc"];for(var i=0;i<4;i++){document.getElementById("v-"+a[i]).style.display=(a[i]===t)?"block":"none";document.getElementById(b[i]).className=(a[i]===t)?"on":""}}
+</script>
+</body>
+</html>
