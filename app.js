@@ -1,184 +1,196 @@
-const PLANS = {
-  gym: [
-    { name: "Dzień 1: GÓRA A", ex: [
-      { id: "g1", n: "Modlitewnik EZ (Priorytet)", s: 3, r: "8-10", w: 25 },
-      { id: "g2", n: "Podciąganie / Ściąganie drążka", s: 4, r: "6-10", w: 55 },
-      { id: "g3", n: "Wyciskanie hantli skos dodatni", s: 4, r: "8-10", w: 24 },
-      { id: "g4", n: "Wiosłowanie sztangą", s: 3, r: "8-10", w: 60 },
-      { id: "g5", n: "Wznosy hantli bokiem", s: 4, r: "12-15", w: 10 },
-      { id: "g6", n: "Face Pull", s: 3, r: "12-15", w: 20 },
-      { id: "g7", n: "Prostowanie ramion wyciąg", s: 3, r: "10-15", w: 25 }
-    ]},
-    { name: "Dzień 2: NOGI + BRZUCH", ex: [
-      { id: "g8", n: "Przysiad ze sztangą", s: 4, r: "6-10", w: 80 },
-      { id: "g9", n: "RDL ze sztangą", s: 3, r: "8-10", w: 70 },
-      { id: "g10", n: "Przysiad bułgarski", s: 3, r: "8-12", w: 14 },
-      { id: "g11", n: "Hip Thrust", s: 3, r: "8-12", w: 90 },
-      { id: "g12", n: "Łydki + Allachy brzuch", s: 4, r: "12-15", w: 35 }
-    ]},
-    { name: "Dzień 3: GÓRA B", ex: [
-      { id: "g13", n: "Prostowanie nad głową z liną", s: 3, r: "10-12", w: 22 },
-      { id: "g14", n: "Wyciskanie sztangi ławka płaska", s: 4, r: "6-8", w: 75 },
-      { id: "g15", n: "Wiosłowanie siedząc wyciąg", s: 4, r: "8-12", w: 55 },
-      { id: "g16", n: "OHP (Wyciskanie żołnierskie)", s: 3, r: "6-10", w: 42.5 },
-      { id: "g17", n: "Dipy + Wznosy bokiem + Młotki", s: 3, r: "10-15", w: 12 }
-    ]}
+const EX_DB = {
+  gym_upper_a: [
+    ["g1", "Wyciskanie hantli skos dodatni", "8-10", 20, "Ściągnij łopatki do ławki, opuszczaj hantle kontrolowanym ruchem."],
+    ["g2", "Ściąganie drążka wyciągu do klatki", "8-12", 50, "Klatka wypchnięta, ciągnij łokcie w dół bez bujania tułowiem."],
+    ["g3", "Wiosłowanie hantlem w oparciu", "10-12", 20, "Plecy proste, przyciągaj hantel w stronę biodra."],
+    ["g4", "Wyciskanie hantli siedząc (barki)", "8-12", 14, "Napnij brzuch, nie wyginaj odcinka lędźwiowego."],
+    ["g5", "Uginanie ramion ze sztangą EZ", "10-12", 20, "Łokcie nieruchomo przy tułowiu, pełny wyprost na dole."]
   ],
-  home_gear: [
-    { name: "Dzień 1: GÓRA A (Dom)", ex: [
-      { id: "hg1", n: "Uginanie ramion hantlami", s: 3, r: "8-12", w: 12 },
-      { id: "hg2", n: "Podciąganie drążek / Guma", s: 4, r: "6-12", w: 0 },
-      { id: "hg3", n: "Wyciskanie hantli podłoga/ławka", s: 4, r: "8-12", w: 18 },
-      { id: "hg4", n: "Wiosłowanie hantlem", s: 3, r: "10-12", w: 20 },
-      { id: "hg5", n: "Wznosy bokiem + Francuskie", s: 4, r: "12-15", w: 10 }
-    ]},
-    { name: "Dzień 2: NOGI (Dom)", ex: [
-      { id: "hg6", n: "Przysiad bułgarski z hantlami", s: 4, r: "8-12", w: 12 },
-      { id: "hg7", n: "RDL z hantlami", s: 4, r: "10-12", w: 18 },
-      { id: "hg8", n: "Przysiad goblet + Plank", s: 3, r: "12-15", w: 20 }
-    ]},
-    { name: "Dzień 3: GÓRA B (Dom)", ex: [
-      { id: "hg9", n: "Wyciskanie hantli nad głowę", s: 4, r: "8-12", w: 14 },
-      { id: "hg10", n: "Pompki na podwyższeniu", s: 4, r: "10-15", w: 0 },
-      { id: "hg11", n: "Wiosłowanie oburącz + Młotki", s: 4, r: "10-15", w: 16 }
-    ]}
+  gym_upper_b: [
+    ["g6", "Wyciskanie na ławce płaskiej", "6-10", 60, "Stopy płasko na podłodze, nadgarstki prosto nad łokciami."],
+    ["g7", "Wiosłowanie siedząc wyciąg dolny", "8-12", 50, "Przyciągaj uchwyt do dolnej części brzucha, spinaj łopatki."],
+    ["g8", "Wznosy hantli bokiem stojąc", "12-15", 8, "Prowadź ruch łokciem do linii barków, lekko pochyl tułów."],
+    ["g9", "Face Pull (lina do twarzy)", "12-15", 20, "Ciągnij linę do czoła z rotacją zewnętrzną dłoni."],
+    ["g10", "Prostowanie ramion wyciąg (triceps)", "12-15", 20, "Barki opuszczone, ruch wyłącznie w stawie łokciowym."]
   ],
-  home_body: [
-    { name: "Dzień 1: GÓRA (Bez sprzętu)", ex: [
-      { id: "hb1", n: "Pompki klasyczne (3s w dół)", s: 4, r: "8-15", w: 0 },
-      { id: "hb2", n: "Wiosłowanie pod stołem", s: 4, r: "8-12", w: 0 },
-      { id: "hb3", n: "Pompki Pike + Dipy na krześle", s: 3, r: "8-15", w: 0 }
-    ]},
-    { name: "Dzień 2: NOGI (Bez sprzętu)", ex: [
-      { id: "hb4", n: "Przysiad bułgarski przy kanapie", s: 4, r: "10-15", w: 0 },
-      { id: "hb5", n: "Mostek biodrowy jednonóż", s: 3, r: "12-15", w: 0 },
-      { id: "hb6", n: "Przysiady + Dead Bug brzuch", s: 3, r: "15-20", w: 0 }
-    ]},
-    { name: "Dzień 3: GÓRA B (Bez sprzętu)", ex: [
-      { id: "hb7", n: "Pompki diamentowe", s: 4, r: "6-12", w: 0 },
-      { id: "hb8", n: "Pompki szerokie + Plank", s: 3, r: "10-15", w: 0 }
-    ]}
+  gym_lower_a: [
+    ["g11", "Wypychanie na suwnicy / Przysiad", "8-12", 80, "Kolana kieruj zgodnie z linią palców, kontroluj zejście."],
+    ["g12", "RDL (Rumuński martwy ciąg)", "8-10", 60, "Lekko ugięte kolana, wypychaj biodra mocno w tył."],
+    ["g13", "Uginanie nóg leżąc / siedząc", "10-15", 35, "Kontroluj powrót ciężaru przez 2 sekundy."],
+    ["g14", "Deska (Plank) / Martwy robak", "30-45s", 0, "Dociśnij lędźwia, oddychaj spokojnie przeponą."]
+  ],
+  gym_glutes: [
+    ["g15", "Hip Thrust (wypychanie bioder)", "8-12", 70, "Podbródek do klatki, mocne spięcie pośladków w górze przez 1s."],
+    ["g16", "Przysiad bułgarski z hantlami", "10-12", 12, "Lekko pochyl tułów do przodu, aby mocniej zaangażować pośladek."],
+    ["g17", "RDL z hantlami / sztangą", "10-12", 50, "Prowadź ciężar blisko nóg, rozciągnij tył uda i pośladek."],
+    ["g18", "Odwodzenie nóg na maszynie / z gumą", "15-20", 30, "Płynny ruch bez szarpania, pauza w maksymalnym odwiedzeniu."],
+    ["g19", "Martwy robak (Dead Bug — brzuch)", "12", 0, "Wciśnij odcinek lędźwiowy w matę przez cały czas trwania serii."]
+  ],
+  home_glutes: [
+    ["h1", "Mostek biodrowy jednonóż / z hantlem", "12-15", 10, "Odepchnij się z pięt, zatrzymaj mocne spięcie na górze na 2s."],
+    ["h2", "Przysiad bułgarski przy kanapie", "10-12", 8, "Lekko pochyl tułów do przodu, kolano stabilnie w linii stopy."],
+    ["h3", "RDL z hantlami / gumą oporową", "10-12", 12, "Plecy proste, wypychaj biodra w tył aż poczujesz rozciąganie."],
+    ["h4", "Odwodzenie nogi w tył w klęku (Kickbacks)", "15-20", 0, "Nie wyginaj lędźwi, ruch wychodzi wyłącznie z pośladka."],
+    ["h5", "Martwy robak (Dead Bug — brzuch)", "12", 0, "Lędźwia przyklejone do podłogi, powolny ruch kończyn."]
+  ],
+  home_upper: [
+    ["h6", "Pompki (klasyczne lub o kanapę)", "8-15", 0, "Ciało w jednej linii, łokcie pod kątem 45 stopni do tułowia."],
+    ["h7", "Wiosłowanie hantlem / pod stołem", "10-12", 14, "Ściągaj łopatki mocno do siebie, otwieraj klatkę."],
+    ["h8", "Wyciskanie hantli nad głowę", "10-12", 10, "Napnij brzuch, nie wyginaj dolnego odcinka pleców."],
+    ["h9", "Dipy na krześle / Wznosy bokiem", "12-15", 6, "Barki opuszczone, pełna kontrola w dół i w górę."]
+  ],
+  home_full: [
+    ["h10", "Przysiad szeroki (Sumo) z pauzą 2s", "12-15", 10, "Szeroki rozstaw stóp, kolana na zewnątrz, klatka wysoko."],
+    ["h11", "Jaskółka (RDL jednonóż)", "10", 0, "Utrzymaj równowagę, biodra równolegle do podłogi."],
+    ["h12", "Pompki wąskie / diamentowe", "8-12", 0, "Łokcie blisko ciała, mocna praca ramion i klatki."],
+    ["h13", "Plank z dotykaniem barków", "30-40s", 0, "Nie kołysz biodrami na boki, mocno napnij brzuch."]
   ]
 };
 
-let db = JSON.parse(localStorage.getItem("formix_v2")) || {
-  auth: false, ob: false, age: 41, w: 85, h: 180, waist: 95, sleep: 7, place: "gym",
-  cal: 2300, p: 170, f: 65, c: 260, pNow: 0, fNow: 0, cNow: 0, steps: 0, day: 0, log: {}
+let d = {
+  g: "female", w: 35, m: 65, h: 160, p: "", goal: "glutes",
+  lvl: "beg", days: 3, mj: "body", s: 7.5, sq: "ok",
+  k: 1850, bp: 120, tf: 55, wc: 215,
+  pn: 0, fn: 0, cn: 0, st: 0, dy: 0, lg: {}, reps: {}, history: []
 };
 
-function save() { localStorage.setItem("formix_v2", JSON.stringify(db)); }
+try {
+  const saved = localStorage.getItem("fx_neon");
+  if (saved) {
+    d = Object.assign(d, JSON.parse(saved));
+    showApp();
+  }
+} catch (e) {}
 
-function init() {
-  if (!db.auth) { document.getElementById("screen-auth").classList.remove("hidden"); return; }
-  if (!db.ob) { document.getElementById("screen-ob").classList.remove("hidden"); return; }
-  document.getElementById("app-main").classList.remove("hidden");
-  render();
+function sv() {
+  try { localStorage.setItem("fx_neon", JSON.stringify(d)); } catch (e) {}
 }
 
-function loginCode() {
-  const v = document.getElementById("code-inp").value.trim().toUpperCase();
-  if (v === "FORMIX2026" || v.startsWith("FORMIX")) { db.auth = true; save(); location.reload(); }
-  else alert("Wpisz kod: FORMIX2026");
+function buildPlan() {
+  const isGym = d.mj === "gym";
+  const isGlutes = d.goal === "glutes";
+  if (isGym) {
+    if (d.days === 2) return [
+      { n: "Dzień 1: CAŁE CIAŁO A", e: [EX_DB.gym_lower_a[0], EX_DB.gym_upper_a[0], EX_DB.gym_upper_a[1], EX_DB.gym_lower_a[3]] },
+      { n: "Dzień 2: CAŁE CIAŁO B", e: [EX_DB.gym_glutes[0], EX_DB.gym_upper_b[0], EX_DB.gym_upper_b[1], EX_DB.gym_upper_b[2]] }
+    ];
+    if (d.days === 3) return isGlutes ? [
+      { n: "Dzień 1: POŚLADKI I DÓŁ A", e: EX_DB.gym_glutes },
+      { n: "Dzień 2: GÓRA I POSTAWA", e: EX_DB.gym_upper_a },
+      { n: "Dzień 3: DÓŁ I CORE B", e: EX_DB.gym_lower_a }
+    ] : [
+      { n: "Dzień 1: GÓRA A (Siła)", e: EX_DB.gym_upper_a },
+      { n: "Dzień 2: DÓŁ + CORE", e: EX_DB.gym_lower_a },
+      { n: "Dzień 3: GÓRA B (Objętość)", e: EX_DB.gym_upper_b }
+    ];
+    const base4 = [
+      { n: "Dzień 1: GÓRA A", e: EX_DB.gym_upper_a },
+      { n: "Dzień 2: DÓŁ A (Pośladki/Uda)", e: EX_DB.gym_glutes },
+      { n: "Dzień 3: GÓRA B", e: EX_DB.gym_upper_b },
+      { n: "Dzień 4: DÓŁ B (Siła/Core)", e: EX_DB.gym_lower_a }
+    ];
+    if (d.days === 5) base4.push({ n: "Dzień 5: SPRAWNOŚĆ I CORE", e: [EX_DB.gym_upper_b[2], EX_DB.gym_upper_b[3], EX_DB.gym_glutes[3], EX_DB.gym_lower_a[3]] });
+    return base4;
+  } else {
+    if (d.days === 2) return [
+      { n: "Dzień 1: DOM A (Pośladki/Góra)", e: [EX_DB.home_glutes[0], EX_DB.home_glutes[1], EX_DB.home_upper[0], EX_DB.home_glutes[4]] },
+      { n: "Dzień 2: DOM B (Full Body)", e: [EX_DB.home_full[0], EX_DB.home_upper[1], EX_DB.home_full[1], EX_DB.home_full[3]] }
+    ];
+    const base3 = [
+      { n: "Dzień 1: POŚLADKI I NOGI A", e: EX_DB.home_glutes },
+      { n: "Dzień 2: GÓRA CIAŁA I POSTAWA", e: EX_DB.home_upper },
+      { n: "Dzień 3: FULL BODY I CORE", e: EX_DB.home_full }
+    ];
+    if (d.days >= 4) base3.push({ n: "Dzień 4: POŚLADKI I BRZUCH B", e: [EX_DB.home_glutes[0], EX_DB.home_full[0], EX_DB.home_glutes[3], EX_DB.home_full[3]] });
+    if (d.days === 5) base3.push({ n: "Dzień 5: MOBILNOŚĆ I CORE", e: [EX_DB.home_full[1], EX_DB.home_upper[3], EX_DB.home_glutes[4], EX_DB.home_full[3]] });
+    return base3;
+  }
 }
 
-function startTrial() { db.auth = true; save(); location.reload(); }
-
-function saveOb() {
-  db.age = +document.getElementById("ob-age").value || 41;
-  db.w = +document.getElementById("ob-weight").value || 85;
-  db.h = +document.getElementById("ob-height").value || 180;
-  db.waist = +document.getElementById("ob-waist").value || 95;
-  db.place = document.getElementById("ob-place").value;
-  db.sleep = +document.getElementById("ob-sleep").value || 7;
-  const tdee = Math.round(((10 * db.w) + (6.25 * db.h) - (5 * db.age) + 5) * 1.45);
-  db.p = Math.round(db.w * 2);
-  db.f = Math.round(db.w * 0.8);
-  db.cal = tdee - 350;
-  db.c = Math.max(100, Math.round((db.cal - (db.p * 4 + db.f * 9)) / 4));
-  db.ob = true; save(); location.reload();
+function setG(x) {
+  d.g = x;
+  document.getElementById("btn-m").style.borderColor = (x === "male") ? "#84ff00" : "rgba(118,255,3,0.3)";
+  document.getElementById("btn-m").style.color = (x === "male") ? "#84ff00" : "#e2e8f0";
+  document.getElementById("btn-f").style.borderColor = (x === "female") ? "#84ff00" : "rgba(118,255,3,0.3)";
+  document.getElementById("btn-f").style.color = (x === "female") ? "#84ff00" : "#e2e8f0";
 }
 
-function render() {
-  const names = { gym: "Siłownia", home_gear: "Dom + Sprzęt", home_body: "Dom Bez Sprzętu" };
-  document.getElementById("badge-place").innerText = names[db.place];
-  document.getElementById("sub-info").innerText = db.w + " kg • Pas " + db.waist + " cm";
-  document.getElementById("cal-now").innerText = (db.pNow * 4) + (db.fNow * 9) + (db.cNow * 4);
-  document.getElementById("cal-max").innerText = db.cal;
-  document.getElementById("p-now").innerText = db.pNow; document.getElementById("p-max").innerText = db.p;
-  document.getElementById("f-now").innerText = db.fNow; document.getElementById("f-max").innerText = db.f;
-  document.getElementById("c-now").innerText = db.cNow; document.getElementById("c-max").innerText = db.c;
-  document.getElementById("steps-now").innerText = db.steps;
-  document.getElementById("w-select").value = db.day;
-  document.getElementById("ci-w").value = db.w;
-  document.getElementById("ci-waist").value = db.waist;
-  document.getElementById("ci-sleep").value = db.sleep;
-
-  const plan = PLANS[db.place][db.day] || PLANS.gym[0];
-  document.getElementById("w-title").innerText = plan.name;
-
-  document.getElementById("ex-list").innerHTML = plan.ex.map(e => {
-    const w = db.log[e.id] !== undefined ? db.log[e.id] : e.w;
-    let rows = "";
-    for (let i = 1; i <= e.s; i++) {
-      rows += `<div class="grid grid-cols-4 gap-2 items-center bg-gray-900 p-2 rounded text-center text-xs">
-        <span>Seria ${i}</span>
-        <input type="number" step="0.5" value="${w}" onchange="setW('${e.id}', this.value)" class="inp py-1 text-center" />
-        <input type="number" placeholder="${e.r}" class="inp py-1 text-center" />
-        <input type="checkbox" onchange="if(this.checked) startTimer(120)" class="w-5 h-5 mx-auto accent-emerald-500" />
-      </div>`;
-    }
-    return `<div class="card p-4 space-y-2"><div class="flex justify-between font-bold text-sm"><span>${e.n}</span><span class="text-emerald-400">${e.s}×${e.r}</span></div>${rows}</div>`;
-  }).join("");
+function openOb() {
+  document.getElementById("p1").style.display = "none";
+  document.getElementById("p2").style.display = "block";
+  document.getElementById("p3").style.display = "none";
+  setG(d.g);
+  document.getElementById("iw").value = d.w;
+  document.getElementById("im").value = d.m;
+  document.getElementById("ih").value = d.h;
+  document.getElementById("ip").value = d.p || "";
+  document.getElementById("igoal").value = d.goal;
+  document.getElementById("ilvl").value = d.lvl;
+  document.getElementById("idays").value = d.days;
+  document.getElementById("imj").value = d.mj;
+  document.getElementById("is").value = d.s;
+  document.getElementById("isq").value = d.sq;
 }
 
-function setW(id, val) { db.log[id] = +val || 0; save(); }
-function changeDay() { db.day = +document.getElementById("w-select").value; save(); render(); }
-function finishWorkout() { alert("Trening zapisany!"); db.day = (db.day + 1) % 3; save(); render(); showTab("dashboard"); }
-function cyclePlace() { const a = ["gym", "home_gear", "home_body"]; db.place = a[(a.indexOf(db.place) + 1) % 3]; save(); render(); }
-function addSteps() { db.steps += 1000; save(); render(); }
-function resetDay() { db.pNow = 0; db.fNow = 0; db.cNow = 0; save(); render(); }
-function resetOb() { db.ob = false; save(); location.reload(); }
-
-function addMacro() {
-  db.pNow += +document.getElementById("in-p").value || 0;
-  db.fNow += +document.getElementById("in-f").value || 0;
-  db.cNow += +document.getElementById("in-c").value || 0;
-  save(); render(); showTab("dashboard");
+function showApp() {
+  document.getElementById("p1").style.display = "none";
+  document.getElementById("p2").style.display = "none";
+  document.getElementById("p3").style.display = "block";
+  drw();
 }
 
-function quickMeal(p, f, c) { db.pNow += p; db.fNow += f; db.cNow += c; save(); render(); showTab("dashboard"); }
+function saveP() {
+  d.w = +document.getElementById("iw").value || 35;
+  d.m = +document.getElementById("im").value || 65;
+  d.h = +document.getElementById("ih").value || 160;
+  d.p = document.getElementById("ip").value.trim();
+  d.goal = document.getElementById("igoal").value;
+  d.lvl = document.getElementById("ilvl").value;
+  d.days = +document.getElementById("idays").value || 3;
+  d.mj = document.getElementById("imj").value;
+  d.s = +document.getElementById("is").value || 7.5;
+  d.sq = document.getElementById("isq").value;
+  d.dy = 0;
 
-function runCheckin() {
-  const nw = +document.getElementById("ci-w").value;
-  const nwaist = +document.getElementById("ci-waist").value;
-  const nsleep = +document.getElementById("ci-sleep").value;
-  const box = document.getElementById("ci-msg");
-  box.classList.remove("hidden");
-  if (nsleep < 6.5) box.innerText = "⚠️ Za krótki sen (<6.5h). Nie ucinamy kalorii — wydłuż sen o 45 min!";
-  else if (nwaist < db.waist) box.innerText = "✅ Pas spada! Zostawiamy obecne " + db.cal + " kcal.";
-  else { db.cal -= 150; db.c -= 37; box.innerText = "🔄 Zastój: obniżam kalorie o -150 kcal (do " + db.cal + " kcal)."; }
-  db.w = nw; db.waist = nwaist; db.sleep = nsleep; save(); render();
+  const base = (d.g === "male") ? 5 : -161;
+  const mult = d.days >= 4 ? 1.55 : 1.45;
+  const tdee = Math.round(((10 * d.m) + (6.25 * d.h) - (5 * d.w) + base) * mult);
+
+  d.bp = Math.round(d.m * 1.9);
+  d.tf = Math.round(d.m * 0.85);
+  d.k = (d.goal === "strength") ? tdee + 150 : tdee;
+  d.wc = Math.max(120, Math.round((d.k - (d.bp * 4 + d.tf * 9)) / 4));
+
+  sv();
+  showApp();
 }
 
-let tInt = null;
-function startTimer(sec) {
-  clearInterval(tInt);
-  let r = sec;
-  tInt = setInterval(() => {
-    r--;
-    document.getElementById("timer-txt").innerText = String(Math.floor(r / 60)).padStart(2, "0") + ":" + String(r % 60).padStart(2, "0");
-    if (r <= 0) { clearInterval(tInt); document.getElementById("timer-txt").innerText = "KONIEC!"; if (navigator.vibrate) navigator.vibrate([200, 100, 200]); }
-  }, 1000);
-}
-function stopTimer() { clearInterval(tInt); document.getElementById("timer-txt").innerText = "00:00"; }
+function drw() {
+  const mp = { gym: "Siłownia", home: "Dom+Sprzęt", body: "Dom" };
+  const lv = { beg: "Początkujący", mid: "Średni", adv: "Zaawansowany" };
+  const plans = buildPlan();
+  if (d.dy >= plans.length) d.dy = 0;
 
-function showTab(t) {
-  ["dashboard", "workout", "diet", "checkin"].forEach(x => {
-    document.getElementById("tab-" + x).classList.add("hidden");
-    document.getElementById("nav-" + x).className = "text-gray-400";
+  document.getElementById("t-m").innerText = mp[d.mj] + " • " + d.days + " dni";
+  document.getElementById("t-i").innerText = d.m + " kg • " + lv[d.lvl] + " • Sesje: " + d.history.length;
+  document.getElementById("kn").innerText = d.pn * 4 + d.fn * 9 + d.cn * 4;
+  document.getElementById("km").innerText = d.k;
+  document.getElementById("pn").innerText = d.pn;
+  document.getElementById("pm").innerText = d.bp;
+  document.getElementById("fn").innerText = d.fn;
+  document.getElementById("fm").innerText = d.tf;
+  document.getElementById("cn").innerText = d.cn;
+  document.getElementById("cm").innerText = d.wc;
+  document.getElementById("sn").innerText = d.st;
+
+  const wd = document.getElementById("wd");
+  wd.innerHTML = "";
+  plans.forEach((item, idx) => {
+    const opt = document.createElement("option");
+    opt.value = idx;
+    opt.textContent = item.n;
+    wd.appendChild(opt);
   });
-  document.getElementById("tab-" + t).classList.remove("hidden");
-  document.getElementById("nav-" + t).className = "text-emerald-400 font-bold";
-}
+  wd.value = d.dy;
 
-init();
+  const pl = plans[d.dy];
