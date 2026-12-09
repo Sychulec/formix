@@ -326,3 +326,71 @@ function drw(){
   var mp={gym:"Siłownia",garage:"Garaż",home:"Dom"},glM={cut:"REDUKCJA",bulk:"MASA",rec:"REKOMPOZYCJA"};
   document.getElementById("t-m").innerText="• "+(mp[d.mj]||"Siłownia")+" ("+(d.lv==="adv"?"Zaawansowany":"Początkujący")+")";
   document.getElementById("gl-b").innerText=glM[d.gl]||"PLAN";
+  document.getElementById("kn").innerText=d.pn*4+d.fn*9+d.cn*4;document.getElementById("km").innerText=d.k;
+  document.getElementById("pn").innerText=d.pn;document.getElementById("pm").innerText=d.bp;
+  document.getElementById("fn").innerText=d.fn;document.getElementById("fm").innerText=d.tf;
+  document.getElementById("cn").innerText=d.cn;document.getElementById("cm").innerText=d.wc;
+  document.getElementById("crd-txt").innerText=d.st+" kroków"+(d.crd==="no"?" (Bez cardio)":" • Cel: 8000 kroków / Cardio");
+  document.getElementById("cw").value=d.m;document.getElementById("cp").value=d.p;document.getElementById("cs").value=d.s;
+  var wk=d.wk||"07:00",trg=d.trg||"17:00";
+  document.getElementById("rem-list").innerHTML="⏰ <b>"+wk+"</b> — Pobudka + szklanka wody (500 ml)<br>🍳 <b>"+addH(wk,0.75)+"</b> — Posiłek 1 + Witamina D3 & Omega-3<br>🥗 <b>"+addH(wk,4.5)+"</b> — Posiłek 2 (Białko + Węglowodany)<br>🏋️ <b>"+trg+"</b> — <b>TRENING</b> ("+d.days.join(", ")+")<br>🍚 <b>"+addH(trg,1.5)+"</b> — Posiłek potreningowy + 5g Kreatyny<br>😴 <b>"+addH(wk,24-d.s-0.5)+"</b> — Przygotowanie do snu + Magnez";
+  var allD=["Pn","Wt","Śr","Cz","Pt","Sb","Nd"],plans=getPlans(),calH="",tIdx=0;
+  for(var i=0;i<7;i++){
+    var dn=allD[i],isTr=(d.days.indexOf(dn)>-1);
+    if(isTr){var pl=plans[tIdx%plans.length];tIdx++;calH+='<div class="box" style="border-color:#84ff00;padding:10px"><div class="row"><b>'+dn+' ('+trg+')</b><span class="grn" style="font-size:11px">TRENING</span></div><div class="sub" style="margin-top:3px">'+pl.n+'</div></div>';}
+    else{var cTxt=(d.crd==="yes")?"Cardio 30 min (rower/marsz) + regeneracja":(d.crd==="opt"?"Spacer 30-40 min (aktywna regeneracja)":"Pełny odpoczynek i sen");calH+='<div class="box" style="padding:10px;opacity:0.85"><div class="row"><b>'+dn+'</b><span class="sub">REGENERACJA</span></div><div class="sub" style="margin-top:3px">'+cTxt+'</div></div>';}
+  }
+  document.getElementById("cal-list").innerHTML=calH;
+  if(d.dy>=plans.length)d.dy=0;
+  var sel=document.getElementById("wd"),opt="";for(var j=0;j<plans.length;j++)opt+='<option value="'+j+'">'+plans[j].n+'</option>';
+  sel.innerHTML=opt;sel.value=d.dy;
+  var curP=plans[d.dy];
+  document.getElementById("wn").innerText=curP.n;
+  document.getElementById("w-day-tag").innerText=d.days.join(" • ")+" ("+trg+")";
+  var h="";
+  if(d.lv!=="adv")h+='<div class="box" style="border-color:#84ff00"><b class="grn">Wskazówka dla początkujących:</b><div class="sub" style="margin-top:4px;color:#e2e8f0">Zrób 5 min rozgrzewki. Wpisz ciężar i powtórzenia, odhacz serię (stoper ruszy sam), a algorytm sam zwiększy ciężar na kolejnym treningu!</div></div>';
+  for(var k=0;k<curP.e.length;k++){
+    var x=curP.e[k],id=x[0],nm=x[1],sc=x[2],dfW=x[3],t1=x[4],t2=x[5],t3=x[6];
+    var w=(d.lg[id]!==undefined)?d.lg[id]:dfW,sets=parseInt(sc.split("x")[0])||3;
+    var tip=(d.pr&&d.pr[id])?d.pr[id]:"Cel: wykonaj zakres "+sc+" z zapasem 1-2 powtórzeń.";
+    h+='<div class="box"><div class="row" style="margin-bottom:4px"><b>'+nm+'</b><span class="grn">'+sc+'</span></div><div style="font-size:12px;color:#84ff00;margin-bottom:6px"><b>Asystent:</b> '+tip+'</div><details style="margin-bottom:8px;font-size:12px;color:#cbd5e1"><summary style="cursor:pointer;color:#93c5fd">Instrukcja techniki (3 kroki)</summary><div style="margin-top:6px;line-height:1.45;background:#09090b;padding:8px;border-radius:8px">• '+t1+'<br>• '+t2+'<br>• <span style="color:#fca5a5">'+t3+'</span></div></details>';
+    for(var s=1;s<=sets;s++){var sk=id+"_"+s,rv=(d.rp&&d.rp[sk])?d.rp[sk]:"",cv=(d.ck&&d.ck[sk])?"checked":"";h+='<div class="g4" style="margin-top:6px"><span class="sub">S'+s+'</span><input type="number" step="0.5" value="'+w+'" onchange="uw(\''+id+'\',this.value)"><input type="number" value="'+rv+'" placeholder="powt" onchange="ur(\''+sk+'\',this.value)"><input type="checkbox" '+cv+' onchange="uc(\''+sk+'\',this.checked)" style="width:20px;height:20px"></div>';}
+    h+='</div>';
+  }
+  document.getElementById("exl").innerHTML=h;
+  renderDiet();
+}
+function renderDiet(){
+  var wk=d.wk||"07:00",lk=d.lk||["Jajka","Kurczak/Indyk","Ryż/Kasza"];
+  var prot=(lk.indexOf("Wołowina")>-1&&d.mi===1)?"chudej wołowiny":(lk.indexOf("Ryby")>-1&&d.mi===1?"łososia/dorsza":(lk.indexOf("Kurczak/Indyk")>-1?"piersi z kurczaka/indyka":"jajek lub twarogu"));
+  var carb=(lk.indexOf("Ziemniaki")>-1&&d.mi===1)?"ziemniaków":(lk.indexOf("Makaron")>-1&&d.mi===1?"makaronu":(lk.indexOf("Ryż/Kasza")>-1?"ryżu lub kaszy":"pieczywa żytniego"));
+  var bfast=(lk.indexOf("Twaróg/Skyr")>-1&&d.mi===1)?"300g Skyru naturalnego + płatki owsiane + owoce":"4 jajka + chleb żytni + warzywa";
+  var p1=Math.round(d.bp*0.3),p2=Math.round(d.bp*0.4),p3=Math.round(d.bp*0.3),c1=Math.round(d.wc*0.35),c2=Math.round(d.wc*0.4),c3=Math.round(d.wc*0.25);
+  document.getElementById("d-menu").innerHTML='<div class="box"><div class="row"><b>1. Śniadanie</b><span class="grn">'+addH(wk,0.75)+'</span></div><div class="sub" style="margin:4px 0">'+bfast+' (~'+p1+'g B / '+c1+'g W)</div><button type="button" class="btn" style="padding:8px" onclick="qF('+p1+',16,'+c1+')">Odhacz śniadanie</button></div><div class="box"><div class="row"><b>2. Obiad (Główny posiłek)</b><span class="grn">'+addH(wk,4.5)+'</span></div><div class="sub" style="margin:4px 0">'+Math.round(p2*4.5)+'g '+prot+' + '+Math.round(c2*(carb==="ziemniaków"?4.5:1.3))+'g '+carb+' + warzywa</div><button type="button" class="btn" style="padding:8px" onclick="qF('+p2+',14,'+c2+')">Odhacz obiad</button></div><div class="box"><div class="row"><b>3. Kolacja (Regeneracja)</b><span class="grn">'+addH(wk,11.5)+'</span></div><div class="sub" style="margin:4px 0">'+(lk.indexOf("Twaróg/Skyr")>-1?"250g twarogu/skyru + owoce/orzechy":"3 jajka + pieczywo pełnoziarniste + warzywa")+'</div><button type="button" class="btn" style="padding:8px" onclick="qF('+p3+',12,'+c3+')">Odhacz kolację</button></div>';
+  document.getElementById("q-foods").innerHTML='<button type="button" class="btn2" onclick="qF(28,20,2)">+ 4 jajka</button><button type="button" class="btn2" onclick="qF(54,3,0)">+ 250g mięsa/ryby</button><button type="button" class="btn2" onclick="qF(7,1,78)">+ 100g ryżu/makaronu</button><button type="button" class="btn2" onclick="qF(18,0,6)">+ Skyr / Twaróg</button><button type="button" class="btn2" onclick="qF(24,2,3)">+ Odżywka WPC</button><button type="button" class="btn2" onclick="qF(4,15,4)">+ Garść orzechów</button>';
+  document.getElementById("d-sup").innerHTML='• <b>'+addH(wk,0.75)+' (Do śniadania):</b> Witamina D3 (2000-4000 IU) + Kwasy Omega-3.<br>• <b>W ciągu dnia:</b> Minimum '+Math.round(d.m*35)+' ml wody (ok. '+(d.m*0.035).toFixed(1)+' litra).<br>• <b>'+addH(d.trg||"17:00",1.5)+' (Po treningu):</b> Monohydrat Kreatyny 5g dziennie (stała suplementacja).<br>• <b>'+addH(wk,24-d.s-0.75)+' (Przed snem):</b> Cytrynian lub Diglicynian Magnezu (300mg) dla głębokiego snu.';
+}
+function nxtMenu(){d.mi=(d.mi+1)%2;sv();renderDiet()}
+function dTab(n){for(var i=1;i<=3;i++){document.getElementById("dv"+i).style.display=(i===n)?"block":"none";document.getElementById("dt"+i).className=(i===n)?"btn":"btn2"}}
+function uw(i,v){d.lg[i]=+v||0;sv()}
+function ur(k,v){if(!d.rp)d.rp={};d.rp[k]=v;sv()}
+function uc(k,c){if(!d.ck)d.ck={};d.ck[k]=c;sv();if(c)stT(d.lv==="adv"?150:120)}
+function setD(){d.dy=+document.getElementById("wd").value;sv();drw()}
+function endW(){
+  var plans=getPlans(),p=plans[d.dy];if(!d.pr)d.pr={};
+  for(var i=0;i<p.e.length;i++){
+    var x=p.e[i],id=x[0],sc=x[2],dfW=x[3],sp=sc.split("x"),sets=parseInt(sp[0])||3,rng=sp[1]||"8-10",parts=rng.split("-"),mx=parseInt(parts[1]||parts[0])||10,allMax=true,minR=999,anyR=false;
+    for(var s=1;s<=sets;s++){var r=+(d.rp[id+"_"+s]||0);if(r>0){anyR=true;if(r<minR)minR=r;}if(r<mx)allMax=false;}
+    var curW=(d.lg[id]!==undefined)?+d.lg[id]:dfW;
+    if(allMax&&curW>0){var nw=curW+2.5;d.lg[id]=nw;d.pr[id]="Komplet "+mx+" powt.! Nowy ciężar: "+nw+" kg (cel: "+(parseInt(parts[0])||8)+" powt.).";}
+    else if(anyR){d.pr[id]="Ostatnio min. "+minR+" powt. przy "+curW+" kg — spróbuj dołożyć +1 powt.!";}
+  }
+  alert("Trening zapisany! Algorytm zaktualizował Twoje cele.");d.ck={};d.dy=(d.dy+1)%plans.length;sv();drw();tab("dash");
+}
+function addS(){d.st+=1000;sv();drw()}
+function rstF(){d.pn=0;d.fn=0;d.cn=0;sv();drw()}
+function addF(){d.pn+=+document.getElementById("ap").value||0;d.fn+=+document.getElementById("af").value||0;d.cn+=+document.getElementById("ac").value||0;sv();drw();tab("dash")}
+function qF(p,f,c){d.pn+=p;d.fn+=f;d.cn+=c;sv();drw();tab("dash")}
+function chk(){var nw=+document.getElementById("cw").value,np=+document.getElementById("cp").value,ns=+document.getElementById("cs").value,o=document.getElementById("cout");o.style.display="block";if(ns<6.5)o.innerText="Krótki sen (<6.5h). Algorytm chroni regenerację — nie ucinamy kalorii, zadbaj o sen!";else if(d.gl==="bulk"){d.k+=150;d.wc+=37;o.innerText="Cel Masa: dokładam +150 kcal (nowy cel: "+d.k+" kcal) dla stałego wzrostu siły."}else if(np<d.p)o.innerText="Obwód pasa spada! Zostawiamy obecne "+d.k+" kcal.";else{d.k-=150;d.wc=Math.max(50,d.wc-37);o.innerText="Zastój w pasie przy dobrym śnie: koryguję o -150 kcal (do "+d.k+" kcal)."}d.m=nw;d.p=np;d.s=ns;sv();drw()}
+var ti=null;function stT(s){clearInterval(ti);var r=s;ti=setInterval(function(){r--;var m=Math.floor(r/60),sc=r%60;document.getElementById("tm").innerText=(m<10?"0":"")+m+":"+(sc<10?"0":"")+sc;if(r<=0){clearInterval(ti);document.getElementById("tm").innerText="KONIEC!"}},1000)}
+function spT(){clearInterval(ti);document.getElementById("tm").innerText="00:00"}
