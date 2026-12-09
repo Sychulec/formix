@@ -1,0 +1,7 @@
+{
+  "name": "formix",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "npx -y serve -s . -l $PORT"
+  }
+}
