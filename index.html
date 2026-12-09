@@ -25,9 +25,9 @@ input,select{background:#1f2937;color:#fff;border:1px solid #374151;border-radiu
 
 <div id="p1" class="box" style="margin-top:40px">
   <h1 class="grn" style="text-align:center;margin:0 0 16px">FORMIX</h1>
-  <input id="cin" placeholder="Wpisz kod: FORMIX2026" style="text-align:center;margin-bottom:10px">
-  <button class="btn" onclick="goAuth()">ODBLOKUJ APLIKACJĘ</button>
-  <button class="btn2" style="width:100%;margin-top:10px" onclick="goTrial()">Testuj 7 dni za darmo</button>
+  <input id="cin" value="FORMIX2026" style="text-align:center;margin-bottom:10px">
+  <button type="button" class="btn" onclick="openOb()">ODBLOKUJ APLIKACJĘ</button>
+  <button type="button" class="btn2" style="width:100%;margin-top:10px" onclick="openOb()">Testuj 7 dni za darmo</button>
 </div>
 
 <div id="p2" class="box" style="display:none">
@@ -42,19 +42,19 @@ input,select{background:#1f2937;color:#fff;border:1px solid #374151;border-radiu
     <select id="imj"><option value="gym">Pełna siłownia</option><option value="home">Dom ze sprzętem</option><option value="body">Dom bez sprzętu</option></select>
   </div>
   <div style="margin-top:10px"><span class="sub">Sen (godz.)</span><input id="is" type="number" value="7"></div>
-  <button class="btn" style="margin-top:14px" onclick="saveP()">ZAPISZ I OBLICZ PLAN</button>
+  <button type="button" class="btn" style="margin-top:14px" onclick="saveP()">ZAPISZ I OBLICZ PLAN</button>
 </div>
 
 <div id="p3" style="display:none">
   <div class="row" style="margin-bottom:14px">
     <div><b style="font-size:20px">FORMIX</b> <span id="t-m" class="grn" style="font-size:12px"></span><div id="t-i" class="sub"></div></div>
-    <button class="btn2" onclick="chgM()">Zmień tryb</button>
+    <button type="button" class="btn2" onclick="chgM()">Zmień tryb</button>
   </div>
 
   <div id="v-dash">
     <div class="box">
-      <div class="row"><span class="sub">DIETA DZIŚ</span><button class="btn2" style="padding:4px 8px;font-size:11px" onclick="rstF()">Reset</button></div>
-      <div class="row" style="margin:10px 0"><b style="font-size:22px"><span id="kn">0</span> / <span id="km">2300</span> kcal</b><button class="btn" style="width:auto;padding:8px 14px" onclick="tab('diet')">+ Posiłek</button></div>
+      <div class="row"><span class="sub">DIETA DZIŚ</span><button type="button" class="btn2" style="padding:4px 8px;font-size:11px" onclick="rstF()">Reset</button></div>
+      <div class="row" style="margin:10px 0"><b style="font-size:22px"><span id="kn">0</span> / <span id="km">2300</span> kcal</b><button type="button" class="btn" style="width:auto;padding:8px 14px" onclick="tab('diet')">+ Posiłek</button></div>
       <div class="g3" style="text-align:center;font-size:12px">
         <div class="btn2">B: <b id="pn">0</b>/<span id="pm">170</span>g</div>
         <div class="btn2">T: <b id="fn">0</b>/<span id="fm">65</span>g</div>
@@ -65,34 +65,34 @@ input,select{background:#1f2937;color:#fff;border:1px solid #374151;border-radiu
       <div class="row" style="margin-bottom:10px"><b id="wn">Dzień 1: GÓRA A</b>
         <select id="wd" style="width:auto;margin:0" onchange="setD()"><option value="0">Dzień 1: Góra A</option><option value="1">Dzień 2: Nogi</option><option value="2">Dzień 3: Góra B</option></select>
       </div>
-      <button class="btn" onclick="tab('work')">ROZPOCZNIJ TRENING</button>
+      <button type="button" class="btn" onclick="tab('work')">ROZPOCZNIJ TRENING</button>
     </div>
     <div class="box row">
       <div><span class="sub">Kroki dziś</span><div style="font-size:20px;font-weight:700"><span id="sn">0</span> / 8500</div></div>
-      <button class="btn2" onclick="addS()">+1000 kroków</button>
+      <button type="button" class="btn2" onclick="addS()">+1000 kroków</button>
     </div>
   </div>
 
   <div id="v-work" style="display:none">
     <div class="box row" style="position:sticky;top:8px">
       <div><span class="sub">STOPER PRZERWY</span><div id="tm" style="font-size:24px;font-weight:700">00:00</div></div>
-      <div style="display:flex;gap:6px"><button class="btn2" onclick="stT(90)">90s</button><button class="btn2" onclick="stT(180)">3m</button><button class="btn2" onclick="spT()">X</button></div>
+      <div style="display:flex;gap:6px"><button type="button" class="btn2" onclick="stT(90)">90s</button><button type="button" class="btn2" onclick="stT(180)">3m</button><button type="button" class="btn2" onclick="spT()">X</button></div>
     </div>
     <div id="exl"></div>
-    <button class="btn" onclick="endW()">ZAKOŃCZ TRENING</button>
+    <button type="button" class="btn" onclick="endW()">ZAKOŃCZ TRENING</button>
   </div>
 
   <div id="v-diet" style="display:none">
     <div class="box">
       <b>Dodaj makro</b>
       <div class="g3" style="margin:8px 0"><input id="ap" type="number" placeholder="Białko"><input id="af" type="number" placeholder="Tłuszcz"><input id="ac" type="number" placeholder="Węgle"></div>
-      <button class="btn" onclick="addF()">+ Dodaj</button>
+      <button type="button" class="btn" onclick="addF()">+ Dodaj</button>
     </div>
     <div class="box">
       <b class="grn">Szybkie posiłki (kliknij):</b>
-      <button class="btn2" style="width:100%;text-align:left;margin-top:8px" onclick="qF(35,20,50)">Jajecznica (4 jajka) + 2 bułki (B:35 T:20 W:50)</button>
-      <button class="btn2" style="width:100%;text-align:left;margin-top:8px" onclick="qF(46,8,55)">Kurczak 200g + ziemniaki (B:46 T:8 W:55)</button>
-      <button class="btn2" style="width:100%;text-align:left;margin-top:8px" onclick="qF(45,10,55)">Twaróg 200g + skyr + banan (B:45 T:10 W:55)</button>
+      <button type="button" class="btn2" style="width:100%;text-align:left;margin-top:8px" onclick="qF(35,20,50)">Jajecznica (4 jajka) + 2 bułki (B:35 T:20 W:50)</button>
+      <button type="button" class="btn2" style="width:100%;text-align:left;margin-top:8px" onclick="qF(46,8,55)">Kurczak 200g + ziemniaki (B:46 T:8 W:55)</button>
+      <button type="button" class="btn2" style="width:100%;text-align:left;margin-top:8px" onclick="qF(45,10,55)">Twaróg 200g + skyr + banan (B:45 T:10 W:55)</button>
     </div>
   </div>
 
@@ -104,25 +104,25 @@ input,select{background:#1f2937;color:#fff;border:1px solid #374151;border-radiu
         <div><span class="sub">Pas</span><input id="cp" type="number"></div>
         <div><span class="sub">Sen (h)</span><input id="cs" type="number"></div>
       </div>
-      <button class="btn" onclick="chk()">PRZELICZ PLAN</button>
+      <button type="button" class="btn" onclick="chk()">PRZELICZ PLAN</button>
       <div id="cout" style="display:none;margin-top:10px;padding:10px;background:#064e3b;border-radius:10px;font-size:13px"></div>
     </div>
-    <button class="btn2" style="width:100%;color:#f87171" onclick="reP()">Wypełnij ankietę od nowa</button>
+    <button type="button" class="btn2" style="width:100%;color:#f87171" onclick="openOb()">Wypełnij ankietę od nowa</button>
   </div>
 
   <div class="nav">
-    <button id="nd" class="on" onclick="tab('dash')">Start</button>
-    <button id="nw" onclick="tab('work')">Trening</button>
-    <button id="ni" onclick="tab('diet')">Dieta</button>
-    <button id="nc" onclick="tab('check')">Korekta</button>
+    <button type="button" id="nd" class="on" onclick="tab('dash')">Start</button>
+    <button type="button" id="nw" onclick="tab('work')">Trening</button>
+    <button type="button" id="ni" onclick="tab('diet')">Dieta</button>
+    <button type="button" id="nc" onclick="tab('check')">Korekta</button>
   </div>
 </div>
 
 <script>
 var PL={gym:[{n:"Dzień 1: GÓRA A",e:[["g1","Modlitewnik EZ","3x8-10",25],["g2","Podciąganie / Drążek","4x6-10",55],["g3","Wyciskanie hantli skos","4x8-10",24],["g4","Wiosłowanie sztangą","3x8-10",60],["g5","Wznosy bokiem","4x12-15",10],["g6","Face Pull + Triceps","3x12-15",20]]},{n:"Dzień 2: NOGI",e:[["g7","Przysiad sztanga","4x6-10",80],["g8","RDL sztanga","3x8-10",70],["g9","Bułgary","3x8-12",14],["g10","Hip Thrust","3x8-12",90]]},{n:"Dzień 3: GÓRA B",e:[["g11","Prostowanie nad głową","3x10-12",22],["g12","Ławka pozioma","4x6-8",75],["g13","Wiosłowanie siedząc","4x8-12",55],["g14","OHP","3x6-10",42.5],["g15","Dipy + Wznosy bokiem","3x10-15",12]]}],home:[{n:"Góra A (Dom)",e:[["h1","Uginanie hantlami","3x8-12",12],["h2","Drążek / Guma","4x6-12",0],["h3","Wyciskanie hantli","4x8-12",18],["h4","Wiosłowanie hantlem","3x10-12",20]]},{n:"Nogi (Dom)",e:[["h5","Bułgary hantlami","4x8-12",12],["h6","RDL hantlami","4x10-12",18],["h7","Goblet + Plank","3x12-15",20]]},{n:"Góra B (Dom)",e:[["h8","Wyciskanie nad głowę","4x8-12",14],["h9","Pompki podwyższenie","4x10-15",0],["h10","Wiosło + Młotki","4x10-15",16]]}],body:[{n:"Góra (Bez sprzętu)",e:[["b1","Pompki klasyczne","4x8-15",0],["b2","Wiosłowanie pod stołem","4x8-12",0],["b3","Pike + Dipy krzesło","3x8-15",0]]},{n:"Nogi (Bez sprzętu)",e:[["b4","Bułgary kanapa","4x10-15",0],["b5","Mostek jednonóż","3x12-15",0]]},{n:"Góra B (Bez sprzętu)",e:[["b6","Pompki diamentowe","4x6-12",0],["b7","Pompki szerokie + Plank","3x10-15",0]]}]};
-var d=JSON.parse(localStorage.getItem("fx4")||"null")||{a:0,o:0,w:41,m:85,h:180,p:95,s:7,mj:"gym",k:2300,bp:170,tf:65,wc:260,pn:0,fn:0,cn:0,st:0,dy:0,lg:{}};
-function sv(){localStorage.setItem("fx4",JSON.stringify(d))}
-function ini(){document.getElementById("p1").style.display=d.a?"none":"block";document.getElementById("p2").style.display=(d.a&&!d.o)?"block":"none";document.getElementById("p3").style.display=(d.a&&d.o)?"block":"none";if(d.a&&d.o)drw()}
-function goAuth(){var v=document.getElementById("cin").value.trim().toUpperCase();if(v==="FORMIX2026"||v.indexOf("FORMIX")===0){d.a=1;sv();ini()}else alert("Wpisz: FORMIX2026")}
-function goTrial(){d.a=1;sv();ini()}
-function saveP(){d.w=+document.getElementById("iw").value||41;d.m=+document.getElementById("im").value||85;d.h=+document.getElementById("ih").value||180;d.p=+document.getElementById("ip").value||95;d.mj=document.getElementById("imj").value;d.s=+document.getElementById("is").value||7;var td=Math.round(((10*d.m)+(6.25*d.h)-(5*d.w)+5)*1.45);d.bp=Math.round(d.m*2);d.tf=Math.round(d.m*0.8);d.k=td-350;d.wc=Math.max(100,Math.round((d.k-(d.bp*4+d.tf*9))/4));d.o=1;sv();ini()}
+var d={w:41,m:85,h:180,p:95,s:7,mj:"gym",k:2300,bp:170,tf:65,wc:260,pn:0,fn:0,cn:0,st:0,dy:0,lg:{}};
+try{var s=localStorage.getItem("fx5");if(s){d=JSON.parse(s);showApp()}}catch(e){}
+function sv(){try{localStorage.setItem("fx5",JSON.stringify(d))}catch(e){}}
+function openOb(){document.getElementById("p1").style.display="none";document.getElementById("p2").style.display="block";document.getElementById("p3").style.display="none"}
+function showApp(){document.getElementById("p1").style.display="none";document.getElementById("p2").style.display="none";document.getElementById("p3").style.display="block";drw()}
+function saveP(){d.w=+document.getElementById("iw").value||41;d.m=+document.getElementById("im").value||85;d.h=+document.getElementById("ih").value||180;d.p=+document.getElementById("ip").value||95;d.mj=document.getElementById("imj").value;d.s=+document.getElementById("is").value||7;var td=Math.round(((10*d.m)+(6.25*d.h)-(5*d.w)+5)*1.45);d.bp=Math.round(d.m*2);d.tf=Math.round(d.m*0.8);d.k=td-350;d.wc=Math.max(100,Math.round((d.k-(d.bp*4+d.tf*9))/4));sv();showApp()}
