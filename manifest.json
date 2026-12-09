@@ -4,10 +4,10 @@
   "start_url": "/",
   "display": "standalone",
   "background_color": "#05070b",
-  "theme_color": "#84ff00",
+  "theme_color": "#76ff03",
   "icons": [
     {
-      "src": "Formix_ Siła w neonowej poświacie.png",
+      "src": "tlo.png",
       "sizes": "512x512",
       "type": "image/png"
     }
