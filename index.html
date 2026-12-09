@@ -6,23 +6,27 @@
 <title>FORMIX — Twój Algorytm Formy</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#05070b">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <style>
 *{box-sizing:border-box;font-family:'Segoe UI',Roboto,sans-serif}
-html,body{margin:0;padding:0;min-height:100vh;background:#05070b;color:#f8fafc}
-.bg-fixed{position:fixed;inset:0;background:url('Formix_ Siła w neonowej poświacie.png') center top/cover no-repeat;z-index:0}
-.bg-tint{position:fixed;inset:0;background:linear-gradient(180deg,rgba(5,7,11,0.05) 0%,rgba(5,7,11,0.45) 55%,rgba(5,7,11,0.85) 100%);z-index:1}
-.wrap{position:relative;z-index:2;max-width:410px;margin:0 auto;padding:190px 14px 95px}
-.box{background:rgba(12,16,23,0.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(118,255,3,0.28);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 10px 30px rgba(0,0,0,0.7)}
-.btn{background:linear-gradient(135deg,#84ff00 0%,#4caf50 100%);color:#041a08;border:none;border-radius:12px;padding:14px;width:100%;font-weight:900;font-size:14px;letter-spacing:0.8px;text-transform:uppercase;cursor:pointer}
-.btn2{background:rgba(255,255,255,0.07);color:#e2e8f0;border:1px solid rgba(118,255,3,0.3);border-radius:12px;padding:11px;cursor:pointer;font-weight:600}
-input,select{background:rgba(8,11,16,0.9);color:#fff;border:1px solid rgba(118,255,3,0.35);border-radius:10px;padding:11px;width:100%;margin-top:4px;font-size:15px}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-.g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;align-items:center}
-.nav{position:fixed;bottom:0;left:0;right:0;max-width:440px;margin:0 auto;background:rgba(8,10,15,0.95);border-top:1px solid rgba(118,255,3,0.28);display:grid;grid-template-columns:1fr 1fr 1fr 1fr;padding:12px 0;z-index:20;backdrop-filter:blur(10px)}
-.nav button{background:none;border:none;color:#64748b;font-weight:700;font-size:12px;text-transform:uppercase;cursor:pointer}
+html,body{margin:0;padding:0;min-height:100vh;width:100%;overflow-x:hidden;background:#05070b;color:#f8fafc}
+.bg-fixed{position:fixed;inset:0;background:url('Formix_ Siła w neonowej poświacie.png') center/cover no-repeat;z-index:0}
+.bg-tint{position:fixed;inset:0;background:linear-gradient(180deg,rgba(5,7,11,0.12) 0%,rgba(5,7,11,0.9) 58%,#05070b 100%);z-index:1}
+.wrap{position:relative;z-index:2;max-width:410px;margin:0 auto;padding:175px 12px 95px}
+.box{width:100%;background:rgba(12,16,23,0.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(118,255,3,0.28);border-radius:16px;padding:13px;margin-bottom:11px}
+.btn{width:100%;min-width:0;background:linear-gradient(135deg,#84ff00 0%,#4caf50 100%);color:#041a08;border:none;border-radius:12px;padding:12px 8px;font-weight:800;font-size:13px;cursor:pointer;text-align:center}
+.btn2{width:100%;min-width:0;background:rgba(255,255,255,0.07);color:#e2e8f0;border:1px solid rgba(118,255,3,0.32);border-radius:12px;padding:10px 6px;font-weight:600;font-size:12px;cursor:pointer;text-align:center}
+.chip{background:rgba(255,255,255,0.06);color:#cbd5e1;border:1px solid rgba(148,163,184,0.3);border-radius:10px;padding:8px 4px;font-size:11px;font-weight:700;cursor:pointer;text-align:center}
+.chip.sel{background:rgba(132,255,0,0.2);color:#84ff00;border-color:#84ff00}
+input,select{width:100%;min-width:0;background:rgba(8,11,16,0.94);color:#fff;border:1px solid rgba(118,255,3,0.35);border-radius:10px;padding:9px 8px;font-size:13px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.g4{display:grid;grid-template-columns:26px minmax(0,1fr) minmax(0,1fr) 30px;gap:6px;align-items:center}
+.g7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.nav{position:fixed;bottom:0;left:0;right:0;max-width:410px;margin:0 auto;background:rgba(8,11,16,0.97);border-top:1px solid rgba(118,255,3,0.28);display:grid;grid-template-columns:repeat(5,1fr);padding:9px 2px;z-index:20}
+.nav button{background:none;border:none;color:#64748b;font-weight:700;font-size:11px;padding:3px 0;cursor:pointer}
 .nav .on{color:#84ff00}
-.row{display:flex;justify-content:space-between;align-items:center}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .grn{color:#84ff00}.sub{color:#94a3b8;font-size:12px}
 </style>
 </head>
@@ -30,134 +34,295 @@ input,select{background:rgba(8,11,16,0.9);color:#fff;border:1px solid rgba(118,2
 <div class="bg-fixed"></div>
 <div class="bg-tint"></div>
 <div class="wrap">
-<div id="p1" style="padding-top:40px;text-align:center">
-  <div class="box">
-    <div style="font-size:11px;letter-spacing:2.5px;color:#84ff00;margin-bottom:6px;font-weight:700">100% NATURAL • BEZ ŚCIEMY</div>
-    <p style="color:#e2e8f0;font-size:13px;margin:0 0 14px">Twój osobisty algorytm treningu i diety</p>
-    <input id="cin" value="FORMIX2026" style="text-align:center;letter-spacing:2px;font-weight:700;margin-bottom:12px">
-    <button type="button" class="btn" onclick="openOb()">ODBLOKUJ SWÓJ PLAN</button>
-    <button type="button" class="btn2" style="width:100%;margin-top:10px;font-size:13px" onclick="openOb()">Rozpocznij 7-dniowy test za 0 zł</button>
-  </div>
-  <div class="box" style="text-align:center">
-    <div style="font-size:11px;letter-spacing:2px;color:#84ff00;margin-bottom:6px;font-weight:700">NASZ MANIFEST • BEZ FILTRÓW</div>
-    <p style="font-size:12px;color:#cbd5e1;line-height:1.5;margin:0">„Nie potrzebujesz cudownych spalaczy ani przerobionych zdjęć. Potrzebujesz planu, który pilnuje Twojego snu, obwodu pasa i ciężaru.”</p>
-  </div>
-</div>
-<div id="p2" class="box" style="display:none;margin-top:40px">
-  <div style="font-size:11px;letter-spacing:2px;color:#84ff00;text-align:center;font-weight:700">KROK 1 • PERSONALIZACJA</div>
-  <h2 style="text-align:center;margin:6px 0 14px">Wybierz profil</h2>
-  <div class="g2" style="margin-bottom:12px">
-    <button type="button" id="btn-f" class="btn2" onclick="setG('female')">♀ ONA</button>
-    <button type="button" id="btn-m" class="btn2" style="border-color:#84ff00;color:#84ff00" onclick="setG('male')">♂ ON</button>
-  </div>
-  <div class="g2">
-    <div><span class="sub">Wiek</span><input id="iw" type="number" value="41"></div>
-    <div><span class="sub">Waga (kg)</span><input id="im" type="number" value="85"></div>
-    <div><span class="sub">Wzrost (cm)</span><input id="ih" type="number" value="180"></div>
-    <div><span class="sub">Pas (cm)</span><input id="ip" type="number" value="95"></div>
-  </div>
-  <div style="margin-top:10px"><span class="sub">Gdzie ćwiczysz?</span>
-    <select id="imj"><option value="gym">Pełna siłownia</option><option value="home">Dom ze sprzętem (hantle/drążek)</option><option value="body">Dom bez sprzętu</option></select>
-  </div>
-  <div style="margin-top:10px"><span class="sub">Średni sen (godz.)</span><input id="is" type="number" value="7"></div>
-  <button type="button" class="btn" style="margin-top:16px" onclick="saveP()">STWÓRZ MÓJ ALGORYTM</button>
-</div>
-
-<div id="p3" style="display:none">
-  <div class="box row" style="padding:12px 16px">
-    <div><b class="grn" style="font-size:20px;letter-spacing:2px">FORMIX</b> <span id="t-m" style="font-size:11px;background:rgba(132,255,0,0.15);color:#84ff00;padding:3px 8px;border-radius:6px"></span><div id="t-i" class="sub" style="margin-top:2px"></div></div>
-    <button type="button" class="btn2" style="font-size:12px;padding:8px 12px" onclick="chgM()">Zmień tryb</button>
-  </div>
-
-  <div id="v-dash">
+  <div id="p1" style="padding-top:25px;text-align:center">
     <div class="box">
-      <div class="row"><span class="sub" style="letter-spacing:1px">BILANS DNIA</span><button type="button" class="btn2" style="padding:4px 8px;font-size:11px" onclick="rstF()">Reset</button></div>
-      <div class="row" style="margin:10px 0"><b style="font-size:22px"><span id="kn">0</span> / <span id="km">2300</span> <span class="grn" style="font-size:14px">kcal</span></b><button type="button" class="btn" style="width:auto;padding:9px 14px;font-size:12px" onclick="tab('diet')">+ Posiłek</button></div>
-      <div class="g3" style="text-align:center;font-size:12px">
-        <div class="btn2">B: <b id="pn" class="grn">0</b>/<span id="pm">170</span>g</div>
-        <div class="btn2">T: <b id="fn" class="grn">0</b>/<span id="fm">65</span>g</div>
-        <div class="btn2">W: <b id="cn" class="grn">0</b>/<span id="cm">260</span>g</div>
+      <div style="font-size:11px;letter-spacing:2px;color:#84ff00;margin-bottom:6px;font-weight:800">JEDEN CZŁOWIEK = JEDEN PLAN</div>
+      <p style="color:#e2e8f0;font-size:13px;margin:0 0 14px">Twój osobisty trener i asystent żywieniowy dopasowany do Twojego życia.</p>
+      <input id="cin" value="FORMIX2026" style="text-align:center;letter-spacing:2px;font-weight:700;margin-bottom:10px">
+      <button type="button" class="btn" onclick="openOb()">START — WYPEŁNIJ ANKIETĘ</button>
+      <button type="button" class="btn2" style="margin-top:8px;border-color:#84ff00;color:#84ff00" onclick="instApp()">📲 DODAJ NA EKRAN TELEFONU</button>
+      <div id="inst-tip" style="display:none;margin-top:8px;font-size:12px;line-height:1.45;color:#cbd5e1;text-align:left;background:rgba(0,0,0,0.65);padding:8px;border-radius:8px"></div>
+    </div>
+  </div>
+
+  <div id="p2" class="box" style="display:none;margin-top:10px">
+    <div class="row" style="margin-bottom:8px">
+      <span style="font-size:11px;letter-spacing:1.5px;color:#84ff00;font-weight:800">ANKIETA OSOBISTA</span>
+      <span id="ob-lbl" class="sub">Krok 1 z 3</span>
+    </div>
+    <div id="ob1">
+      <h3 style="margin:0 0 10px;font-size:15px">1. Kim jesteś i jaki masz cel?</h3>
+      <div class="g2" style="margin-bottom:10px">
+        <button type="button" id="btn-f" class="btn2" onclick="setG('female')">♀ ONA</button>
+        <button type="button" id="btn-m" class="btn2" style="border-color:#84ff00;color:#84ff00" onclick="setG('male')">♂ ON</button>
+      </div>
+      <div class="g2" style="margin-bottom:8px">
+        <div><span class="sub">Wiek</span><input id="iw" type="number" value="35"></div>
+        <div><span class="sub">Waga (kg)</span><input id="im" type="number" value="85"></div>
+        <div><span class="sub">Wzrost (cm)</span><input id="ih" type="number" value="180"></div>
+        <div><span class="sub">Pas (cm)</span><input id="ip" type="number" value="95"></div>
+      </div>
+      <div style="margin-bottom:8px"><span class="sub">Poziom zaawansowania</span>
+        <select id="ilv"><option value="beg">Początkujący (instrukcje krok po kroku)</option><option value="adv">Zaawansowany (większa objętość i ciężar)</option></select>
+      </div>
+      <div style="margin-bottom:12px"><span class="sub">Główny cel</span>
+        <select id="igl"><option value="cut">Redukcja tkanki tłuszczowej</option><option value="bulk">Masa mięśniowa i siła</option><option value="rec">Rekompozycja / Zdrowa forma</option></select>
+      </div>
+      <button type="button" class="btn" onclick="obStep(2)">DALEJ: SPRZĘT I DNI TRENINGU →</button>
+    </div>
+
+    <div id="ob2" style="display:none">
+      <h3 style="margin:0 0 10px;font-size:15px">2. Gdzie i kiedy ćwiczysz?</h3>
+      <div style="margin-bottom:8px"><span class="sub">Miejsce treningu</span>
+        <select id="imj"><option value="gym">Profesjonalna siłownia</option><option value="garage">Garaż / Własna mała siłownia</option><option value="home">Dom (hantle lub bez sprzętu)</option></select>
+      </div>
+      <div style="margin-bottom:8px"><span class="sub">Dostępny sprzęt (zaznacz):</span>
+        <div class="g3" style="margin-top:4px" id="eq-box">
+          <div class="chip sel" onclick="tg(this)">Hantle</div>
+          <div class="chip sel" onclick="tg(this)">Sztanga</div>
+          <div class="chip sel" onclick="tg(this)">Ławka</div>
+          <div class="chip" onclick="tg(this)">Drążek</div>
+          <div class="chip sel" onclick="tg(this)">Maszyny</div>
+          <div class="chip" onclick="tg(this)">Brak sprzętu</div>
+        </div>
+      </div>
+      <div style="margin-bottom:8px"><span class="sub">Wybierz dni treningowe w tygodniu:</span>
+        <div class="g7" style="margin-top:4px" id="day-box">
+          <div class="chip sel" onclick="tg(this)">Pn</div>
+          <div class="chip" onclick="tg(this)">Wt</div>
+          <div class="chip sel" onclick="tg(this)">Śr</div>
+          <div class="chip sel" onclick="tg(this)">Cz</div>
+          <div class="chip" onclick="tg(this)">Pt</div>
+          <div class="chip sel" onclick="tg(this)">Sb</div>
+          <div class="chip" onclick="tg(this)">Nd</div>
+        </div>
+      </div>
+      <div class="g2" style="margin-bottom:12px">
+        <div><span class="sub">Godzina treningu</span><input id="itrg" type="time" value="17:00"></div>
+        <div><span class="sub">Cardio / Aktywność</span><select id="icrd"><option value="opt">Spacery / Lekkie cardio</option><option value="yes">Cardio 2-3x w tygodniu</option><option value="no">Bez cardio</option></select></div>
+      </div>
+      <div class="g2">
+        <button type="button" class="btn2" onclick="obStep(1)">← WSTECZ</button>
+        <button type="button" class="btn" onclick="obStep(3)">DALEJ: CO LUBISZ JEŚĆ →</button>
       </div>
     </div>
-    <div class="box">
-      <div class="row" style="margin-bottom:10px"><b id="wn">Dzień 1: GÓRA A</b>
-        <select id="wd" style="width:auto;margin:0;padding:6px 10px;font-size:12px" onchange="setD()"><option value="0">Dzień 1: Góra A</option><option value="1">Dzień 2: Nogi</option><option value="2">Dzień 3: Góra B</option></select>
+
+    <div id="ob3" style="display:none">
+      <h3 style="margin:0 0 10px;font-size:15px">3. Zaznacz, co lubisz jeść i rytm dnia</h3>
+      <div style="margin-bottom:8px"><span class="sub">Zaznacz produkty, które LUBISZ (z nich ułożymy posiłki):</span>
+        <div class="g3" style="margin-top:4px" id="lk-box">
+          <div class="chip sel" onclick="tg(this)">Kurczak/Indyk</div>
+          <div class="chip sel" onclick="tg(this)">Jajka</div>
+          <div class="chip sel" onclick="tg(this)">Wołowina</div>
+          <div class="chip" onclick="tg(this)">Ryby</div>
+          <div class="chip sel" onclick="tg(this)">Twaróg/Skyr</div>
+          <div class="chip sel" onclick="tg(this)">Ryż/Kasza</div>
+          <div class="chip sel" onclick="tg(this)">Ziemniaki</div>
+          <div class="chip sel" onclick="tg(this)">Chleb/Płatki</div>
+          <div class="chip" onclick="tg(this)">Makaron</div>
+        </div>
       </div>
-      <button type="button" class="btn" onclick="tab('work')">▶ ROZPOCZNIJ TRENING</button>
-    </div>
-    <div class="box row">
-      <div><span class="sub">Aktywność (Kroki)</span><div style="font-size:20px;font-weight:700"><span id="sn">0</span> <span class="sub">/ 8500</span></div></div>
-      <button type="button" class="btn2" style="color:#84ff00" onclick="addS()">+1000 kroków</button>
-    </div>
-  </div>
-  <div id="v-work" style="display:none">
-    <div class="box row" style="position:sticky;top:8px;z-index:10">
-      <div><span class="sub">STOPER PRZERWY</span><div id="tm" class="grn" style="font-size:24px;font-weight:800">00:00</div></div>
-      <div style="display:flex;gap:6px"><button type="button" class="btn2" onclick="stT(90)">90s</button><button type="button" class="btn2" onclick="stT(180)">3m</button><button type="button" class="btn2" onclick="spT()">X</button></div>
-    </div>
-    <div id="exl"></div>
-    <button type="button" class="btn" onclick="endW()">ZAKOŃCZ I ZAPISZ TRENING ✓</button>
-  </div>
-
-  <div id="v-diet" style="display:none">
-    <div class="box">
-      <b class="grn">Dodaj makro posiłku</b>
-      <div class="g3" style="margin:8px 0"><input id="ap" type="number" placeholder="Białko"><input id="af" type="number" placeholder="Tłuszcz"><input id="ac" type="number" placeholder="Węgle"></div>
-      <button type="button" class="btn" onclick="addF()">+ Dodaj do bilansu</button>
-    </div>
-    <div class="box">
-      <b class="grn" style="font-size:13px">Ulubione zestawy (kliknij, aby dodać):</b>
-      <button type="button" class="btn2" style="width:100%;text-align:left;margin-top:8px;font-size:12px" onclick="qF(35,20,50)">🍳 Jajecznica (4 jajka) + 2 bułki (B:35 T:20 W:50)</button>
-      <button type="button" class="btn2" style="width:100%;text-align:left;margin-top:8px;font-size:12px" onclick="qF(46,8,55)">🍗 Pierś z kurczaka 200g + ziemniaki (B:46 T:8 W:55)</button>
-      <button type="button" class="btn2" style="width:100%;text-align:left;margin-top:8px;font-size:12px" onclick="qF(45,10,55)">🧀 Twaróg 200g + skyr + banan (B:45 T:10 W:55)</button>
-    </div>
-  </div>
-
-  <div id="v-check" style="display:none">
-    <div class="box">
-      <b class="grn">Cotygodniowy Check-in Algorytmu</b>
-      <div class="g3" style="margin:8px 0">
-        <div><span class="sub">Waga</span><input id="cw" type="number" step="0.1"></div>
-        <div><span class="sub">Pas</span><input id="cp" type="number"></div>
-        <div><span class="sub">Sen (h)</span><input id="cs" type="number"></div>
+      <div class="g3" style="margin-bottom:8px">
+        <div><span class="sub">Pobudka</span><input id="iwk" type="time" value="07:00"></div>
+        <div><span class="sub">Sen (godz.)</span><input id="is" type="number" step="0.5" value="7.5"></div>
+        <div><span class="sub">Posiłki</span><select id="iml"><option value="3">3 dziennie</option><option value="4" selected>4 dziennie</option></select></div>
       </div>
-      <button type="button" class="btn" onclick="chk()">PRZELICZ MÓJ PLAN</button>
-      <div id="cout" style="display:none;margin-top:10px;padding:12px;background:rgba(132,255,0,0.15);border:1px solid #84ff00;border-radius:10px;font-size:13px"></div>
+      <div style="margin-bottom:12px"><span class="sub">Alergie / czego unikać / uwagi zdrowotne:</span>
+        <input id="imed" placeholder="np. brak, bez laktozy, ból kolana...">
+      </div>
+      <div class="g2">
+        <button type="button" class="btn2" onclick="obStep(2)">← WSTECZ</button>
+        <button type="button" class="btn" onclick="saveP()">UTWÓRZ INDYWIDUALNY PLAN ✓</button>
+      </div>
     </div>
-    <button type="button" class="btn2" style="width:100%;color:#f87171" onclick="openOb()">Zmień ankietę od nowa</button>
   </div>
+  <div id="p3" style="display:none">
+    <div class="box row" style="padding:10px 12px">
+      <div><b class="grn" style="font-size:18px;letter-spacing:1.5px">FORMIX</b> <span id="t-m" class="sub"></span></div>
+      <button type="button" class="btn2" style="width:auto;padding:6px 10px" onclick="openOb()">Edytuj ankietę</button>
+    </div>
 
-  <div class="nav">
-    <button type="button" id="nd" class="on" onclick="tab('dash')">Start</button>
-    <button type="button" id="nw" onclick="tab('work')">Trening</button>
-    <button type="button" id="ni" onclick="tab('diet')">Dieta</button>
-    <button type="button" id="nc" onclick="tab('check')">Korekta</button>
+    <div id="v-dash">
+      <div class="box" style="border-color:#84ff00">
+        <div class="row"><span class="sub" style="letter-spacing:1px">ASYSTENT DNIA I PRZYPOMNIENIA</span><span id="gl-b" class="grn" style="font-size:11px;font-weight:800"></span></div>
+        <div id="rem-list" style="margin-top:8px;font-size:12px;line-height:1.55;color:#e2e8f0"></div>
+      </div>
+      <div class="box">
+        <div class="row"><span class="sub">BILANS KALORII I MAKRO</span><button type="button" class="btn2" style="width:auto;padding:4px 8px;font-size:11px" onclick="rstF()">Resetuj</button></div>
+        <div class="row" style="margin:8px 0"><b style="font-size:21px"><span id="kn">0</span> / <span id="km" class="grn">2300</span> kcal</b></div>
+        <div class="g3" style="text-align:center;font-size:11px">
+          <div class="btn2">B: <b id="pn" class="grn">0</b>/<span id="pm">170</span>g</div>
+          <div class="btn2">T: <b id="fn" class="grn">0</b>/<span id="fm">65</span>g</div>
+          <div class="btn2">W: <b id="cn" class="grn">0</b>/<span id="cm">260</span>g</div>
+        </div>
+      </div>
+      <div class="box">
+        <div class="row" style="margin-bottom:8px"><b id="wn">Dzisiejszy trening</b><span id="w-day-tag" class="grn" style="font-size:11px;font-weight:700"></span></div>
+        <button type="button" class="btn" onclick="tab('work')">▶ ROZPOCZNIJ TRENING</button>
+      </div>
+      <div class="box row">
+        <div><span class="sub">Cardio i Kroki</span><div id="crd-txt" style="font-size:13px;font-weight:700;margin-top:2px">0 kroków</div></div>
+        <button type="button" class="btn2" style="width:auto;padding:8px 12px;color:#84ff00" onclick="addS()">+1000 kroków / Cardio</button>
+      </div>
+    </div>
+
+    <div id="v-cal" style="display:none">
+      <div class="box">
+        <b class="grn">Twój Kalendarz Tygodniowy</b>
+        <div class="sub" style="margin:4px 0 10px">Algorytm rozłożył treningi, cardio i regenerację na wybrane przez Ciebie dni:</div>
+        <div id="cal-list"></div>
+      </div>
+    </div>
+
+    <div id="v-work" style="display:none">
+      <div class="box row" style="position:sticky;top:6px;z-index:10">
+        <div><span class="sub">STOPER PRZERWY</span><div id="tm" class="grn" style="font-size:20px;font-weight:800">00:00</div></div>
+        <div style="display:flex;gap:6px"><button type="button" class="btn2" style="width:auto;padding:8px 10px" onclick="stT(90)">90s</button><button type="button" class="btn2" style="width:auto;padding:8px 10px" onclick="stT(120)">2m</button><button type="button" class="btn2" style="width:auto;padding:8px 10px" onclick="spT()">Stop</button></div>
+      </div>
+      <div class="box row" style="padding:8px 12px">
+        <span class="sub">Wybierz sesję:</span>
+        <select id="wd" style="width:auto;padding:6px 8px" onchange="setD()"></select>
+      </div>
+      <div id="exl"></div>
+      <button type="button" class="btn" onclick="endW()">ZAKOŃCZ I ZAPISZ TRENING ✓</button>
+    </div>
+
+    <div id="v-diet" style="display:none">
+      <div class="box g3" style="padding:8px">
+        <button type="button" id="dt1" class="btn" style="padding:8px 4px;font-size:11px" onclick="dTab(1)">1. Jadłospis</button>
+        <button type="button" id="dt2" class="btn2" style="padding:8px 4px;font-size:11px" onclick="dTab(2)">2. Dodaj posiłek</button>
+        <button type="button" id="dt3" class="btn2" style="padding:8px 4px;font-size:11px" onclick="dTab(3)">3. Suplementy</button>
+      </div>
+      <div id="dv1">
+        <div class="box">
+          <div class="row"><b class="grn">Posiłki z produktów, które lubisz</b><button type="button" class="btn2" style="width:auto;padding:5px 9px;font-size:11px" onclick="nxtMenu()">Wymień zestaw</button></div>
+          <div id="d-menu" style="margin-top:8px"></div>
+        </div>
+      </div>
+      <div id="dv2" style="display:none">
+        <div class="box">
+          <b class="grn">Kliknij, co zjadłeś lub wpisz makro:</b>
+          <div id="q-foods" class="g2" style="margin-top:8px"></div>
+          <div class="g3" style="margin:10px 0 8px"><input id="ap" type="number" placeholder="Białko (g)"><input id="af" type="number" placeholder="Tłuszcz (g)"><input id="ac" type="number" placeholder="Węgle (g)"></div>
+          <button type="button" class="btn" onclick="addF()">+ Dodaj do bilansu dnia</button>
+        </div>
+      </div>
+      <div id="dv3" style="display:none">
+        <div class="box">
+          <b class="grn">Harmonogram Suplementacji i Nawodnienia</b>
+          <div id="d-sup" style="margin-top:8px;font-size:12px;line-height:1.6;color:#e2e8f0"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="v-check" style="display:none">
+      <div class="box">
+        <b class="grn">Cotygodniowa Kontrola i Aktualizacja Planu</b>
+        <div class="sub" style="margin:4px 0 10px">Algorytm sprawdza postępy, regenerację i sen przed zmianą kalorii:</div>
+        <div class="g3" style="margin-bottom:10px">
+          <div><span class="sub">Waga (kg)</span><input id="cw" type="number" step="0.1"></div>
+          <div><span class="sub">Pas (cm)</span><input id="cp" type="number"></div>
+          <div><span class="sub">Sen (h)</span><input id="cs" type="number" step="0.5"></div>
+        </div>
+        <button type="button" class="btn" onclick="chk()">PRZELICZ I ZAKTUALIZUJ PLAN</button>
+        <div id="cout" style="display:none;margin-top:10px;padding:10px;background:rgba(132,255,0,0.12);border-radius:10px;font-size:12px;line-height:1.5"></div>
+      </div>
+    </div>
+
+    <div class="nav">
+      <button type="button" id="nd" class="on" onclick="tab('dash')">Start</button>
+      <button type="button" id="ncal" onclick="tab('cal')">Kalendarz</button>
+      <button type="button" id="nw" onclick="tab('work')">Trening</button>
+      <button type="button" id="ni" onclick="tab('diet')">Dieta</button>
+      <button type="button" id="nc" onclick="tab('check')">Kontrola</button>
+    </div>
   </div>
 </div>
-</div>
-
 <script>
-var PL={gym:[{n:"Dzień 1: GÓRA A",e:[["g1","Modlitewnik EZ","3x8-10",25],["g2","Podciąganie / Drążek","4x6-10",55],["g3","Wyciskanie hantli skos","4x8-10",24],["g4","Wiosłowanie sztangą","3x8-10",60],["g5","Wznosy bokiem","4x12-15",10],["g6","Face Pull + Triceps","3x12-15",20]]},{n:"Dzień 2: NOGI",e:[["g7","Przysiad sztanga","4x6-10",80],["g8","RDL sztanga","3x8-10",70],["g9","Bułgary","3x8-12",14],["g10","Hip Thrust","3x8-12",90]]},{n:"Dzień 3: GÓRA B",e:[["g11","Prostowanie nad głową","3x10-12",22],["g12","Ławka pozioma","4x6-8",75],["g13","Wiosłowanie siedząc","4x8-12",55],["g14","OHP","3x6-10",42.5],["g15","Dipy + Wznosy bokiem","3x10-15",12]]}],home:[{n:"Góra A (Dom)",e:[["h1","Uginanie hantlami","3x8-12",12],["h2","Drążek / Guma","4x6-12",0],["h3","Wyciskanie hantli","4x8-12",18],["h4","Wiosłowanie hantlem","3x10-12",20]]},{n:"Nogi (Dom)",e:[["h5","Bułgary hantlami","4x8-12",12],["h6","RDL hantlami","4x10-12",18],["h7","Goblet + Plank","3x12-15",20]]},{n:"Góra B (Dom)",e:[["h8","Wyciskanie nad głowę","4x8-12",14],["h9","Pompki podwyższenie","4x10-15",0],["h10","Wiosło + Młotki","4x10-15",16]]}],body:[{n:"Góra (Bez sprzętu)",e:[["b1","Pompki klasyczne","4x8-15",0],["b2","Wiosłowanie pod stołem","4x8-12",0],["b3","Pike + Dipy krzesło","3x8-15",0]]},{n:"Nogi (Bez sprzętu)",e:[["b4","Bułgary kanapa","4x10-15",0],["b5","Mostek jednonóż","3x12-15",0]]},{n:"Góra B (Bez sprzętu)",e:[["b6","Pompki diamentowe","4x6-12",0],["b7","Pompki szerokie + Plank","3x10-15",0]]}]};
-var d={g:"male",w:41,m:85,h:180,p:95,s:7,mj:"gym",k:2300,bp:170,tf:65,wc:260,pn:0,fn:0,cn:0,st:0,dy:0,lg:{}};
-try{var s=localStorage.getItem("fx_neon");if(s){d=JSON.parse(s);showApp()}}catch(e){}
-function sv(){try{localStorage.setItem("fx_neon",JSON.stringify(d))}catch(e){}}
-function setG(x){d.g=x;document.getElementById("btn-m").style.borderColor=(x==="male")?"#84ff00":"rgba(118,255,3,0.3)";document.getElementById("btn-f").style.borderColor=(x==="female")?"#84ff00":"rgba(118,255,3,0.3)"}
-function openOb(){document.getElementById("p1").style.display="none";document.getElementById("p2").style.display="block";document.getElementById("p3").style.display="none"}
+var d={g:"male",w:35,m:85,h:180,p:95,s:7.5,mj:"gym",lv:"beg",gl:"cut",eq:["Hantle","Sztanga","Ławka","Maszyny"],days:["Pn","Śr","Cz","Sb"],trg:"17:00",crd:"opt",lk:["Kurczak/Indyk","Jajka","Twaróg/Skyr","Ryż/Kasza","Ziemniaki","Chleb/Płatki"],wk:"07:00",ml:4,med:"",k:2300,bp:170,tf:65,wc:260,pn:0,fn:0,cn:0,st:0,dy:0,lg:{},rp:{},ck:{},pr:{},mi:0};
+var EX_DB={
+  gym_beg:[
+    {n:"Trening A: Góra Ciała (Początkujący)",e:[
+      ["bp","Wyciskanie sztangi/hantli na ławce płaskiej","3x8-10",30,"Pozycja: stopy płasko, łopatki ściągnięte do ławki.","Ruch: opuść ciężar powoli (2s) do klatki, wyciśnij w górę.","Uwaga: nie odrywaj pośladków od ławki."],
+      ["rw","Ściąganie drążka wyciągu górnego (Plecy)","3x10-12",35,"Pozycja: chwyt nieco szerzej niż barki, klatka wypięta.","Ruch: ściągnij drążek do górnej części klatki.","Uwaga: nie bujaj tułowiem do tyłu."],
+      ["oh","Wyciskanie hantli nad głowę siedząc (Barki)","3x8-10",10,"Pozycja: plecy oparte o ławkę, brzuch spięty.","Ruch: wyciśnij hantle nad głowę, opuść do linii uszu.","Uwaga: nie wyginaj dolnych pleców."],
+      ["bc","Uginanie ramion (Biceps) + Prostowanie (Triceps)","3x10-12",8,"Pozycja: łokcie przyklejone blisko boków tułowia.","Ruch: pełny kontrolowany zakres ruchu bez szarpania.","Uwaga: trzymaj nadgarstki prosto."]
+    ]},
+    {n:"Trening B: Nogi i Brzuch (Początkujący)",e:[
+      ["sq","Przysiad z hantlem przy klatce — Goblet (Uda)","3x8-10",14,"Pozycja: stopy nieco szerzej niż biodra.","Ruch: zejdź biodrami w dół między kolana, plecy proste.","Uwaga: kolana kieruj w stronę palców stóp."],
+      ["rd","Rumuński martwy ciąg z hantlami (Tył uda)","3x8-10",14,"Pozycja: lekko ugięte kolana, plecy proste.","Ruch: wypychaj biodra mocno w tył, opuść hantle do piszczeli.","Uwaga: ruch idzie z biodra, nie garb pleców."],
+      ["lg","Wypychanie nóg na suwnicy lub wykroki","3x10-12",50,"Pozycja: stopy stabilnie na platformie/podłodze.","Ruch: płynny ruch w dół do kąta 90° i wyprost.","Uwaga: nie blokuj kolan na górze."],
+      ["pl","Deska — Plank na przedramionach (Brzuch)","3x35s",0,"Pozycja: łokcie pod barkami, ciało w linii prostej.","Ruch: mocno napnij brzuch i pośladki.","Uwaga: nie opuszczaj bioder w dół."]
+    ]},
+    {n:"Trening C: Całe Ciało FBW (Początkujący)",e:[
+      ["pu","Wiosłowanie hantlem w oparciu o ławkę (Plecy)","3x10-12",12,"Pozycja: ręka i kolano na ławce, plecy płasko.","Ruch: ciągnij łokieć w stronę biodra.","Uwaga: nie skręcaj tułowia."],
+      ["in","Wyciskanie hantli na ławce skośnej 30° (Klatka)","3x8-10",12,"Pozycja: łopatki ściągnięte do oparcia.","Ruch: opuść hantle po bokach klatki i wyciśnij.","Uwaga: kontroluj ruch w dół."],
+      ["lr","Wznosy hantli bokiem stojąc (Barki)","3x12-15",5,"Pozycja: lekko ugięte łokcie.","Ruch: unieś hantle na boki do linii barków.","Uwaga: nie unoś barków do uszu."]
+    ]}
+  ],
+  gym_adv:[
+    {n:"Trening A: Góra — Siła (Zaawansowany)",e:[
+      ["bp","Wyciskanie sztangi na ławce płaskiej","4x6-8",65,"Mostek piersiowy, stopy wbite w podłogę.","Kontrolowane opuszczenie do mostka, dynamiczny wycisk.","Pełna stabilizacja łopatek."],
+      ["rw","Wiosłowanie sztangą w opadzie tułowia","4x8-10",55,"Tułów pochylony 45°, plecy sztywne.","Prowadź sztangę do dolnej części brzucha.","Bez szarpania z lędźwi."],
+      ["oh","Wyciskanie żołnierskie sztangi stojąc (OHP)","3x6-8",35,"Pośladki i brzuch maksymalnie napięte.","Wyciśnij sztangę pionowo nad głowę.","Nie odchylaj tułowia."],
+      ["bc","Uginanie ze sztangą łamaną + Francuskie wyciskanie","3x8-10",25,"Łokcie nieruchomo przy tułowiu/głowie.","Pełny zakres z wolną fazą opuszczania (2-3s).","Kontroluj każdy ruch."]
+    ]},
+    {n:"Trening B: Nogi — Siła (Zaawansowany)",e:[
+      ["sq","Przysiad klasyczny ze sztangą na plecach","4x6-8",75,"Sztanga na kapturach, pełny wdech do przepony.","Zejdź poniżej kąta prostego, wyjdź dynamicznie.","Kolana w linii palców."],
+      ["rd","Rumuński martwy ciąg ze sztangą (RDL)","4x8-10",70,"Sztanga prowadzona przy samych udach.","Maksymalne cofnięcie bioder.","Kręgosłup neutralny."],
+      ["lg","Przysiad bułgarski z hantlami","3x8-10",18,"Tylna stopa na ławce, lekki pochyl tułowia.","Opuść biodro pionowo w dół, wypchnij z pięty.","Stabilna miednica."]
+    ]},
+    {n:"Trening C: Góra — Hipertrofia (Zaawansowany)",e:[
+      ["pu","Podciąganie na drążku nachwytem","4x6-10",0,"Start z pełnego zwisu, barki ściągnięte.","Ciągnij klatkę do drążka.","Pełne rozciągnięcie na dole."],
+      ["in","Wyciskanie hantli na skosie 30°","4x8-10",22,"Łopatki cofnięte i obniżone.","Głębokie rozciągnięcie klatki na dole.","Stałe napięcie mięśniowe."],
+      ["lr","Wznosy bokiem z pauzą + Face Pull","4x12-15",8,"Tułów lekko pochylony.","Zatrzymaj ciężar na 0,5s na górze.","Zero zamachu z bioder."]
+    ]}
+  ],
+  garage:[
+    {n:"Garaż A: Góra (Sztanga / Hantle / Ławka)",e:[
+      ["gb","Wyciskanie sztangi lub hantli na ławce","4x8-10",40,"Łopatki mocno ściągnięte do ławki.","Opuszczaj powoli (2s), wyciśnij dynamicznie.","Stopy stabilnie na ziemi."],
+      ["gr","Wiosłowanie sztangą lub hantlem jednorącz","4x8-12",35,"Plecy płasko jak stół, brzuch napięty.","Ciągnij ciężar do biodra, nie do szyi.","Nie szarp tułowiem."],
+      ["go","Wyciskanie nad głowę + Wznosy bokiem","3x10-12",20,"Brzuch i pośladki spięte.","Prowadź ciężar płynnie w pełnym zakresie.","Nie wyginaj pleców."]
+    ]},
+    {n:"Garaż B: Dół i Core (Wolne ciężary)",e:[
+      ["gs","Przysiad ze sztangą lub hantlami","4x8-10",45,"Klatka wypięta, ciężar na środku stopy.","Zejdź nisko w dół, wypchnij się z pięt.","Kolana nie uciekają do środka."],
+      ["gd","Martwy ciąg rumuński (Sztanga/Hantle)","4x8-10",45,"Lekko ugięte kolana, plecy proste.","Cofaj biodra w tył aż poczujesz rozciąganie tyłu uda.","Trzymaj ciężar blisko nóg."],
+      ["gp","Deska — Plank z obciążeniem lub bez","3x45s",0,"Łokcie pod barkami.","Maksymalne spięcie mięśni głębokich brzucha.","Równy oddech."]
+    ]}
+  ],
+  home:[
+    {n:"Dom A: Całe ciało (Hantle / Masa ciała)",e:[
+      ["hs","Przysiad z hantlem lub klasyczny","3x12-15",10,"Stopy na szerokość barków.","Siadaj głęboko w dół i w tył.","Pięty przyklejone do podłogi."],
+      ["hp","Pompki na podłodze lub na podwyższeniu","3x8-15",0,"Ciało proste jak deska.","Zejdź klatką nisko, łokcie pod kątem 45°.","Jeśli trudno, oprzyj dłonie o kanapę."],
+      ["hr","Wiosłowanie hantlem w oparciu o krzesło","3x10-12",10,"Plecy równolegle do podłogi.","Ciągnij łokieć w stronę biodra.","Pełna kontrola ruchu."],
+      ["hb","Mostek biodrowy + Deska (Plank)","3x15",0,"Mocno spięty brzuch i pośladki.","Unieś biodra w górę i przytrzymaj sekundę.","Nie wyginaj lędźwi."]
+    ]}
+  ]
+};
+var dpEv=null;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dpEv=e});
+function instApp(){if(dpEv){dpEv.prompt();dpEv=null}else{var b=document.getElementById("inst-tip");b.style.display=(b.style.display==="block")?"none":"block";b.innerHTML=/iPhone|iPad/.test(navigator.userAgent)?"<b>iPhone:</b> Kliknij <b>Udostępnij</b> (na dole) → <b>Do ekranu początkowego</b>.":"<b>Android:</b> Kliknij <b>3 kropki (⋮)</b> → <b>Dodaj do ekranu głównego</b>."}}
+function tg(el){el.classList.toggle("sel")}
+function getSel(id){var a=[],els=document.getElementById(id).querySelectorAll(".chip.sel");for(var i=0;i<els.length;i++)a.push(els[i].innerText);return a}
+function obStep(n){for(var i=1;i<=3;i++)document.getElementById("ob"+i).style.display=(i===n)?"block":"none";document.getElementById("ob-lbl").innerText="Krok "+n+" z 3"}
+function setG(x){d.g=x;document.getElementById("btn-m").style.borderColor=(x==="male")?"#84ff00":"rgba(118,255,3,0.32)";document.getElementById("btn-f").style.borderColor=(x==="female")?"#84ff00":"rgba(118,255,3,0.32)"}
+function openOb(){document.getElementById("p1").style.display="none";document.getElementById("p2").style.display="block";document.getElementById("p3").style.display="none";obStep(1)}
 function showApp(){document.getElementById("p1").style.display="none";document.getElementById("p2").style.display="none";document.getElementById("p3").style.display="block";drw()}
-function saveP(){d.w=+document.getElementById("iw").value||41;d.m=+document.getElementById("im").value||85;d.h=+document.getElementById("ih").value||180;d.p=+document.getElementById("ip").value||95;d.mj=document.getElementById("imj").value;d.s=+document.getElementById("is").value||7;var base=(d.g==="male")?5:-161;var td=Math.round(((10*d.m)+(6.25*d.h)-(5*d.w)+base)*1.45);d.bp=Math.round(d.m*2);d.tf=Math.round(d.m*0.8);d.k=td-350;d.wc=Math.max(100,Math.round((d.k-(d.bp*4+d.tf*9))/4));sv();showApp()}
-function drw(){var mp={gym:"Siłownia",home:"Dom+Sprzęt",body:"Dom"};document.getElementById("t-m").innerText=mp[d.mj];document.getElementById("t-i").innerText=d.m+"kg • Pas "+d.p+"cm";document.getElementById("kn").innerText=d.pn*4+d.fn*9+d.cn*4;document.getElementById("km").innerText=d.k;document.getElementById("pn").innerText=d.pn;document.getElementById("pm").innerText=d.bp;document.getElementById("fn").innerText=d.fn;document.getElementById("fm").innerText=d.tf;document.getElementById("cn").innerText=d.cn;document.getElementById("cm").innerText=d.wc;document.getElementById("sn").innerText=d.st;document.getElementById("wd").value=d.dy;document.getElementById("cw").value=d.m;document.getElementById("cp").value=d.p;document.getElementById("cs").value=d.s;var pl=PL[d.mj][d.dy]||PL.gym[0];document.getElementById("wn").innerText=pl.n;var h="";for(var i=0;i<pl.e.length;i++){var x=pl.e[i],w=(d.lg[x[0]]!==undefined)?d.lg[x[0]]:x[3];h+='<div class="box"><div class="row" style="margin-bottom:8px"><b>'+x[1]+'</b><span class="grn">'+x[2]+'</span></div>';for(var s=1;s<=3;s++){h+='<div class="g4" style="margin-top:6px"><span class="sub">S'+s+'</span><input type="number" step="0.5" value="'+w+'" onchange="uw(\''+x[0]+'\',this.value)"><input type="number" placeholder="powt"><input type="checkbox" onchange="if(this.checked)stT(120)" style="width:22px;height:22px"></div>'}h+='</div>'}document.getElementById("exl").innerHTML=h}
-function uw(i,v){d.lg[i]=+v||0;sv()}
-function setD(){d.dy=+document.getElementById("wd").value;sv();drw()}
-function endW(){alert("Trening zapisany!");d.dy=(d.dy+1)%3;sv();drw();tab("dash")}
-function chgM(){var a=["gym","home","body"];d.mj=a[(a.indexOf(d.mj)+1)%3];sv();drw()}
-function addS(){d.st+=1000;sv();drw()}
-function rstF(){d.pn=0;d.fn=0;d.cn=0;sv();drw()}
-function addF(){d.pn+=+document.getElementById("ap").value||0;d.fn+=+document.getElementById("af").value||0;d.cn+=+document.getElementById("ac").value||0;sv();drw();tab("dash")}
-function qF(p,f,c){d.pn+=p;d.fn+=f;d.cn+=c;sv();drw();tab("dash")}
-function chk(){var nw=+document.getElementById("cw").value,np=+document.getElementById("cp").value,ns=+document.getElementById("cs").value,o=document.getElementById("cout");o.style.display="block";if(ns<6.5)o.innerText="Krótki sen (<6.5h). Nie ucinamy kalorii — śpij dłużej!";else if(np<d.p)o.innerText="Pas spada! Zostawiamy "+d.k+" kcal.";else{d.k-=150;d.wc-=37;o.innerText="Zastój: obniżam o -150 kcal (do "+d.k+" kcal)."}d.m=nw;d.p=np;d.s=ns;sv();drw()}
-var ti=null;function stT(s){clearInterval(ti);var r=s;ti=setInterval(function(){r--;var m=Math.floor(r/60),sc=r%60;document.getElementById("tm").innerText=(m<10?"0":"")+m+":"+(sc<10?"0":"")+sc;if(r<=0){clearInterval(ti);document.getElementById("tm").innerText="KONIEC!"}},1000)}
-function spT(){clearInterval(ti);document.getElementById("tm").innerText="00:00"}
-function tab(t){var a=["dash","work","diet","check"],b=["nd","nw","ni","nc"];for(var i=0;i<4;i++){document.getElementById("v-"+a[i]).style.display=(a[i]===t)?"block":"none";document.getElementById(b[i]).className=(a[i]===t)?"on":""}}
-</script>
-</body>
-</html>
+function saveP(){
+  d.w=+document.getElementById("iw").value||35;d.m=+document.getElementById("im").value||85;d.h=+document.getElementById("ih").value||180;d.p=+document.getElementById("ip").value||95;
+  d.lv=document.getElementById("ilv").value;d.gl=document.getElementById("igl").value;d.mj=document.getElementById("imj").value;
+  d.eq=getSel("eq-box");d.days=getSel("day-box");if(!d.days.length)d.days=["Pn","Śr","Pt"];
+  d.trg=document.getElementById("itrg").value||"17:00";d.crd=document.getElementById("icrd").value;
+  d.lk=getSel("lk-box");if(!d.lk.length)d.lk=["Jajka","Kurczak/Indyk","Ziemniaki"];
+  d.wk=document.getElementById("iwk").value||"07:00";d.s=+document.getElementById("is").value||7.5;d.ml=+document.getElementById("iml").value||4;d.med=document.getElementById("imed").value;
+  var bmr=(d.g==="male")?(10*d.m+6.25*d.h-5*d.w+5):(10*d.m+6.25*d.h-5*d.w-161);
+  var tdee=bmr*1.45;
+  d.k=Math.round(d.gl==="cut"?tdee-350:(d.gl==="bulk"?tdee+300:tdee));
+  d.bp=Math.round(d.m*2);d.tf=Math.round(d.m*0.85);d.wc=Math.max(50,Math.round((d.k-d.bp*4-d.tf*9)/4));
+  sv();showApp();
+}
+function getPlans(){if(d.mj==="gym")return(d.lv==="adv")?EX_DB.gym_adv:EX_DB.gym_beg;if(d.mj==="garage")return EX_DB.garage;return EX_DB.home}
+function addH(t,add){var p=t.split(":"),m=(+p[0]||7)*60+(+p[1]||0)+Math.round(add*60);m=(m+1440)%1440;var hh=Math.floor(m/60),mm=m%60;return(hh<10?"0":"")+hh+":"+(mm<10?"0":"")+mm}
+function drw(){
+  var mp={gym:"Siłownia",garage:"Garaż",home:"Dom"},glM={cut:"REDUKCJA",bulk:"MASA",rec:"REKOMPOZYCJA"};
+  document.getElementById("t-m").innerText="• "+(mp[d.mj]||"Siłownia")+" ("+(d.lv==="adv"?"Zaawansowany":"Początkujący")+")";
+  document.getElementById("gl-b").innerText=glM[d.gl]||"PLAN";
