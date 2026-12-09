@@ -28,6 +28,7 @@ input,select{width:100%;min-width:0;background:rgba(8,11,16,0.94);color:#fff;bor
 .nav .on{color:#84ff00}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .grn{color:#84ff00}.sub{color:#94a3b8;font-size:12px}
+.card-item{padding:9px;margin-bottom:8px;background:rgba(255,255,255,0.05);border:1px solid rgba(118,255,3,0.25);border-radius:10px}
 </style>
 </head>
 <body>
@@ -39,8 +40,8 @@ input,select{width:100%;min-width:0;background:rgba(8,11,16,0.94);color:#fff;bor
       <div style="font-size:11px;letter-spacing:2px;color:#84ff00;margin-bottom:6px;font-weight:800">JEDEN CZŁOWIEK = JEDEN PLAN</div>
       <p style="color:#e2e8f0;font-size:13px;margin:0 0 14px">Twój osobisty trener i asystent żywieniowy dopasowany do Twojego życia.</p>
       <input id="cin" value="FORMIX2026" style="text-align:center;letter-spacing:2px;font-weight:700;margin-bottom:10px">
-      <button type="button" class="btn" onclick="openOb()">START — WYPEŁNIJ ANKIETĘ</button>
-      <button type="button" class="btn2" style="margin-top:8px;border-color:#84ff00;color:#84ff00" onclick="instApp()">📲 DODAJ NA EKRAN TELEFONU</button>
+      <button type="button" class="btn" id="btn-start">START — WYPEŁNIJ ANKIETĘ</button>
+      <button type="button" class="btn2" style="margin-top:8px;border-color:#84ff00;color:#84ff00" id="btn-inst">📲 DODAJ NA EKRAN TELEFONU</button>
       <div id="inst-tip" style="display:none;margin-top:8px;font-size:12px;line-height:1.45;color:#cbd5e1;text-align:left;background:rgba(0,0,0,0.65);padding:8px;border-radius:8px"></div>
     </div>
   </div>
@@ -53,8 +54,8 @@ input,select{width:100%;min-width:0;background:rgba(8,11,16,0.94);color:#fff;bor
     <div id="ob1">
       <h3 style="margin:0 0 10px;font-size:15px">1. Kim jesteś i jaki masz cel?</h3>
       <div class="g2" style="margin-bottom:10px">
-        <button type="button" id="btn-f" class="btn2" onclick="setG('female')">♀ ONA</button>
-        <button type="button" id="btn-m" class="btn2" style="border-color:#84ff00;color:#84ff00" onclick="setG('male')">♂ ON</button>
+        <button type="button" id="btn-f" class="btn2">♀ ONA</button>
+        <button type="button" id="btn-m" class="btn2" style="border-color:#84ff00;color:#84ff00">♂ ON</button>
       </div>
       <div class="g2" style="margin-bottom:8px">
         <div><span class="sub">Wiek</span><input id="iw" type="number" value="35"></div>
@@ -68,7 +69,7 @@ input,select{width:100%;min-width:0;background:rgba(8,11,16,0.94);color:#fff;bor
       <div style="margin-bottom:12px"><span class="sub">Główny cel</span>
         <select id="igl"><option value="cut">Redukcja tkanki tłuszczowej</option><option value="bulk">Masa mięśniowa i siła</option><option value="rec">Rekompozycja / Zdrowa forma</option></select>
       </div>
-      <button type="button" class="btn" onclick="obStep(2)">DALEJ: SPRZĘT I DNI TRENINGU →</button>
+      <button type="button" class="btn" id="btn-s2">DALEJ: SPRZĘT I DNI TRENINGU →</button>
     </div>
 
     <div id="ob2" style="display:none">
@@ -76,50 +77,35 @@ input,select{width:100%;min-width:0;background:rgba(8,11,16,0.94);color:#fff;bor
       <div style="margin-bottom:8px"><span class="sub">Miejsce treningu</span>
         <select id="imj"><option value="gym">Profesjonalna siłownia</option><option value="garage">Garaż / Własna mała siłownia</option><option value="home">Dom (hantle lub bez sprzętu)</option></select>
       </div>
-      <div style="margin-bottom:8px"><span class="sub">Dostępny sprzęt (zaznacz):</span>
+      <div style="margin-bottom:8px"><span class="sub">Dostępny sprzęt (dotknij, aby zaznaczyć):</span>
         <div class="g3" style="margin-top:4px" id="eq-box">
-          <div class="chip sel" onclick="tg(this)">Hantle</div>
-          <div class="chip sel" onclick="tg(this)">Sztanga</div>
-          <div class="chip sel" onclick="tg(this)">Ławka</div>
-          <div class="chip" onclick="tg(this)">Drążek</div>
-          <div class="chip sel" onclick="tg(this)">Maszyny</div>
-          <div class="chip" onclick="tg(this)">Brak sprzętu</div>
+          <div class="chip sel">Hantle</div><div class="chip sel">Sztanga</div><div class="chip sel">Ławka</div>
+          <div class="chip">Drążek</div><div class="chip sel">Maszyny</div><div class="chip">Brak sprzętu</div>
         </div>
       </div>
-      <div style="margin-bottom:8px"><span class="sub">Wybierz dni treningowe w tygodniu:</span>
+      <div style="margin-bottom:8px"><span class="sub">Dni treningowe w tygodniu:</span>
         <div class="g7" style="margin-top:4px" id="day-box">
-          <div class="chip sel" onclick="tg(this)">Pn</div>
-          <div class="chip" onclick="tg(this)">Wt</div>
-          <div class="chip sel" onclick="tg(this)">Śr</div>
-          <div class="chip sel" onclick="tg(this)">Cz</div>
-          <div class="chip" onclick="tg(this)">Pt</div>
-          <div class="chip sel" onclick="tg(this)">Sb</div>
-          <div class="chip" onclick="tg(this)">Nd</div>
+          <div class="chip sel">Pn</div><div class="chip">Wt</div><div class="chip sel">Śr</div>
+          <div class="chip sel">Cz</div><div class="chip">Pt</div><div class="chip sel">Sb</div><div class="chip">Nd</div>
         </div>
       </div>
       <div class="g2" style="margin-bottom:12px">
         <div><span class="sub">Godzina treningu</span><input id="itrg" type="time" value="17:00"></div>
-        <div><span class="sub">Cardio / Aktywność</span><select id="icrd"><option value="opt">Spacery / Lekkie cardio</option><option value="yes">Cardio 2-3x w tygodniu</option><option value="no">Bez cardio</option></select></div>
+        <div><span class="sub">Cardio</span><select id="icrd"><option value="opt">Spacery / Lekkie cardio</option><option value="yes">Cardio 2-3x w tygodniu</option><option value="no">Bez cardio</option></select></div>
       </div>
       <div class="g2">
-        <button type="button" class="btn2" onclick="obStep(1)">← WSTECZ</button>
-        <button type="button" class="btn" onclick="obStep(3)">DALEJ: CO LUBISZ JEŚĆ →</button>
+        <button type="button" class="btn2" id="btn-b1">← WSTECZ</button>
+        <button type="button" class="btn" id="btn-s3">DALEJ: CO LUBISZ JEŚĆ →</button>
       </div>
     </div>
 
     <div id="ob3" style="display:none">
-      <h3 style="margin:0 0 10px;font-size:15px">3. Zaznacz, co lubisz jeść i rytm dnia</h3>
-      <div style="margin-bottom:8px"><span class="sub">Zaznacz produkty, które LUBISZ (z nich ułożymy posiłki):</span>
+      <h3 style="margin:0 0 10px;font-size:15px">3. Co lubisz jeść i rytm dnia</h3>
+      <div style="margin-bottom:8px"><span class="sub">Zaznacz produkty, które LUBISZ:</span>
         <div class="g3" style="margin-top:4px" id="lk-box">
-          <div class="chip sel" onclick="tg(this)">Kurczak/Indyk</div>
-          <div class="chip sel" onclick="tg(this)">Jajka</div>
-          <div class="chip sel" onclick="tg(this)">Wołowina</div>
-          <div class="chip" onclick="tg(this)">Ryby</div>
-          <div class="chip sel" onclick="tg(this)">Twaróg/Skyr</div>
-          <div class="chip sel" onclick="tg(this)">Ryż/Kasza</div>
-          <div class="chip sel" onclick="tg(this)">Ziemniaki</div>
-          <div class="chip sel" onclick="tg(this)">Chleb/Płatki</div>
-          <div class="chip" onclick="tg(this)">Makaron</div>
+          <div class="chip sel">Kurczak/Indyk</div><div class="chip sel">Jajka</div><div class="chip sel">Wołowina</div>
+          <div class="chip">Ryby</div><div class="chip sel">Twaróg/Skyr</div><div class="chip sel">Ryż/Kasza</div>
+          <div class="chip sel">Ziemniaki</div><div class="chip sel">Chleb/Płatki</div><div class="chip">Makaron</div>
         </div>
       </div>
       <div class="g3" style="margin-bottom:8px">
@@ -127,12 +113,12 @@ input,select{width:100%;min-width:0;background:rgba(8,11,16,0.94);color:#fff;bor
         <div><span class="sub">Sen (godz.)</span><input id="is" type="number" step="0.5" value="7.5"></div>
         <div><span class="sub">Posiłki</span><select id="iml"><option value="3">3 dziennie</option><option value="4" selected>4 dziennie</option></select></div>
       </div>
-      <div style="margin-bottom:12px"><span class="sub">Alergie / czego unikać / uwagi zdrowotne:</span>
+      <div style="margin-bottom:12px"><span class="sub">Alergie / uwagi zdrowotne:</span>
         <input id="imed" placeholder="np. brak, bez laktozy, ból kolana...">
       </div>
       <div class="g2">
-        <button type="button" class="btn2" onclick="obStep(2)">← WSTECZ</button>
-        <button type="button" class="btn" onclick="saveP()">UTWÓRZ INDYWIDUALNY PLAN ✓</button>
+        <button type="button" class="btn2" id="btn-b2">← WSTECZ</button>
+        <button type="button" class="btn" id="btn-save">UTWÓRZ INDYWIDUALNY PLAN ✓</button>
       </div>
     </div>
   </div>
@@ -140,8 +126,14 @@ input,select{width:100%;min-width:0;background:rgba(8,11,16,0.94);color:#fff;bor
   <div id="p3" style="display:none">
     <div class="box row" style="padding:10px 12px">
       <div><b class="grn" style="font-size:18px;letter-spacing:1.5px">FORMIX</b> <span id="t-m" class="sub"></span></div>
-      <button type="button" class="btn2" style="width:auto;padding:6px 10px" onclick="openOb()">Edytuj ankietę</button>
+      <button type="button" class="btn2" style="width:auto;padding:6px 10px" id="btn-edit">Edytuj ankietę</button>
     </div>
 
     <div id="v-dash">
       <div class="box" style="border-color:#84ff00">
+        <div class="row"><span class="sub" style="letter-spacing:1px">ASYSTENT DNIA I PRZYPOMNIENIA</span><span id="gl-b" class="grn" style="font-size:11px;font-weight:800"></span></div>
+        <div id="rem-list" style="margin-top:8px;font-size:12px;line-height:1.65;color:#e2e8f0;white-space:pre-line"></div>
+      </div>
+      <div class="box">
+        <div class="row"><span class="sub">BILANS KALORII I MAKRO</span><button type="button" class="btn2" style="width:auto;padding:4px 8px;font-size:11px" id="btn-rst">Resetuj</button></div>
+        <div class="row" style="margin:8px 0"><b style="font-size:21px"><span id="kn">0</span> / <span id="km" class="grn">2300</span> kcal</b></div>
