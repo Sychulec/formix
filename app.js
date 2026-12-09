@@ -58,19 +58,6 @@ const EX_DB = {
 };
 let d = {
   g: "female", w: 35, m: 65, h: 160, p: "", goal: "glutes",
-  lvl: "beg", days: 3, mj: "body", s: 7.5, sq: "ok",
-  k: 1850, bp: 120, tf: 55, wc: 215,
-  pn: 0, fn: 0, cn: 0, st: 0, dy: 0, lg: {}, reps: {}, history: [],
-  diet: { p: "all", c: "all", f: "all", m: 4, like: "", hate: "" }
-};
-
-try {
-  const saved = localStorage.getItem("fx_neon");
-  if (saved) {
-    d = Object.assign(d, JSON.parse(saved));
-    showApp();
-  }
-} catch (e) {}
 
 function sv() {
   try { localStorage.setItem("fx_neon", JSON.stringify(d)); } catch (e) {}
@@ -317,3 +304,92 @@ function renderDiet() {
   const list = document.getElementById("meal-list");
   if (!list) return;
   if (!d.diet) d.diet = { p: "all", c: "all", f: "all", m: 4, like: "", hate: "" };
+  document.getElementById("dp-p").value = d.diet.p;
+  document.getElementById("dp-c").value = d.diet.c;
+  document.getElementById("dp-f").value = d.diet.f;
+  document.getElementById("dp-m").value = d.diet.m;
+  document.getElementById("dp-like").value = d.diet.like;
+  document.getElementById("dp-hate").value = d.diet.hate;
+
+  const perMeal = Math.round(d.k / d.diet.m);
+  document.getElementById("meal-avg").textContent = "~" + perMeal + " kcal / posiłek";
+
+  const hates = d.diet.hate.toLowerCase().split(",").map(s => s.trim()).filter(Boolean);
+  const likes = d.diet.like.toLowerCase().split(",").map(s => s.trim()).filter(Boolean);
+
+  list.innerHTML = "";
+  const filtered = MEALS.filter(m => {
+    const text = (m.name + " " + m.tags.join(" ")).toLowerCase();
+    return !hates.some(h => text.includes(h));
+  });
+
+  filtered.sort((a, b) => {
+    const score = item => {
+      let s = 0;
+      if (d.diet.p !== "all" && item.pCat === d.diet.p) s += 2;
+      if (d.diet.c !== "all" && item.cCat === d.diet.c) s += 2;
+      const text = (item.name + " " + item.tags.join(" ")).toLowerCase();
+      if (likes.some(l => text.includes(l))) s += 3;
+      return s;
+    };
+    return score(b) - score(a);
+  });
+
+  filtered.forEach(m => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn2";
+    btn.style.width = "100%";
+    btn.style.textAlign = "left";
+    btn.style.marginTop = "8px";
+    btn.style.fontSize = "12px";
+    const kcal = m.p * 4 + m.f * 9 + m.c * 4;
+    btn.textContent = m.name + " (" + kcal + " kcal • B:" + m.p + " T:" + m.f + " W:" + m.c + ")";
+    btn.onclick = function () { qF(m.p, m.f, m.c); };
+    list.appendChild(btn);
+  });
+}
+
+function chk() {
+  const nw = +document.getElementById("cw").value;
+  const ns = +document.getElementById("cs").value;
+  const o = document.getElementById("cout");
+  o.style.display = "block";
+  if (ns < 6.5) {
+    o.textContent = "Krótki sen (<6.5h). Priorytet to regeneracja i odpoczynek — nie ucinamy kalorii!";
+  } else {
+    o.textContent = "Dobra regeneracja! Utrzymujemy zbilansowane " + d.k + " kcal oraz progresję w treningu.";
+  }
+  d.m = nw || d.m;
+  d.s = ns || d.s;
+  sv(); drw();
+}
+
+let ti = null;
+function stT(s) {
+  clearInterval(ti);
+  let r = s;
+  ti = setInterval(function () {
+    r--;
+    const m = Math.floor(r / 60), sc = r % 60;
+    document.getElementById("tm").innerText = (m < 10 ? "0" : "") + m + ":" + (sc < 10 ? "0" : "") + sc;
+    if (r <= 0) { clearInterval(ti); document.getElementById("tm").innerText = "KONIEC!"; }
+  }, 1000);
+}
+function spT() { clearInterval(ti); document.getElementById("tm").innerText = "00:00"; }
+
+function tab(t) {
+  const a = ["dash", "work", "diet", "check"], b = ["nd", "nw", "ni", "nc"];
+  for (let i = 0; i < 4; i++) {
+    document.getElementById("v-" + a[i]).style.display = (a[i] === t) ? "block" : "none";
+    document.getElementById(b[i]).className = (a[i] === t) ? "on" : "";
+  }
+}
+
+try {
+  const saved = localStorage.getItem("fx_neon");
+  if (saved) {
+    d = Object.assign(d, JSON.parse(saved));
+    showApp();
+  }
+} catch (e) {}
