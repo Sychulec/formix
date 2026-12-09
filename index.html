@@ -208,29 +208,33 @@ var PL={
   ]
 };
 try{var s=localStorage.getItem("fx_neon");if(s){d=JSON.parse(s);showApp()}}catch(e){}
-function sv(){try{localStorage.setItem("fx_neon",JSON.stringify(d))}catch(e){}}
-function setG(x){d.g=x;document.getElementById("btn-m").style.borderColor=(x==="male")?"#22c55e":"#334155";document.getElementById("btn-f").style.borderColor=(x==="female")?"#22c55e":"#334155"}
-function openOb(){document.getElementById("p1").style.display="none";document.getElementById("p2").style.display="block"}
-function showApp(){document.getElementById("p1").style.display="none";document.getElementById("p2").style.display="none";document.getElementById("app").style.display="block";drw()}
+function setG(x){d.g=x;document.getElementById("btn-m").style.borderColor=(x==="male")?"#84ff00":"rgba(118,255,3,0.35)";document.getElementById("btn-f").style.borderColor=(x==="female")?"#84ff00":"rgba(118,255,3,0.35)"}
+function openOb(){document.getElementById("p1").style.display="none";document.getElementById("p2").style.display="block";document.getElementById("p3").style.display="none"}
+function showApp(){document.getElementById("p1").style.display="none";document.getElementById("p2").style.display="none";document.getElementById("p3").style.display="block";drw()}
 function saveP(){d.w=+document.getElementById("iw").value||41;d.m=+document.getElementById("im").value||85;d.h=+document.getElementById("ih").value||180;d.p=+document.getElementById("ip").value||95;d.s=+document.getElementById("is").value||7;d.mj=document.getElementById("imj").value||"gym";var bmr=(d.g==="male")?(10*d.m+6.25*d.h-5*d.w+5):(10*d.m+6.25*d.h-5*d.w-161);d.k=Math.round(bmr*1.45-300);d.bp=Math.round(d.m*2);d.tf=Math.round(d.m*0.8);d.wc=Math.round((d.k-d.bp*4-d.tf*9)/4);sv();showApp()}
 function getPlanList(){if(d.mj==="gym")return(d.lv==="adv")?PL.gym_adv:PL.gym_beg;return PL[d.mj]||PL.gym_beg}
 function drw(){
-  document.getElementById("dk").innerText=d.k;
-  document.getElementById("dn").innerText=d.pn*4+d.fn*9+d.cn*4;
-  document.getElementById("dp").innerText=d.pn+"/"+d.bp;
-  document.getElementById("df").innerText=d.fn+"/"+(d.tf||65);
-  document.getElementById("dc").innerText=d.cn+"/"+d.wc;
-  document.getElementById("ds").innerText=d.st;
+  var el;
+  if(el=document.getElementById("kn"))el.innerText=d.k;
+  if(el=document.getElementById("dk"))el.innerText=d.k;
+  if(el=document.getElementById("dn"))el.innerText=d.pn*4+d.fn*9+d.cn*4;
+  if(el=document.getElementById("pn"))el.innerText=d.pn;
+  if(el=document.getElementById("pm"))el.innerText=d.bp;
+  if(el=document.getElementById("fn"))el.innerText=d.fn;
+  if(el=document.getElementById("fm"))el.innerText=d.tf||65;
+  if(el=document.getElementById("cn"))el.innerText=d.cn;
+  if(el=document.getElementById("cm"))el.innerText=d.wc;
+  if(el=document.getElementById("ds"))el.innerText=d.st;
   var list=getPlanList();
   if(d.dy>=list.length)d.dy=0;
-  document.getElementById("wd").value=d.dy;
+  if(el=document.getElementById("wd"))el.value=d.dy;
   var p=list[d.dy];
-  document.getElementById("dw").innerText=p.n;
-  document.getElementById("wn").innerText=p.n;
+  if(el=document.getElementById("dw"))el.innerText=p.n;
+  if(el=document.getElementById("wn"))el.innerText=p.n;
   var lvTxt=(d.lv==="adv")?"Poziom: ZAAWANSOWANY (4 serie / sztanga)":"Poziom: POCZĄTKUJĄCY (3 serie / bezpieczne podstawy)";
-  var h='<div class="box" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="font-size:12px;font-weight:bold;color:#93c5fd">'+lvTxt+'</span><button type="button" onclick="chgLv()" style="width:auto;padding:6px 10px;font-size:11px;margin:0;background:#1e3a8a;color:#fff;border:none;border-radius:8px">Zmień poziom</button></div>';
+  var h='<div class="box" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="font-size:12px;font-weight:bold;color:#84ff00">'+lvTxt+'</span><button type="button" onclick="chgLv()" style="width:auto;padding:6px 10px;font-size:11px;margin:0;background:#1e3a8a;color:#fff;border:none;border-radius:8px">Zmień poziom</button></div>';
   if(d.lv!=="adv"){
-    h+='<div class="box" style="border-color:#22c55e;background:#0a1f12"><b class="grn">Jak ćwiczyć? (3 zasady dla początkujących)</b><div class="sub" style="margin-top:4px;line-height:1.4">1. Dobierz ciężar tak, aby ostatnie 2 powtórzenia były trudne, ale z dobrą techniką.<br>2. Wpisz ciężar i powtórzenia, a potem <b>odhacz ptaszek</b> — stoper przerwy włączy się sam.<br>3. Nie zmieniaj ćwiczeń co tydzień — aplikacja sama powie Ci, kiedy dołożyć powtórzenie lub +2,5 kg!</div></div>';
+    h+='<div class="box" style="border-color:#84ff00;background:rgba(132,255,0,0.08)"><b class="grn">Jak ćwiczyć? (3 zasady dla początkujących)</b><div class="sub" style="margin-top:4px;line-height:1.4;color:#e2e8f0">1. Dobierz ciężar tak, aby ostatnie 2 powtórzenia były trudne, ale z dobrą techniką.<br>2. Wpisz ciężar i powtórzenia, a potem <b>odhacz ptaszek</b> — stoper przerwy włączy się sam.<br>3. Nie zmieniaj ćwiczeń co tydzień — aplikacja sama powie Ci, kiedy dołożyć powtórzenie lub +2,5 kg!</div></div>';
   }
   for(var i=0;i<p.e.length;i++){
     var x=p.e[i];
@@ -240,8 +244,8 @@ function drw(){
     var tip=(d.pr&&d.pr[id])?d.pr[id]:"Cel na dziś: zrób dolną granicę zakresu ("+sc+") z 1-2 powtórzeniami zapasu.";
     var yt="https://youtube.com"+encodeURIComponent(nm.split("(")[0]+" technika");
     h+='<div class="box"><div class="row" style="margin-bottom:4px"><b>'+nm+'</b><span class="grn">'+sc+'</span></div>';
-    h+='<div style="font-size:12px;color:#4ade80;margin-bottom:6px"><b>Asystent:</b> '+tip+'</div>';
-    h+='<details style="margin-bottom:8px;font-size:12px;color:#cbd5e1"><summary style="cursor:pointer;color:#93c5fd">Pokaż technikę (3 kroki) i wideo</summary><div style="margin-top:6px;line-height:1.45;background:#09090b;padding:8px;border-radius:8px">• '+t1+'<br>• '+t2+'<br>• <span style="color:#fca5a5">'+t3+'</span><br><a href="'+yt+'" target="_blank" style="display:inline-block;margin-top:6px;color:#22c55e;font-weight:bold">▶ Zobacz pokaz ruchu na YouTube</a></div></details>';
+    h+='<div style="font-size:12px;color:#84ff00;margin-bottom:6px"><b>Asystent:</b> '+tip+'</div>';
+    h+='<details style="margin-bottom:8px;font-size:12px;color:#cbd5e1"><summary style="cursor:pointer;color:#93c5fd">Pokaż technikę (3 kroki) i wideo</summary><div style="margin-top:6px;line-height:1.45;background:#09090b;padding:8px;border-radius:8px">• '+t1+'<br>• '+t2+'<br>• <span style="color:#fca5a5">'+t3+'</span><br><a href="'+yt+'" target="_blank" style="display:inline-block;margin-top:6px;color:#84ff00;font-weight:bold">▶ Zobacz pokaz ruchu na YouTube</a></div></details>';
     for(var s=1;s<=sets;s++){
       var k=id+"_"+s;
       var rv=(d.rp&&d.rp[k])?d.rp[k]:"";
@@ -290,6 +294,9 @@ function chk(){var nw=+document.getElementById("cw").value,np=+document.getEleme
 var ti=null;function stT(s){clearInterval(ti);var r=s;ti=setInterval(function(){r--;var m=Math.floor(r/60),sc=r%60;document.getElementById("tm").innerText=(m<10?"0":"")+m+":"+(sc<10?"0":"")+sc;if(r<=0){clearInterval(ti);document.getElementById("tm").innerText="KONIEC!"}},1000)}
 function spT(){clearInterval(ti);document.getElementById("tm").innerText="00:00"}
 function tab(t){var a=["dash","work","diet","check"],b=["nd","nw","ni","nc"];for(var i=0;i<4;i++){document.getElementById("v-"+a[i]).style.display=(a[i]===t)?"block":"none";document.getElementById(b[i]).className=(a[i]===t)?"on":""}}
+try{var s=localStorage.getItem("fx_neon");if(s){d=JSON.parse(s);showApp()}}catch(e){}
+function sv(){try{localStorage.setItem("fx_neon",JSON.stringify(d))}catch(e){}}
 </script>
 </body>
 </html>
+
