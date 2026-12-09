@@ -3,109 +3,129 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Formix</title>
+<title>FORMIX — Twój Algorytm Formy</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#05070b">
 <style>
-*{box-sizing:border-box;font-family:sans-serif}
-body{background:#090d16;color:#fff;margin:0 auto;max-width:440px;padding:16px 16px 90px}
-.box{background:#111827;border:1px solid #1f2937;border-radius:16px;padding:16px;margin-bottom:14px}
-.btn{background:#10b981;color:#042f1e;border:none;border-radius:12px;padding:14px;width:100%;font-weight:700;font-size:15px;cursor:pointer}
-.btn2{background:#1f2937;color:#fff;border:1px solid #374151;border-radius:10px;padding:10px;cursor:pointer}
-input,select{background:#1f2937;color:#fff;border:1px solid #374151;border-radius:10px;padding:10px;width:100%;margin-top:4px;font-size:15px}
+*{box-sizing:border-box;font-family:'Segoe UI',Roboto,sans-serif}
+html,body{margin:0;padding:0;min-height:100vh;background:#05070b;color:#f8fafc}
+.bg-fixed{position:fixed;inset:0;background:url('tlo.png') center top/cover no-repeat;z-index:0}
+.bg-tint{position:fixed;inset:0;background:linear-gradient(180deg,rgba(5,7,11,0.18) 0%,rgba(5,7,11,0.78) 52%,rgba(5,7,11,0.95) 100%);z-index:1}
+.wrap{position:relative;z-index:2;max-width:440px;margin:0 auto;padding:16px 16px 95px}
+.box{background:rgba(12,16,23,0.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(118,255,3,0.28);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 10px 30px rgba(0,0,0,0.7)}
+.btn{background:linear-gradient(135deg,#84ff00 0%,#4caf50 100%);color:#041a08;border:none;border-radius:12px;padding:14px;width:100%;font-weight:900;font-size:14px;letter-spacing:0.8px;text-transform:uppercase;cursor:pointer}
+.btn2{background:rgba(255,255,255,0.07);color:#e2e8f0;border:1px solid rgba(118,255,3,0.3);border-radius:12px;padding:11px;cursor:pointer;font-weight:600}
+input,select{background:rgba(8,11,16,0.9);color:#fff;border:1px solid rgba(118,255,3,0.35);border-radius:10px;padding:11px;width:100%;margin-top:4px;font-size:15px}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
 .g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;align-items:center}
-.nav{position:fixed;bottom:0;left:0;right:0;max-width:440px;margin:0 auto;background:#0f172a;border-top:1px solid #1f2937;display:grid;grid-template-columns:1fr 1fr 1fr 1fr;padding:10px 0}
-.nav button{background:none;border:none;color:#9ca3af;font-weight:700;font-size:13px;cursor:pointer}
-.nav .on{color:#10b981}
+.nav{position:fixed;bottom:0;left:0;right:0;max-width:440px;margin:0 auto;background:rgba(8,10,15,0.95);border-top:1px solid rgba(118,255,3,0.28);display:grid;grid-template-columns:1fr 1fr 1fr 1fr;padding:12px 0;z-index:20;backdrop-filter:blur(10px)}
+.nav button{background:none;border:none;color:#64748b;font-weight:700;font-size:12px;text-transform:uppercase;cursor:pointer}
+.nav .on{color:#84ff00}
 .row{display:flex;justify-content:space-between;align-items:center}
-.grn{color:#10b981}.sub{color:#9ca3af;font-size:12px}
+.grn{color:#84ff00}.sub{color:#94a3b8;font-size:12px}
 </style>
 </head>
 <body>
+<div class="bg-fixed"></div>
+<div class="bg-tint"></div>
+<div class="wrap">
 
-<div id="p1" class="box" style="margin-top:40px">
-  <h1 class="grn" style="text-align:center;margin:0 0 16px">FORMIX</h1>
-  <input id="cin" value="FORMIX2026" style="text-align:center;margin-bottom:10px">
-  <button type="button" class="btn" onclick="openOb()">ODBLOKUJ APLIKACJĘ</button>
-  <button type="button" class="btn2" style="width:100%;margin-top:10px" onclick="openOb()">Testuj 7 dni za darmo</button>
+<div id="p1" style="padding-top:250px;text-align:center">
+  <div class="box">
+    <div style="font-size:11px;letter-spacing:2.5px;color:#84ff00;margin-bottom:6px;font-weight:700">100% NATURAL • BEZ ŚCIEMY</div>
+    <p style="color:#e2e8f0;font-size:13px;margin:0 0 14px">Twój osobisty algorytm treningu i diety</p>
+    <input id="cin" value="FORMIX2026" style="text-align:center;letter-spacing:2px;font-weight:700;margin-bottom:12px">
+    <button type="button" class="btn" onclick="openOb()">ODBLOKUJ SWÓJ PLAN</button>
+    <button type="button" class="btn2" style="width:100%;margin-top:10px;font-size:13px" onclick="openOb()">Rozpocznij 7-dniowy test za 0 zł</button>
+  </div>
+  <div class="box" style="text-align:center">
+    <div style="font-size:11px;letter-spacing:2px;color:#84ff00;margin-bottom:6px;font-weight:700">NASZ MANIFEST • BEZ FILTRÓW</div>
+    <p style="font-size:12px;color:#cbd5e1;line-height:1.5;margin:0">„Nie potrzebujesz cudownych spalaczy ani przerobionych zdjęć. Potrzebujesz planu, który pilnuje Twojego snu, obwodu pasa i ciężaru.”</p>
+  </div>
 </div>
-<div id="p2" class="box" style="display:none">
-  <h2 style="margin-top:0">Twój Profil Formix</h2>
+<div id="p2" class="box" style="display:none;margin-top:40px">
+  <div style="font-size:11px;letter-spacing:2px;color:#84ff00;text-align:center;font-weight:700">KROK 1 • PERSONALIZACJA</div>
+  <h2 style="text-align:center;margin:6px 0 14px">Wybierz profil</h2>
+  <div class="g2" style="margin-bottom:12px">
+    <button type="button" id="btn-f" class="btn2" onclick="setG('female')">♀ ONA</button>
+    <button type="button" id="btn-m" class="btn2" style="border-color:#84ff00;color:#84ff00" onclick="setG('male')">♂ ON</button>
+  </div>
   <div class="g2">
     <div><span class="sub">Wiek</span><input id="iw" type="number" value="41"></div>
     <div><span class="sub">Waga (kg)</span><input id="im" type="number" value="85"></div>
     <div><span class="sub">Wzrost (cm)</span><input id="ih" type="number" value="180"></div>
     <div><span class="sub">Pas (cm)</span><input id="ip" type="number" value="95"></div>
   </div>
-  <div style="margin-top:10px"><span class="sub">Miejsce treningu</span>
-    <select id="imj"><option value="gym">Pełna siłownia</option><option value="home">Dom ze sprzętem</option><option value="body">Dom bez sprzętu</option></select>
+  <div style="margin-top:10px"><span class="sub">Gdzie ćwiczysz?</span>
+    <select id="imj"><option value="gym">Pełna siłownia</option><option value="home">Dom ze sprzętem (hantle/drążek)</option><option value="body">Dom bez sprzętu</option></select>
   </div>
-  <div style="margin-top:10px"><span class="sub">Sen (godz.)</span><input id="is" type="number" value="7"></div>
-  <button type="button" class="btn" style="margin-top:14px" onclick="saveP()">ZAPISZ I OBLICZ PLAN</button>
+  <div style="margin-top:10px"><span class="sub">Średni sen (godz.)</span><input id="is" type="number" value="7"></div>
+  <button type="button" class="btn" style="margin-top:16px" onclick="saveP()">STWÓRZ MÓJ ALGORYTM</button>
 </div>
 
 <div id="p3" style="display:none">
-  <div class="row" style="margin-bottom:14px">
-    <div><b style="font-size:20px">FORMIX</b> <span id="t-m" class="grn" style="font-size:12px"></span><div id="t-i" class="sub"></div></div>
-    <button type="button" class="btn2" onclick="chgM()">Zmień tryb</button>
+  <div class="box row" style="padding:12px 16px">
+    <div><b class="grn" style="font-size:20px;letter-spacing:2px">FORMIX</b> <span id="t-m" style="font-size:11px;background:rgba(132,255,0,0.15);color:#84ff00;padding:3px 8px;border-radius:6px"></span><div id="t-i" class="sub" style="margin-top:2px"></div></div>
+    <button type="button" class="btn2" style="font-size:12px;padding:8px 12px" onclick="chgM()">Zmień tryb</button>
   </div>
 
   <div id="v-dash">
     <div class="box">
-      <div class="row"><span class="sub">DIETA DZIŚ</span><button type="button" class="btn2" style="padding:4px 8px;font-size:11px" onclick="rstF()">Reset</button></div>
-      <div class="row" style="margin:10px 0"><b style="font-size:22px"><span id="kn">0</span> / <span id="km">2300</span> kcal</b><button type="button" class="btn" style="width:auto;padding:8px 14px" onclick="tab('diet')">+ Posiłek</button></div>
+      <div class="row"><span class="sub" style="letter-spacing:1px">BILANS DNIA</span><button type="button" class="btn2" style="padding:4px 8px;font-size:11px" onclick="rstF()">Reset</button></div>
+      <div class="row" style="margin:10px 0"><b style="font-size:22px"><span id="kn">0</span> / <span id="km">2300</span> <span class="grn" style="font-size:14px">kcal</span></b><button type="button" class="btn" style="width:auto;padding:9px 14px;font-size:12px" onclick="tab('diet')">+ Posiłek</button></div>
       <div class="g3" style="text-align:center;font-size:12px">
-        <div class="btn2">B: <b id="pn">0</b>/<span id="pm">170</span>g</div>
-        <div class="btn2">T: <b id="fn">0</b>/<span id="fm">65</span>g</div>
-        <div class="btn2">W: <b id="cn">0</b>/<span id="cm">260</span>g</div>
+        <div class="btn2">B: <b id="pn" class="grn">0</b>/<span id="pm">170</span>g</div>
+        <div class="btn2">T: <b id="fn" class="grn">0</b>/<span id="fm">65</span>g</div>
+        <div class="btn2">W: <b id="cn" class="grn">0</b>/<span id="cm">260</span>g</div>
       </div>
     </div>
     <div class="box">
       <div class="row" style="margin-bottom:10px"><b id="wn">Dzień 1: GÓRA A</b>
-        <select id="wd" style="width:auto;margin:0" onchange="setD()"><option value="0">Dzień 1: Góra A</option><option value="1">Dzień 2: Nogi</option><option value="2">Dzień 3: Góra B</option></select>
+        <select id="wd" style="width:auto;margin:0;padding:6px 10px;font-size:12px" onchange="setD()"><option value="0">Dzień 1: Góra A</option><option value="1">Dzień 2: Nogi</option><option value="2">Dzień 3: Góra B</option></select>
       </div>
-      <button type="button" class="btn" onclick="tab('work')">ROZPOCZNIJ TRENING</button>
+      <button type="button" class="btn" onclick="tab('work')">▶ ROZPOCZNIJ TRENING</button>
     </div>
     <div class="box row">
-      <div><span class="sub">Kroki dziś</span><div style="font-size:20px;font-weight:700"><span id="sn">0</span> / 8500</div></div>
-      <button type="button" class="btn2" onclick="addS()">+1000 kroków</button>
+      <div><span class="sub">Aktywność (Kroki)</span><div style="font-size:20px;font-weight:700"><span id="sn">0</span> <span class="sub">/ 8500</span></div></div>
+      <button type="button" class="btn2" style="color:#84ff00" onclick="addS()">+1000 kroków</button>
     </div>
   </div>
   <div id="v-work" style="display:none">
-    <div class="box row" style="position:sticky;top:8px">
-      <div><span class="sub">STOPER PRZERWY</span><div id="tm" style="font-size:24px;font-weight:700">00:00</div></div>
+    <div class="box row" style="position:sticky;top:8px;z-index:10">
+      <div><span class="sub">STOPER PRZERWY</span><div id="tm" class="grn" style="font-size:24px;font-weight:800">00:00</div></div>
       <div style="display:flex;gap:6px"><button type="button" class="btn2" onclick="stT(90)">90s</button><button type="button" class="btn2" onclick="stT(180)">3m</button><button type="button" class="btn2" onclick="spT()">X</button></div>
     </div>
     <div id="exl"></div>
-    <button type="button" class="btn" onclick="endW()">ZAKOŃCZ TRENING</button>
+    <button type="button" class="btn" onclick="endW()">ZAKOŃCZ I ZAPISZ TRENING ✓</button>
   </div>
 
   <div id="v-diet" style="display:none">
     <div class="box">
-      <b>Dodaj makro</b>
+      <b class="grn">Dodaj makro posiłku</b>
       <div class="g3" style="margin:8px 0"><input id="ap" type="number" placeholder="Białko"><input id="af" type="number" placeholder="Tłuszcz"><input id="ac" type="number" placeholder="Węgle"></div>
-      <button type="button" class="btn" onclick="addF()">+ Dodaj</button>
+      <button type="button" class="btn" onclick="addF()">+ Dodaj do bilansu</button>
     </div>
     <div class="box">
-      <b class="grn">Szybkie posiłki (kliknij):</b>
-      <button type="button" class="btn2" style="width:100%;text-align:left;margin-top:8px" onclick="qF(35,20,50)">Jajecznica (4 jajka) + 2 bułki (B:35 T:20 W:50)</button>
-      <button type="button" class="btn2" style="width:100%;text-align:left;margin-top:8px" onclick="qF(46,8,55)">Kurczak 200g + ziemniaki (B:46 T:8 W:55)</button>
-      <button type="button" class="btn2" style="width:100%;text-align:left;margin-top:8px" onclick="qF(45,10,55)">Twaróg 200g + skyr + banan (B:45 T:10 W:55)</button>
+      <b class="grn" style="font-size:13px">Ulubione zestawy (kliknij, aby dodać):</b>
+      <button type="button" class="btn2" style="width:100%;text-align:left;margin-top:8px;font-size:12px" onclick="qF(35,20,50)">🍳 Jajecznica (4 jajka) + 2 bułki (B:35 T:20 W:50)</button>
+      <button type="button" class="btn2" style="width:100%;text-align:left;margin-top:8px;font-size:12px" onclick="qF(46,8,55)">🍗 Pierś z kurczaka 200g + ziemniaki (B:46 T:8 W:55)</button>
+      <button type="button" class="btn2" style="width:100%;text-align:left;margin-top:8px;font-size:12px" onclick="qF(45,10,55)">🧀 Twaróg 200g + skyr + banan (B:45 T:10 W:55)</button>
     </div>
   </div>
 
   <div id="v-check" style="display:none">
     <div class="box">
-      <b>Cotygodniowy Check-in</b>
+      <b class="grn">Cotygodniowy Check-in Algorytmu</b>
       <div class="g3" style="margin:8px 0">
         <div><span class="sub">Waga</span><input id="cw" type="number" step="0.1"></div>
         <div><span class="sub">Pas</span><input id="cp" type="number"></div>
         <div><span class="sub">Sen (h)</span><input id="cs" type="number"></div>
       </div>
-      <button type="button" class="btn" onclick="chk()">PRZELICZ PLAN</button>
-      <div id="cout" style="display:none;margin-top:10px;padding:10px;background:#064e3b;border-radius:10px;font-size:13px"></div>
+      <button type="button" class="btn" onclick="chk()">PRZELICZ MÓJ PLAN</button>
+      <div id="cout" style="display:none;margin-top:10px;padding:12px;background:rgba(132,255,0,0.15);border:1px solid #84ff00;border-radius:10px;font-size:13px"></div>
     </div>
-    <button type="button" class="btn2" style="width:100%;color:#f87171" onclick="openOb()">Wypełnij ankietę od nowa</button>
+    <button type="button" class="btn2" style="width:100%;color:#f87171" onclick="openOb()">Zmień ankietę od nowa</button>
   </div>
 
   <div class="nav">
@@ -115,14 +135,17 @@ input,select{background:#1f2937;color:#fff;border:1px solid #374151;border-radiu
     <button type="button" id="nc" onclick="tab('check')">Korekta</button>
   </div>
 </div>
+</div>
 
 <script>
 var PL={gym:[{n:"Dzień 1: GÓRA A",e:[["g1","Modlitewnik EZ","3x8-10",25],["g2","Podciąganie / Drążek","4x6-10",55],["g3","Wyciskanie hantli skos","4x8-10",24],["g4","Wiosłowanie sztangą","3x8-10",60],["g5","Wznosy bokiem","4x12-15",10],["g6","Face Pull + Triceps","3x12-15",20]]},{n:"Dzień 2: NOGI",e:[["g7","Przysiad sztanga","4x6-10",80],["g8","RDL sztanga","3x8-10",70],["g9","Bułgary","3x8-12",14],["g10","Hip Thrust","3x8-12",90]]},{n:"Dzień 3: GÓRA B",e:[["g11","Prostowanie nad głową","3x10-12",22],["g12","Ławka pozioma","4x6-8",75],["g13","Wiosłowanie siedząc","4x8-12",55],["g14","OHP","3x6-10",42.5],["g15","Dipy + Wznosy bokiem","3x10-15",12]]}],home:[{n:"Góra A (Dom)",e:[["h1","Uginanie hantlami","3x8-12",12],["h2","Drążek / Guma","4x6-12",0],["h3","Wyciskanie hantli","4x8-12",18],["h4","Wiosłowanie hantlem","3x10-12",20]]},{n:"Nogi (Dom)",e:[["h5","Bułgary hantlami","4x8-12",12],["h6","RDL hantlami","4x10-12",18],["h7","Goblet + Plank","3x12-15",20]]},{n:"Góra B (Dom)",e:[["h8","Wyciskanie nad głowę","4x8-12",14],["h9","Pompki podwyższenie","4x10-15",0],["h10","Wiosło + Młotki","4x10-15",16]]}],body:[{n:"Góra (Bez sprzętu)",e:[["b1","Pompki klasyczne","4x8-15",0],["b2","Wiosłowanie pod stołem","4x8-12",0],["b3","Pike + Dipy krzesło","3x8-15",0]]},{n:"Nogi (Bez sprzętu)",e:[["b4","Bułgary kanapa","4x10-15",0],["b5","Mostek jednonóż","3x12-15",0]]},{n:"Góra B (Bez sprzętu)",e:[["b6","Pompki diamentowe","4x6-12",0],["b7","Pompki szerokie + Plank","3x10-15",0]]}]};
-var d={w:41,m:85,h:180,p:95,s:7,mj:"gym",k:2300,bp:170,tf:65,wc:260,pn:0,fn:0,cn:0,st:0,dy:0,lg:{}};
-function sv(){try{localStorage.setItem("fx6",JSON.stringify(d))}catch(e){}}
+var d={g:"male",w:41,m:85,h:180,p:95,s:7,mj:"gym",k:2300,bp:170,tf:65,wc:260,pn:0,fn:0,cn:0,st:0,dy:0,lg:{}};
+try{var s=localStorage.getItem("fx_neon");if(s){d=JSON.parse(s);showApp()}}catch(e){}
+function sv(){try{localStorage.setItem("fx_neon",JSON.stringify(d))}catch(e){}}
+function setG(x){d.g=x;document.getElementById("btn-m").style.borderColor=(x==="male")?"#84ff00":"rgba(118,255,3,0.3)";document.getElementById("btn-f").style.borderColor=(x==="female")?"#84ff00":"rgba(118,255,3,0.3)"}
 function openOb(){document.getElementById("p1").style.display="none";document.getElementById("p2").style.display="block";document.getElementById("p3").style.display="none"}
 function showApp(){document.getElementById("p1").style.display="none";document.getElementById("p2").style.display="none";document.getElementById("p3").style.display="block";drw()}
-function saveP(){d.w=+document.getElementById("iw").value||41;d.m=+document.getElementById("im").value||85;d.h=+document.getElementById("ih").value||180;d.p=+document.getElementById("ip").value||95;d.mj=document.getElementById("imj").value;d.s=+document.getElementById("is").value||7;var td=Math.round(((10*d.m)+(6.25*d.h)-(5*d.w)+5)*1.45);d.bp=Math.round(d.m*2);d.tf=Math.round(d.m*0.8);d.k=td-350;d.wc=Math.max(100,Math.round((d.k-(d.bp*4+d.tf*9))/4));sv();showApp()}
+function saveP(){d.w=+document.getElementById("iw").value||41;d.m=+document.getElementById("im").value||85;d.h=+document.getElementById("ih").value||180;d.p=+document.getElementById("ip").value||95;d.mj=document.getElementById("imj").value;d.s=+document.getElementById("is").value||7;var base=(d.g==="male")?5:-161;var td=Math.round(((10*d.m)+(6.25*d.h)-(5*d.w)+base)*1.45);d.bp=Math.round(d.m*2);d.tf=Math.round(d.m*0.8);d.k=td-350;d.wc=Math.max(100,Math.round((d.k-(d.bp*4+d.tf*9))/4));sv();showApp()}
 function drw(){var mp={gym:"Siłownia",home:"Dom+Sprzęt",body:"Dom"};document.getElementById("t-m").innerText=mp[d.mj];document.getElementById("t-i").innerText=d.m+"kg • Pas "+d.p+"cm";document.getElementById("kn").innerText=d.pn*4+d.fn*9+d.cn*4;document.getElementById("km").innerText=d.k;document.getElementById("pn").innerText=d.pn;document.getElementById("pm").innerText=d.bp;document.getElementById("fn").innerText=d.fn;document.getElementById("fm").innerText=d.tf;document.getElementById("cn").innerText=d.cn;document.getElementById("cm").innerText=d.wc;document.getElementById("sn").innerText=d.st;document.getElementById("wd").value=d.dy;document.getElementById("cw").value=d.m;document.getElementById("cp").value=d.p;document.getElementById("cs").value=d.s;var pl=PL[d.mj][d.dy]||PL.gym[0];document.getElementById("wn").innerText=pl.n;var h="";for(var i=0;i<pl.e.length;i++){var x=pl.e[i],w=(d.lg[x[0]]!==undefined)?d.lg[x[0]]:x[3];h+='<div class="box"><div class="row" style="margin-bottom:8px"><b>'+x[1]+'</b><span class="grn">'+x[2]+'</span></div>';for(var s=1;s<=3;s++){h+='<div class="g4" style="margin-top:6px"><span class="sub">S'+s+'</span><input type="number" step="0.5" value="'+w+'" onchange="uw(\''+x[0]+'\',this.value)"><input type="number" placeholder="powt"><input type="checkbox" onchange="if(this.checked)stT(120)" style="width:22px;height:22px"></div>'}h+='</div>'}document.getElementById("exl").innerHTML=h}
 function uw(i,v){d.lg[i]=+v||0;sv()}
 function setD(){d.dy=+document.getElementById("wd").value;sv();drw()}
