@@ -100,70 +100,18 @@ input,select{background:rgba(8,11,16,0.9);color:#fff;border:1px solid rgba(118,2
   </div>
 
   <div id="v-diet" style="display:none">
-<div id="v-diet" style="display:none">
-  <div class="box" style="display:flex;gap:6px;padding:8px">
-    <button type="button" id="dt1" class="btn" style="padding:8px;font-size:11px" onclick="dTab(1)">1. Wpisz + Asystent</button>
-    <button type="button" id="dt2" class="btn2" style="padding:8px;font-size:11px;flex:1" onclick="dTab(2)">2. Gotowy Jadłospis</button>
-    <button type="button" id="dt3" class="btn2" style="padding:8px;font-size:11px;flex:1" onclick="dTab(3)">3. Przelicznik</button>
-  </div>
-
-  <div id="dv1">
-    <div class="box" style="border-color:#84ff00;background:rgba(132,255,0,0.07)">
-      <b class="grn">Mądry Asystent Dnia i Suplementów</b>
-      <div id="d-advice" style="font-size:12px;line-height:1.45;margin-top:6px;color:#e2e8f0"></div>
+    <div class="box">
+      <b class="grn">Dodaj makro posiłku</b>
+      <div class="g3" style="margin:8px 0"><input id="ap" type="number" placeholder="Białko"><input id="af" type="number" placeholder="Tłuszcz"><input id="ac" type="number" placeholder="Węgle"></div>
+      <button type="button" class="btn" onclick="addF()">+ Dodaj do bilansu</button>
     </div>
     <div class="box">
-      <b class="grn">Kliknij, co zjadłeś (szybkie produkty)</b>
-      <div class="g2" style="margin-top:8px">
-        <button type="button" class="btn2" style="font-size:12px;padding:10px" onclick="qF(28,20,2,'4 jajka')">+ 4 jajka (300 kcal)</button>
-        <button type="button" class="btn2" style="font-size:12px;padding:10px" onclick="qF(54,3,0,'250g piersi z kurczaka')">+ 250g piersi (245 kcal)</button>
-        <button type="button" class="btn2" style="font-size:12px;padding:10px" onclick="qF(107,6,0,'500g piersi z kurczaka')">+ 500g piersi (495 kcal)</button>
-        <button type="button" class="btn2" style="font-size:12px;padding:10px" onclick="qF(7,1,78,'100g ryżu / kaszy')">+ 100g ryżu (350 kcal)</button>
-        <button type="button" class="btn2" style="font-size:12px;padding:10px" onclick="qF(18,0,6,'Skyr naturalny')">+ Skyr 150g (96 kcal)</button>
-        <button type="button" class="btn2" style="font-size:12px;padding:10px" onclick="qF(24,2,3,'Odżywka białkowa')">+ Białko WPC (126 kcal)</button>
-      </div>
-      <div style="margin-top:10px;border-top:1px solid #1e293b;padding-top:10px">
-        <span class="sub">Lub wpisz własne makro (g):</span>
-        <div class="g3" style="margin:6px 0">
-          <input id="ap" type="number" placeholder="Białko (g)">
-          <input id="af" type="number" placeholder="Tłuszcz (g)">
-          <input id="ac" type="number" placeholder="Węgle (g)">
-        </div>
-        <button type="button" class="btn" onclick="addF()">+ Dodaj do bilansu dnia</button>
-      </div>
-    </div>
-    <div class="box">
-      <div class="row"><b class="grn">Zegar Dnia i Suplementów</b><span class="sub">Start: <input id="wake" type="time" value="07:00" onchange="updClock()" style="width:auto;padding:2px 6px;font-size:12px"></span></div>
-      <div id="d-clock" style="margin-top:8px;font-size:12px;line-height:1.6;color:#cbd5e1"></div>
+      <b class="grn" style="font-size:13px">Ulubione zestawy (kliknij, aby dodać):</b>
+      <button type="button" class="btn2" style="width:100%;text-align:left;margin-top:8px;font-size:12px" onclick="qF(35,20,50)">🍳 Jajecznica (4 jajka) + 2 bułki (B:35 T:20 W:50)</button>
+      <button type="button" class="btn2" style="width:100%;text-align:left;margin-top:8px;font-size:12px" onclick="qF(46,8,55)">🍗 Pierś z kurczaka 200g + ziemniaki (B:46 T:8 W:55)</button>
+      <button type="button" class="btn2" style="width:100%;text-align:left;margin-top:8px;font-size:12px" onclick="qF(45,10,55)">🧀 Twaróg 200g + skyr + banan (B:45 T:10 W:55)</button>
     </div>
   </div>
-
-  <div id="dv2" style="display:none">
-    <div class="box">
-      <div class="row"><b class="grn">Gotowy Jadłospis pod Twój cel</b><button type="button" class="btn2" style="width:auto;padding:5px 10px;font-size:11px" onclick="nextMenu()">Inny zestaw</button></div>
-      <div id="d-menu" style="margin-top:8px"></div>
-    </div>
-  </div>
-
-  <div id="dv3" style="display:none">
-    <div class="box">
-      <b class="grn">Przelicznik Zamienników (1:1)</b>
-      <div class="sub" style="margin:6px 0">Wybierz produkt i wpisz gramy, a zobaczysz dokładne zamienniki:</div>
-      <div class="g2" style="margin-bottom:8px">
-        <select id="sw-item" onchange="calcSwap()">
-          <option value="p_chick">Pierś z kurczaka (g)</option>
-          <option value="p_egg">Jajka (sztuki)</option>
-          <option value="c_rice">Ryż / Makaron / Kasza (g)</option>
-          <option value="c_pot">Ziemniaki surowe (g)</option>
-          <option value="f_oil">Oliwa z oliwek / Masło (g)</option>
-        </select>
-        <input id="sw-val" type="number" value="200" oninput="calcSwap()">
-      </div>
-      <div id="sw-out" style="background:#09090b;padding:10px;border-radius:8px;font-size:12px;line-height:1.6;color:#e2e8f0"></div>
-    </div>
-  </div>
-</div>
-
 
   <div id="v-check" style="display:none">
     <div class="box">
@@ -189,197 +137,27 @@ input,select{background:rgba(8,11,16,0.9);color:#fff;border:1px solid rgba(118,2
 </div>
 
 <script>
-var d={g:"male",w:41,m:85,h:180,p:95,s:7,mj:"gym",lv:"beg",k:2300,bp:170,tf:65,wc:260,pn:0,fn:0,cn:0,st:0,dy:0,lg:{},rp:{},ck:{},pr:{}};
-var PL={
-  gym_beg:[
-    {n:"Dzień 1: Góra A (Początkujący)",e:[
-      ["bp","Wyciskanie sztangi na ławce płaskiej (Klatka)","3x8-10",40,"Pozycja: stopy płasko, łopatki ściągnięte do ławki.","Ruch: opuść sztangę powoli (2s) do środka klatki, wyciśnij w górę.","Uwaga: nie odrywaj pośladków i nie odbijaj sztangi."],
-      ["rw","Przyciąganie drążka wyciągu górnego do klatki (Plecy)","3x10-12",35,"Pozycja: chwyt nieco szerzej niż barki, klatka wypięta.","Ruch: ściągnij drążek do górnej części klatki, łokcie w dół.","Uwaga: nie bujaj całym tułowiem do tyłu."],
-      ["oh","Wyciskanie hantli nad głowę siedząc (Barki)","3x8-10",10,"Pozycja: oprzyj plecy o ławkę, brzuch mocno napięty.","Ruch: wyciśnij hantle nad głowę, opuść powoli do linii uszu.","Uwaga: nie wyginaj dolnych pleców w łuk."],
-      ["bc","Uginanie ramion z hantlami stojąc (Biceps)","3x10-12",8,"Pozycja: łokcie przyklejone nieruchomo do boków tułowia.","Ruch: ugnij ręce w łokciach, napnij biceps, opuść powoli.","Uwaga: nie zarzucaj ciężaru biodrami."],
-      ["tp","Prostowanie ramion na wyciągu górnym (Triceps)","3x10-12",15,"Pozycja: łokcie blisko ciała, lekko pochylony tułów.","Ruch: wyprostuj ręce w dół, powoli wróć do kąta 90°.","Uwaga: łokcie nie uciekają na boki."]
-    ]},
-    {n:"Dzień 2: Nogi i Brzuch (Początkujący)",e:[
-      ["sq","Przysiad z hantlem przy klatce — Goblet Squat (Uda)","3x8-10",14,"Pozycja: stopy nieco szerzej niż biodra, palce lekko na zewnątrz.","Ruch: zejdź biodrami w dół między kolana, plecy proste.","Uwaga: kolana kieruj w stronę palców stóp."],
-      ["rd","Rumuński martwy ciąg z hantlami (Tył uda i Pośladki)","3x8-10",14,"Pozycja: lekko ugięte kolana, hantle blisko ud, plecy proste.","Ruch: wypychaj biodra mocno w tył, opuszczaj hantle do połowy piszczeli.","Uwaga: ruch idzie z biodra, nie garb pleców."],
-      ["lg","Wypychanie nóg na suwnicy siedząc (Uda)","3x10-12",60,"Pozycja: stopy na środku platformy, plecy oparte.","Ruch: opuść platformę do kąta 90° i wypchnij w górę.","Uwaga: nie blokuj całkowicie kolan na wyproście."],
-      ["pl","Deska — Plank na przedramionach (Brzuch)","3x30-45s",0,"Pozycja: łokcie pod barkami, ciało w jednej prostej linii.","Ruch: mocno napnij brzuch i pośladki, oddychaj spokojnie.","Uwaga: nie opuszczaj bioder w dół."]
-    ]},
-    {n:"Dzień 3: Góra B (Początkujący)",e:[
-      ["pu","Wiosłowanie hantlem w oparciu o ławkę (Plecy)","3x8-12",12,"Pozycja: ręka i kolano na ławkce, plecy równolegle do podłogi.","Ruch: ciągnij łokieć wzdłuż ciała w stronę biodra.","Uwaga: nie szarp ciężaru skrętem tułowia."],
-      ["in","Wyciskanie hantli na ławce skośnej 30° (Klatka)","3x8-10",12,"Pozycja: ławka pod lekkim skosem, łopatki ściągnięte.","Ruch: opuść hantle po bokach klatki i wyciśnij nad siebie.","Uwaga: kontroluj ruch w dół przez 2 sekundy."],
-      ["lr","Wznosy hantli bokiem stojąc (Barki)","3x12-15",5,"Pozycja: lekko ugięte łokcie, lekki pochyl w przód.","Ruch: unieś hantle na boki do wysokości barków.","Uwaga: nie podnoś barków do uszu."],
-      ["hm","Uginanie młotkowe z hantlami (Biceps)","3x10-12",8,"Pozycja: chwyt neutralny (kciuki w górę).","Ruch: ugnij ramiona bez obracania nadgarstków.","Uwaga: trzymaj łokcie blisko żeber."]
-    ]}
-  ],
-  gym_adv:[
-    {n:"Dzień 1: Góra A — Siła (Zaawansowany)",e:[
-      ["bp","Wyciskanie sztangi na ławce płaskiej","4x6-8",60,"Pozycja: mocny mostek piersiowy, stopy wbite w podłogę.","Ruch: kontrolowane opuszczenie do mostka, eksplozywny wycisk.","Uwaga: pełna stabilizacja łopatek przez całą serię."],
-      ["rw","Wiosłowanie sztangą w opadzie tułowia","4x8-10",50,"Pozycja: tułów pochylony ok. 45°, plecy sztywne.","Ruch: prowadź sztangę do dolnej części brzucha.","Uwaga: unikaj szarpania z odcinka lędźwiowego."],
-      ["oh","Wyciskanie żołnierskie sztangi stojąc (OHP)","3x6-8",35,"Pozycja: pośladki i brzuch maksymalnie spięte.","Ruch: wyciśnij sztangę pionowo nad głowę, głowa lekko w przód na górze.","Uwaga: nie odchylaj tułowia do tyłu."],
-      ["bc","Uginanie ramion ze sztangą łamaną","3x8-10",25,"Pozycja: łokcie nieruchomo przy tułowiu.","Ruch: pełny zakres ruchu bez bujania.","Uwaga: wolna faza opuszczania (2-3s)."],
-      ["tp","Wyciskanie francuskie sztangą łamaną leżąc","3x8-10",25,"Pozycja: ramiona lekko odchylone za głowę.","Ruch: opuść sztangę za czubek głowy, wyprostuj łokcie.","Uwaga: łokcie skierowane równolegle w sufit."]
-    ]},
-    {n:"Dzień 2: Nogi — Siła (Zaawansowany)",e:[
-      ["sq","Przysiad klasyczny ze sztangą na plecach","4x6-8",70,"Pozycja: sztanga na kapturach, pełny wdech do przepony.","Ruch: zejdź poniżej kąta prostego w kolanach, wyjdź dynamicznie.","Uwaga: kolana podążają za linią stóp."],
-      ["rd","Rumuński martwy ciąg ze sztangą (RDL)","4x8-10",65,"Pozycja: sztanga prowadzona przy samych udach.","Ruch: maksymalne cofnięcie bioder do pełnego rozciągnięcia dwugłowych.","Uwaga: kręgosłup w neutralnej pozycji."],
-      ["lg","Przysiad bułgarski z hantlami","3x8-10",16,"Pozycja: tylna stopa na ławce, lekki pochyl tułowia.","Ruch: opuść biodro pionowo w dół, wypchnij z przedniej pięty.","Uwaga: utrzymuj stabilne biodra bez skręcania."],
-      ["pl","Unoszenie nóg w zwisie na drążku (Brzuch)","3x10-15",0,"Pozycja: aktywny zwis, barki ściągnięte w dół.","Ruch: podwiń miednicę i unieś kolana lub proste nogi w górę.","Uwaga: nie bujaj ciałem wahadłowo."]
-    ]},
-    {n:"Dzień 3: Góra B — Hipertrofia (Zaawansowany)",e:[
-      ["pu","Podciąganie na drążku nachwytem","4x6-10",0,"Pozycja: chwyt nieco szerszy niż barki, start z pełnego zwisu.","Ruch: ciągnij klatkę do drążka, łokcie w dół i w tył.","Uwaga: pełne rozciągnięcie na dole każdego powtórzenia."],
-      ["in","Wyciskanie hantli na ławce skośnej 30°","4x8-10",22,"Pozycja: łopatki cofnięte i obniżone.","Ruch: głębokie rozciągnięcie klatki na dole, mocne spięcie na górze.","Uwaga: stałe napięcie mięśniowe."],
-      ["lr","Wznosy hantli bokiem z pauzą na górze","4x12-15",8,"Pozycja: tułów lekko pochylony, łokcie prowadzą ruch.","Ruch: unieś hantle do poziomu barków, zatrzymaj 0,5s.","Uwaga: zero zamachu z bioder."],
-      ["hm","Uginanie młotkowe z hantlami na ławce skośnej","3x10-12",12,"Pozycja: plecy oparte o ławkę 60°, ramiona zwisają pionowo.","Ruch: ugnij przedramiona utrzymując łokcie z tyłu.","Uwaga: nie wysuwaj łokci do przodu."]
-    ]}
-  ],
-  home:[
-    {n:"Dom Dzień 1: Całe ciało ze sprzętem",e:[
-      ["hb","Przysiad z hantlem przy klatce (Nogi)","3x10-12",12,"Pozycja: trzymaj hantel oburącz przy klatce.","Ruch: zejdź nisko w dół, wypchnij się z całych stóp.","Uwaga: nie odrywaj pięt od podłogi."],
-      ["hf","Pompki na podłodze lub na podwyższeniu (Klatka)","3x8-12",0,"Pozycja: ciało sztywne jak deska.","Ruch: opuść klatkę blisko podłogi, łokcie pod kątem 45°.","Uwaga: jeśli za ciężko, oprzyj dłonie o kanapę."],
-      ["hr","Wiosłowanie hantlem w oparciu o krzesło (Plecy)","3x10-12",10,"Pozycja: oprzyj dłoń o krzesło, plecy proste.","Ruch: ciągnij hantel łokciem w stronę biodra.","Uwaga: nie garb się podczas opuszczania ciężaru."]
-    ]},
-    {n:"Dom Dzień 2: Nogi i Brzuch",e:[
-      ["hl","Wykroki w miejscu z hantlami (Nogi i Pośladki)","3x10",8,"Pozycja: długi krok w przód, tułów wyprostowany.","Ruch: opuść tylne kolano tuż nad podłogę.","Uwaga: przednie kolano nie ucieka do środka."],
-      ["hd","Rumuński martwy ciąg z hantlami (Tył uda)","3x10-12",10,"Pozycja: stopy na szerokość bioder, plecy proste.","Ruch: cofnij biodra maksymalnie w tył.","Uwaga: hantle prowadź blisko nóg."],
-      ["hp","Deska — Plank (Brzuch)","3x30-45s",0,"Pozycja: łokcie pod barkami, brzuch spięty.","Ruch: utrzymaj prostą linię ciała.","Uwaga: nie wstrzymuj oddechu."]
-    ]},
-    {n:"Dom Dzień 3: Barki i Ramiona",e:[
-      ["ho","Wyciskanie hantli nad głowę stojąc (Barki)","3x10-12",8,"Pozycja: stopy na szerokość bioder, brzuch spięty.","Ruch: wyciśnij hantle prosto w górę.","Uwaga: opuszczaj wolniej niż wyciskasz."],
-      ["hs","Wznosy hantli bokiem (Barki)","3x12-15",4,"Pozycja: lekkie ugięcie w łokciach.","Ruch: unieś hantle do poziomu barków.","Uwaga: nie bujaj tułowiem."],
-      ["hc","Uginanie ramion z hantlami (Biceps)","3x10-12",8,"Pozycja: łokcie przyklejone do boków.","Ruch: ugnij przedramiona do pełnego napięcia.","Uwaga: pełny wyprost na dole ruchu."]
-    ]}
-  ],
-  body:[
-    {n:"Dom Bez Sprzętu: Całe ciało",e:[
-      ["bs","Przysiady klasyczne z masą ciała (Nogi)","3x12-15",0,"Pozycja: stopy na szerokość barków, ręce przed sobą.","Ruch: siadaj w dół i w tył jak na krzesło.","Uwaga: kolana prowadź w stronę palców."],
-      ["bp","Pompki przy ścianie, kanapie lub na podłodze (Klatka)","3x8-12",0,"Pozycja: dłonie pod barkami, brzuch napięty.","Ruch: zejdź klatką w dół, łokcie pod kątem 45°.","Uwaga: nie rozstawiaj łokci na boki."],
-      ["bg","Mostek biodrowy leżąc na plecach (Pośladki)","3x12-15",0,"Pozycja: kolana ugięte, stopy blisko pośladków.","Ruch: unieś biodra w górę i mocno ściśnij pośladki.","Uwaga: nie wyginaj dolnych pleców."],
-      ["bk","Deska — Plank (Brzuch)","3x30-45s",0,"Pozycja: podparcie na przedramionach.","Ruch: utrzymaj sztywne ciało bez opadania bioder.","Uwaga: patrz w podłogę między dłońmi."]
-    ]}
-  ]
-};
+var PL={gym:[{n:"Dzień 1: GÓRA A",e:[["g1","Modlitewnik EZ","3x8-10",25],["g2","Podciąganie / Drążek","4x6-10",55],["g3","Wyciskanie hantli skos","4x8-10",24],["g4","Wiosłowanie sztangą","3x8-10",60],["g5","Wznosy bokiem","4x12-15",10],["g6","Face Pull + Triceps","3x12-15",20]]},{n:"Dzień 2: NOGI",e:[["g7","Przysiad sztanga","4x6-10",80],["g8","RDL sztanga","3x8-10",70],["g9","Bułgary","3x8-12",14],["g10","Hip Thrust","3x8-12",90]]},{n:"Dzień 3: GÓRA B",e:[["g11","Prostowanie nad głową","3x10-12",22],["g12","Ławka pozioma","4x6-8",75],["g13","Wiosłowanie siedząc","4x8-12",55],["g14","OHP","3x6-10",42.5],["g15","Dipy + Wznosy bokiem","3x10-15",12]]}],home:[{n:"Góra A (Dom)",e:[["h1","Uginanie hantlami","3x8-12",12],["h2","Drążek / Guma","4x6-12",0],["h3","Wyciskanie hantli","4x8-12",18],["h4","Wiosłowanie hantlem","3x10-12",20]]},{n:"Nogi (Dom)",e:[["h5","Bułgary hantlami","4x8-12",12],["h6","RDL hantlami","4x10-12",18],["h7","Goblet + Plank","3x12-15",20]]},{n:"Góra B (Dom)",e:[["h8","Wyciskanie nad głowę","4x8-12",14],["h9","Pompki podwyższenie","4x10-15",0],["h10","Wiosło + Młotki","4x10-15",16]]}],body:[{n:"Góra (Bez sprzętu)",e:[["b1","Pompki klasyczne","4x8-15",0],["b2","Wiosłowanie pod stołem","4x8-12",0],["b3","Pike + Dipy krzesło","3x8-15",0]]},{n:"Nogi (Bez sprzętu)",e:[["b4","Bułgary kanapa","4x10-15",0],["b5","Mostek jednonóż","3x12-15",0]]},{n:"Góra B (Bez sprzętu)",e:[["b6","Pompki diamentowe","4x6-12",0],["b7","Pompki szerokie + Plank","3x10-15",0]]}]};
+var d={g:"male",w:41,m:85,h:180,p:95,s:7,mj:"gym",k:2300,bp:170,tf:65,wc:260,pn:0,fn:0,cn:0,st:0,dy:0,lg:{}};
 try{var s=localStorage.getItem("fx_neon");if(s){d=JSON.parse(s);showApp()}}catch(e){}
-function setG(x){d.g=x;document.getElementById("btn-m").style.borderColor=(x==="male")?"#84ff00":"rgba(118,255,3,0.35)";document.getElementById("btn-f").style.borderColor=(x==="female")?"#84ff00":"rgba(118,255,3,0.35)"}
+function sv(){try{localStorage.setItem("fx_neon",JSON.stringify(d))}catch(e){}}
+function setG(x){d.g=x;document.getElementById("btn-m").style.borderColor=(x==="male")?"#84ff00":"rgba(118,255,3,0.3)";document.getElementById("btn-f").style.borderColor=(x==="female")?"#84ff00":"rgba(118,255,3,0.3)"}
 function openOb(){document.getElementById("p1").style.display="none";document.getElementById("p2").style.display="block";document.getElementById("p3").style.display="none"}
 function showApp(){document.getElementById("p1").style.display="none";document.getElementById("p2").style.display="none";document.getElementById("p3").style.display="block";drw()}
-function saveP(){d.w=+document.getElementById("iw").value||41;d.m=+document.getElementById("im").value||85;d.h=+document.getElementById("ih").value||180;d.p=+document.getElementById("ip").value||95;d.s=+document.getElementById("is").value||7;d.mj=document.getElementById("imj").value||"gym";var bmr=(d.g==="male")?(10*d.m+6.25*d.h-5*d.w+5):(10*d.m+6.25*d.h-5*d.w-161);d.k=Math.round(bmr*1.45-300);d.bp=Math.round(d.m*2);d.tf=Math.round(d.m*0.8);d.wc=Math.round((d.k-d.bp*4-d.tf*9)/4);sv();showApp()}
-function getPlanList(){if(d.mj==="gym")return(d.lv==="adv")?PL.gym_adv:PL.gym_beg;return PL[d.mj]||PL.gym_beg}
-function drw(){
-  var el;
-  if(el=document.getElementById("kn"))el.innerText=d.k;
-  if(el=document.getElementById("dk"))el.innerText=d.k;
-  if(el=document.getElementById("dn"))el.innerText=d.pn*4+d.fn*9+d.cn*4;
-  if(el=document.getElementById("pn"))el.innerText=d.pn;
-  if(el=document.getElementById("pm"))el.innerText=d.bp;
-  if(el=document.getElementById("fn"))el.innerText=d.fn;
-  if(el=document.getElementById("fm"))el.innerText=d.tf||65;
-  if(el=document.getElementById("cn"))el.innerText=d.cn;
-  if(el=document.getElementById("cm"))el.innerText=d.wc;
-  if(el=document.getElementById("ds"))el.innerText=d.st;
-  var list=getPlanList();
-  if(d.dy>=list.length)d.dy=0;
-  if(el=document.getElementById("wd"))el.value=d.dy;
-  var p=list[d.dy];
-  if(el=document.getElementById("dw"))el.innerText=p.n;
-  if(el=document.getElementById("wn"))el.innerText=p.n;
-  var lvTxt=(d.lv==="adv")?"Poziom: ZAAWANSOWANY (4 serie / sztanga)":"Poziom: POCZĄTKUJĄCY (3 serie / bezpieczne podstawy)";
-  var h='<div class="box" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="font-size:12px;font-weight:bold;color:#84ff00">'+lvTxt+'</span><button type="button" onclick="chgLv()" style="width:auto;padding:6px 10px;font-size:11px;margin:0;background:#1e3a8a;color:#fff;border:none;border-radius:8px">Zmień poziom</button></div>';
-  if(d.lv!=="adv"){
-    h+='<div class="box" style="border-color:#84ff00;background:rgba(132,255,0,0.08)"><b class="grn">Jak ćwiczyć? (3 zasady dla początkujących)</b><div class="sub" style="margin-top:4px;line-height:1.4;color:#e2e8f0">1. Dobierz ciężar tak, aby ostatnie 2 powtórzenia były trudne, ale z dobrą techniką.<br>2. Wpisz ciężar i powtórzenia, a potem <b>odhacz ptaszek</b> — stoper przerwy włączy się sam.<br>3. Nie zmieniaj ćwiczeń co tydzień — aplikacja sama powie Ci, kiedy dołożyć powtórzenie lub +2,5 kg!</div></div>';
-  }
-  for(var i=0;i<p.e.length;i++){
-    var x=p.e[i];
-    var id=x[0],nm=x[1],sc=x[2],dfW=x[3],t1=x[4],t2=x[5],t3=x[6];
-    var w=(d.lg[id]!==undefined)?d.lg[id]:dfW;
-    var sets=parseInt(sc.split("x")[0])||3;
-    var tip=(d.pr&&d.pr[id])?d.pr[id]:"Cel na dziś: zrób dolną granicę zakresu ("+sc+") z 1-2 powtórzeniami zapasu.";
-        var yt="https://youtube.com"+encodeURIComponent(nm.split("(")[0]+" technika");
-    h+='<div class="box"><div class="row" style="margin-bottom:4px"><b>'+nm+'</b><span class="grn">'+sc+'</span></div>';
-    h+='<div style="font-size:12px;color:#84ff00;margin-bottom:6px"><b>Asystent:</b> '+tip+'</div>';
-    h+='<details style="margin-bottom:8px;font-size:12px;color:#cbd5e1"><summary style="cursor:pointer;color:#93c5fd">Pokaż technikę (3 kroki) i wideo</summary><div style="margin-top:6px;line-height:1.45;background:#09090b;padding:8px;border-radius:8px">• '+t1+'<br>• '+t2+'<br>• <span style="color:#fca5a5">'+t3+'</span><br><a href="'+yt+'" target="_blank" style="display:inline-block;margin-top:6px;color:#84ff00;font-weight:bold">▶ Zobacz pokaz ruchu na YouTube</a></div></details>';
-    for(var s=1;s<=sets;s++){
-      var k=id+"_"+s;
-      var rv=(d.rp&&d.rp[k])?d.rp[k]:"";
-      var cv=(d.ck&&d.ck[k])?"checked":"";
-      h+='<div class="g4" style="margin-top:6px"><span class="sub">S'+s+'</span><input type="number" step="0.5" value="'+w+'" onchange="uw(\''+id+'\',this.value)"><input type="number" value="'+rv+'" placeholder="powt" onchange="ur(\''+k+'\',this.value)"><input type="checkbox" '+cv+' onchange="uc(\''+k+'\',this.checked)" style="width:22px;height:22px"></div>';
-    }
-    h+='</div>';
-  }
-  document.getElementById("exl").innerHTML=h;
-  updDietUI();
-}
+function saveP(){d.w=+document.getElementById("iw").value||41;d.m=+document.getElementById("im").value||85;d.h=+document.getElementById("ih").value||180;d.p=+document.getElementById("ip").value||95;d.mj=document.getElementById("imj").value;d.s=+document.getElementById("is").value||7;var base=(d.g==="male")?5:-161;var td=Math.round(((10*d.m)+(6.25*d.h)-(5*d.w)+base)*1.45);d.bp=Math.round(d.m*2);d.tf=Math.round(d.m*0.8);d.k=td-350;d.wc=Math.max(100,Math.round((d.k-(d.bp*4+d.tf*9))/4));sv();showApp()}
+function drw(){var mp={gym:"Siłownia",home:"Dom+Sprzęt",body:"Dom"};document.getElementById("t-m").innerText=mp[d.mj];document.getElementById("t-i").innerText=d.m+"kg • Pas "+d.p+"cm";document.getElementById("kn").innerText=d.pn*4+d.fn*9+d.cn*4;document.getElementById("km").innerText=d.k;document.getElementById("pn").innerText=d.pn;document.getElementById("pm").innerText=d.bp;document.getElementById("fn").innerText=d.fn;document.getElementById("fm").innerText=d.tf;document.getElementById("cn").innerText=d.cn;document.getElementById("cm").innerText=d.wc;document.getElementById("sn").innerText=d.st;document.getElementById("wd").value=d.dy;document.getElementById("cw").value=d.m;document.getElementById("cp").value=d.p;document.getElementById("cs").value=d.s;var pl=PL[d.mj][d.dy]||PL.gym[0];document.getElementById("wn").innerText=pl.n;var h="";for(var i=0;i<pl.e.length;i++){var x=pl.e[i],w=(d.lg[x[0]]!==undefined)?d.lg[x[0]]:x[3];h+='<div class="box"><div class="row" style="margin-bottom:8px"><b>'+x[1]+'</b><span class="grn">'+x[2]+'</span></div>';for(var s=1;s<=3;s++){h+='<div class="g4" style="margin-top:6px"><span class="sub">S'+s+'</span><input type="number" step="0.5" value="'+w+'" onchange="uw(\''+x[0]+'\',this.value)"><input type="number" placeholder="powt"><input type="checkbox" onchange="if(this.checked)stT(120)" style="width:22px;height:22px"></div>'}h+='</div>'}document.getElementById("exl").innerHTML=h}
 function uw(i,v){d.lg[i]=+v||0;sv()}
-function ur(k,v){if(!d.rp)d.rp={};d.rp[k]=v;sv()}
-function uc(k,c){if(!d.ck)d.ck={};d.ck[k]=c;sv();if(c)stT(d.lv==="adv"?150:120)}
 function setD(){d.dy=+document.getElementById("wd").value;sv();drw()}
-function chgLv(){d.lv=(d.lv==="adv")?"beg":"adv";sv();drw()}
-function endW(){
-  var list=getPlanList(),p=list[d.dy];
-  if(!d.pr)d.pr={};
-  for(var i=0;i<p.e.length;i++){
-    var x=p.e[i],id=x[0],sc=x[2],dfW=x[3];
-    var sp=sc.split("x"),sets=parseInt(sp[0])||3,rng=sp[1]||"8-10",parts=rng.split("-"),mx=parseInt(parts[1]||parts[0])||10;
-    var allMax=true,minR=999,anyR=false;
-    for(var s=1;s<=sets;s++){var r=+(d.rp[id+"_"+s]||0);if(r>0){anyR=true;if(r<minR)minR=r;}if(r<mx)allMax=false;}
-    var curW=(d.lg[id]!==undefined)?+d.lg[id]:dfW;
-    if(allMax&&curW>0){var nw=curW+2.5;d.lg[id]=nw;d.pr[id]="Brawo! Osiągnąłeś "+mx+" powt. w "+sets+" seriach! Podniosłem ciężar do "+nw+" kg — celuj w "+(parseInt(parts[0])||8)+" powt.";}
-    else if(anyR){d.pr[id]="Ostatnio zrobiłeś min. "+minR+" powt. przy "+curW+" kg. Spróbuj dziś dołożyć +1 powtórzenie!";}
-  }
-  alert("Trening zapisany! Asystent przeliczył Twoje cele na kolejną sesję.");
-  d.ck={};d.dy=(d.dy+1)%list.length;sv();drw();tab("dash");
-}
-function chgM(){var a=["gym","home","body"];d.mj=a[(a.indexOf(d.mj)+1)%3];d.dy=0;sv();drw()}
+function endW(){alert("Trening zapisany!");d.dy=(d.dy+1)%3;sv();drw();tab("dash")}
+function chgM(){var a=["gym","home","body"];d.mj=a[(a.indexOf(d.mj)+1)%3];sv();drw()}
 function addS(){d.st+=1000;sv();drw()}
 function rstF(){d.pn=0;d.fn=0;d.cn=0;sv();drw()}
-function addF(){d.pn+=+document.getElementById("ap").value||0;d.fn+=+document.getElementById("af").value||0;d.cn+=+document.getElementById("ac").value||0;sv();drw();alert("Dodano do bilansu dnia!")}
-function qF(p,f,c,nm){d.pn+=p;d.fn+=f;d.cn+=c;sv();drw();if(nm)alert("Dodano: "+nm)}
-function dTab(n){for(var i=1;i<=3;i++){document.getElementById("dv"+i).style.display=(i===n)?"block":"none";document.getElementById("dt"+i).className=(i===n)?"btn":"btn2"}}
-var mIdx=0;function nextMenu(){mIdx=(mIdx+1)%2;updDietUI()}
-function updClock(){d.wk=document.getElementById("wake").value||"07:00";sv();updDietUI()}
-function addH(t,add){var p=t.split(":"),m=(+p[0]||7)*60+(+p[1]||0)+add*60;m=(m+1440)%1440;var hh=Math.floor(m/60),mm=m%60;return (hh<10?"0":"")+hh+":"+(mm<10?"0":"")+mm}
-function updDietUI(){
-  var remP=Math.max(0,d.bp-d.pn),remC=Math.max(0,d.wc-d.cn),remF=Math.max(0,(d.tf||65)-d.fn);
-  var adv="Brakuje Ci dziś jeszcze: <b>"+remP+"g białka</b>, <b>"+remC+"g węgli</b>, <b>"+remF+"g tłuszczu</b>.<br>";
-  if(remP>40)adv+="• Dorzuć porcję mięsa, jajek, twarogu lub miarkę odżywki WPC.<br>";
-  else adv+="• Białko masz już świetnie dopięte! Odżywka nie jest dziś potrzebna.<br>";
-  if(remC>60)adv+="• Brakuje energii (węglowodanów) — dorzuć ryż, ziemniaki, makaron lub owoce przed/po treningu.";
-  var elA=document.getElementById("d-advice");if(elA)elA.innerHTML=adv;
-  var wk=d.wk||"07:00";if(document.getElementById("wake"))document.getElementById("wake").value=wk;
-  var clk="<b>"+addH(wk,0.5)+"</b> — Śniadanie + <b>Witamina D3 & Omega-3</b> (do tłuszczu)<br>"+
-          "<b>"+addH(wk,4.5)+"</b> — Obiad (Białko + Węgle złożone)<br>"+
-          "<b>"+addH(wk,8.5)+"</b> — Posiłek przed treningiem (lekki, bez ciężkiego tłuszczu)<br>"+
-          "<b>"+addH(wk,10)+"</b> — <b>TRENING</b> (po treningu: <b>5g Kreatyny</b>)<br>"+
-          "<b>"+addH(wk,11.5)+"</b> — Kolacja (uzupełnij brakujące makro)<br>"+
-          "<b>"+addH(wk,14.5)+"</b> — <b>Magnez (200-400mg)</b> 45 min przed snem";
-  var elC=document.getElementById("d-clock");if(elC)elC.innerHTML=clk;
-  var p1=Math.round(d.bp*0.3),p2=Math.round(d.bp*0.4),p3=Math.round(d.bp*0.3),c1=Math.round(d.wc*0.35),c2=Math.round(d.wc*0.4),c3=Math.round(d.wc*0.25);
-  var m0='<div class="box" style="margin-bottom:8px"><b>1. Śniadanie:</b> 4 jajka + '+Math.round(c1*1.8)+'g chleba żytniego + pomidor <button type="button" class="btn" style="padding:6px;margin-top:6px;font-size:11px" onclick="qF(28,20,'+c1+',\'Śniadanie\')">Odhacz posiłek</button></div>'+
-         '<div class="box" style="margin-bottom:8px"><b>2. Obiad (Przed/Po treningu):</b> '+Math.round(p2*4.5)+'g piersi z kurczaka + '+Math.round(c2*1.3)+'g ryżu + 10g oliwy + warzywa <button type="button" class="btn" style="padding:6px;margin-top:6px;font-size:11px" onclick="qF('+p2+',12,'+c2+',\'Obiad\')">Odhacz posiłek</button></div>'+
-         '<div class="box"><b>3. Kolacja:</b> '+Math.round(p3*5)+'g twarogu chudego lub skyru + '+Math.round(c3*1.5)+'g płatków owsianych + garść orzechów <button type="button" class="btn" style="padding:6px;margin-top:6px;font-size:11px" onclick="qF('+p3+',12,'+c3+',\'Kolacja\')">Odhacz posiłek</button></div>';
-  var m1='<div class="box" style="margin-bottom:8px"><b>1. Śniadanie na słodko:</b> 300g Skyru naturalnego + '+Math.round(c1*1.5)+'g płatków owsianych + banan + 15g masła orzechowego <button type="button" class="btn" style="padding:6px;margin-top:6px;font-size:11px" onclick="qF(36,9,'+c1+',\'Śniadanie\')">Odhacz posiłek</button></div>'+
-         '<div class="box" style="margin-bottom:8px"><b>2. Obiad domowy:</b> '+Math.round(p2*4.8)+'g chudej wołowiny lub indyka + '+Math.round(c2*5)+'g ziemniaków + surówka <button type="button" class="btn" style="padding:6px;margin-top:6px;font-size:11px" onclick="qF('+p2+',14,'+c2+',\'Obiad\')">Odhacz posiłek</button></div>'+
-         '<div class="box"><b>3. Kolacja:</b> 3 jajka na miękko + '+Math.round(c3*1.8)+'g pieczywa żytniego + warzywa <button type="button" class="btn" style="padding:6px;margin-top:6px;font-size:11px" onclick="qF(22,16,'+c3+',\'Kolacja\')">Odhacz posiłek</button></div>';
-  var elM=document.getElementById("d-menu");if(elM)elM.innerHTML=(mIdx===0)?m0:m1;
-  calcSwap();
-}
-function calcSwap(){
-  var it=document.getElementById("sw-item"),vl=document.getElementById("sw-val"),out=document.getElementById("sw-out");
-  if(!it||!vl||!out)return;
-  var v=+vl.value||100,t=it.value;
-  if(t==="p_chick")out.innerHTML="<b>"+v+"g piersi z kurczaka</b> odpowiada:<br>• <b>"+Math.round(v*1.1)+"g</b> chudej wołowiny lub indyka<br>• <b>"+Math.round(v*1.2)+"g</b> twarogu chudego<br>• <b>"+Math.round(v*1.8)+"g</b> skyru naturalnego<br>• <b>"+Math.max(1,Math.round(v/32))+" szt.</b> całych jajek";
-  else if(t==="p_egg")out.innerHTML="<b>"+v+" jajka</b> odpowiadają:<br>• <b>"+Math.round(v*32)+"g</b> piersi z kurczaka + 5g oliwy<br>• <b>"+Math.round(v*40)+"g</b> twarogu półtłustego<br>• <b>"+Math.round(v*60)+"g</b> skyru + 10g orzechów";
-  else if(t==="c_rice")out.innerHTML="<b>"+v+"g suchego ryżu</b> odpowiada:<br>• <b>"+v+"g</b> suchego makaronu lub kaszy<br>• <b>"+Math.round(v*4.2)+"g</b> surowych ziemniaków<br>• <b>"+Math.round(v*1.5)+"g</b> chleba żytniego<br>• <b>"+Math.round(v*1.1)+"g</b> płatków owsianych";
-  else if(t==="c_pot")out.innerHTML="<b>"+v+"g surowych ziemniaków</b> odpowiada:<br>• <b>"+Math.round(v*0.24)+"g</b> suchego ryżu, kaszy lub makaronu<br>• <b>"+Math.round(v*0.36)+"g</b> chleba żytniego<br>• <b>"+Math.round(v*0.9)+"g</b> bananów";
-  else if(t==="f_oil")out.innerHTML="<b>"+v+"g oliwy z oliwek</b> odpowiada:<br>• <b>"+Math.round(v*1.2)+"g</b> masła 82%<br>• <b>"+Math.round(v*1.6)+"g</b> masła orzechowego lub orzechów<br>• <b>"+Math.round(v*5.5)+"g</b> awokado";
-}
+function addF(){d.pn+=+document.getElementById("ap").value||0;d.fn+=+document.getElementById("af").value||0;d.cn+=+document.getElementById("ac").value||0;sv();drw();tab("dash")}
+function qF(p,f,c){d.pn+=p;d.fn+=f;d.cn+=c;sv();drw();tab("dash")}
 function chk(){var nw=+document.getElementById("cw").value,np=+document.getElementById("cp").value,ns=+document.getElementById("cs").value,o=document.getElementById("cout");o.style.display="block";if(ns<6.5)o.innerText="Krótki sen (<6.5h). Nie ucinamy kalorii — śpij dłużej!";else if(np<d.p)o.innerText="Pas spada! Zostawiamy "+d.k+" kcal.";else{d.k-=150;d.wc-=37;o.innerText="Zastój: obniżam o -150 kcal (do "+d.k+" kcal)."}d.m=nw;d.p=np;d.s=ns;sv();drw()}
 var ti=null;function stT(s){clearInterval(ti);var r=s;ti=setInterval(function(){r--;var m=Math.floor(r/60),sc=r%60;document.getElementById("tm").innerText=(m<10?"0":"")+m+":"+(sc<10?"0":"")+sc;if(r<=0){clearInterval(ti);document.getElementById("tm").innerText="KONIEC!"}},1000)}
 function spT(){clearInterval(ti);document.getElementById("tm").innerText="00:00"}
 function tab(t){var a=["dash","work","diet","check"],b=["nd","nw","ni","nc"];for(var i=0;i<4;i++){document.getElementById("v-"+a[i]).style.display=(a[i]===t)?"block":"none";document.getElementById(b[i]).className=(a[i]===t)?"on":""}}
-try{var s=localStorage.getItem("fx_neon");if(s){d=JSON.parse(s);showApp()}}catch(e){}
-function sv(){try{localStorage.setItem("fx_neon",JSON.stringify(d))}catch(e){}}
 </script>
 </body>
 </html>
-
