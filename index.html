@@ -7,49 +7,49 @@
 <meta name="theme-color" content="#05070b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="FORMIX – osobisty asystent treningowy i żywieniowy.">
 <title>FORMIX 2.0 – Twój osobisty asystent</title>
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
 
 <style>
 :root {
   --green:#84ff00;
   --bg:#05070b;
-  --panel:rgba(12,16,23,.94);
-  --muted:#94a3b8;
+  --panel:rgba(12,16,23,.86);
+  --muted:#aab7c4;
 }
 * {box-sizing:border-box}
+html {min-height:100%; background:var(--bg)}
 body {
   margin:0;
   min-height:100vh;
   background:var(--bg);
   color:#f8fafc;
-  font-family:Arial, sans-serif;
+  font-family:Arial,sans-serif;
   overflow-x:hidden;
 }
 .bg {
   position:fixed;
   inset:0;
   z-index:-2;
-  background:url('Formix_ Siła w neonowej poświacie.png') center top/cover no-repeat;
-}
-.bg:after {
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(180deg,rgba(0,0,0,.25),#05070b 65%);
+  background:
+    linear-gradient(180deg,rgba(5,7,11,.05),rgba(5,7,11,.20) 65%,rgba(5,7,11,.55)),
+    url('/Formix_ Siła w neonowej poświacie.png') center top/cover no-repeat;
 }
 .app {
-  max-width:480px;
+  width:min(100%,760px);
   margin:auto;
-  padding:35px 14px 45px;
+  padding:24px 14px 48px;
 }
 .logo {
   text-align:center;
-  font-size:42px;
+  font-size:clamp(36px,8vw,48px);
   font-weight:1000;
   font-style:italic;
   letter-spacing:3px;
-  margin:30px 0 8px;
+  margin:18px 0 8px;
   color:white;
 }
 .logo span {color:var(--green)}
@@ -62,22 +62,24 @@ body {
 }
 .card {
   background:var(--panel);
-  border:1px solid rgba(132,255,0,.3);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(132,255,0,.32);
   border-radius:17px;
-  padding:17px;
-  margin-bottom:13px;
-  box-shadow:0 8px 30px rgba(0,0,0,.3);
+  padding:clamp(15px,3vw,22px);
+  margin-bottom:14px;
+  box-shadow:0 8px 30px rgba(0,0,0,.28);
 }
-h2 {font-size:19px;margin:0 0 12px}
+h2 {font-size:20px;margin:0 0 12px}
 h3 {font-size:15px;margin:0 0 13px}
-p {color:#cbd5e1;line-height:1.5;font-size:13px}
+p {color:#d3dbe4;line-height:1.55;font-size:14px}
 .green {color:var(--green)}
 .small {font-size:11px;color:var(--muted)}
-.field {margin:13px 0}
+.field {margin:14px 0}
 label {
   display:block;
-  color:#cbd5e1;
-  font-size:12px;
+  color:#dce4ec;
+  font-size:13px;
   margin-bottom:7px;
 }
 input,select,textarea {
@@ -91,10 +93,7 @@ input,select,textarea {
   font-size:14px;
 }
 textarea {min-height:75px;resize:vertical}
-button {
-  cursor:pointer;
-  font-weight:800;
-}
+button {cursor:pointer;font-weight:800;font-family:inherit}
 .primary {
   width:100%;
   padding:14px;
@@ -110,29 +109,21 @@ button {
   padding:12px;
   border-radius:12px;
   background:#171e26;
-  border:1px solid rgba(132,255,0,.4);
+  border:1px solid rgba(132,255,0,.48);
   color:white;
   font-size:12px;
   margin-top:9px;
 }
-.grid2 {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:9px;
-}
-.grid3 {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:7px;
-}
+.grid2 {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.grid3 {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
 .option {
-  padding:11px 5px;
+  padding:11px 6px;
   border-radius:10px;
   border:1px solid #46515c;
   background:#151b22;
   color:#dce4ec;
   text-align:center;
-  font-size:11px;
+  font-size:12px;
   min-width:0;
 }
 .option.active {
@@ -140,11 +131,7 @@ button {
   color:var(--green);
   background:rgba(132,255,0,.12);
 }
-.days {
-  display:grid;
-  grid-template-columns:repeat(7,minmax(0,1fr));
-  gap:4px;
-}
+.days {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .day {
   padding:11px 0;
   border:1px solid #46515c;
@@ -153,102 +140,71 @@ button {
   border-radius:9px;
   font-size:11px;
 }
-.day.active {
-  background:rgba(132,255,0,.15);
-  border-color:var(--green);
-  color:var(--green);
-}
-.progress {
-  height:5px;
-  background:#27303a;
-  border-radius:10px;
-  overflow:hidden;
-  margin:12px 0 17px;
-}
-.progress div {
-  height:100%;
-  width:33.33%;
-  background:var(--green);
-  transition:width .2s;
-}
+.day.active {background:rgba(132,255,0,.15);border-color:var(--green);color:var(--green)}
+.progress {height:5px;background:#27303a;border-radius:10px;overflow:hidden;margin:12px 0 17px}
+.progress div {height:100%;width:33.33%;background:var(--green);transition:width .2s}
 .hidden {display:none!important}
 .summary {
   padding:12px;
   border-radius:10px;
-  background:#101820;
+  background:rgba(16,24,32,.88);
   border:1px solid rgba(132,255,0,.2);
   margin:9px 0;
   font-size:13px;
   line-height:1.7;
   overflow-wrap:anywhere;
 }
-hr {border:0;border-top:1px solid #26313b;margin:15px 0}
-.notice {
-  font-size:11px;
-  color:#aab7c4;
-  line-height:1.5;
+.notice {font-size:11px;color:#c0cad4;line-height:1.55}
+.install-note {text-align:center;margin:8px 0 0}
+@media(min-width:650px) {
+  .app {padding-top:38px}
+  .card {padding:24px}
 }
 @media(max-width:350px) {
   .grid3 {grid-template-columns:repeat(2,minmax(0,1fr))}
-  .logo {font-size:34px}
+  .days {gap:3px}
+  .day {font-size:10px}
 }
 </style>
 </head>
 
 <body>
-<div class="bg"></div>
-
+<div class="bg" aria-hidden="true"></div>
 <main class="app">
-
 <header>
   <div class="logo">FORMI<span>X</span></div>
   <div class="tagline">TWÓJ PLAN. TWOJE MOŻLIWOŚCI.</div>
 </header>
 
-<!-- START -->
 <section id="start" class="card">
   <h2 class="green">WITAJ W FORMIX 2.0</h2>
-  <p>
-    Twój osobisty asystent treningowy i żywieniowy.
-    Poznajemy Twoje preferencje i pomagamy stworzyć
-    plan dopasowany do Twojego życia.
-  </p>
+  <p>Twój osobisty asystent treningowy i żywieniowy. Poznajemy Twoje preferencje i pomagamy stworzyć plan dopasowany do Twojego życia.</p>
   <div class="summary">
-    <b class="green">JEDEN CZŁOWIEK = JEDEN PLAN</b>
-    <br>
+    <b class="green">JEDEN CZŁOWIEK = JEDEN PLAN</b><br>
     Trening, aktywność, posiłki i harmonogram w jednym miejscu.
   </div>
-  <button class="primary" onclick="startSurvey()">
-    START – ROZPOCZNIJ ANKIETĘ
-  </button>
-  <p class="notice">
-    Twoje odpowiedzi zapisujemy lokalnie na urządzeniu.
-    Nie wpisuj danych, których nie chcesz udostępniać.
-  </p>
+  <button class="primary" onclick="startSurvey()">START – ROZPOCZNIJ ANKIETĘ</button>
+  <button class="secondary" id="installButton" onclick="installFormix()">ZAINSTALUJ FORMIX NA URZĄDZENIU</button>
+  <p class="notice install-note">Telefon, tablet lub komputer. Dostępność instalacji zależy od przeglądarki.</p>
+  <p class="notice">Twoje odpowiedzi zapisujemy lokalnie na urządzeniu. Nie wpisuj danych, których nie chcesz udostępniać.</p>
 </section>
 
-<!-- ANKIETA -->
 <section id="survey" class="card hidden">
-
   <div class="small green">FORMIX PERSONAL PROFILE</div>
-  <div class="row">
+  <div class="grid2" style="align-items:center">
     <h2>ANKIETA OSOBISTA</h2>
-    <span id="stepLabel" class="small">1 / 3</span>
+    <span id="stepLabel" class="small" style="text-align:right">1 / 3</span>
   </div>
-
   <div class="progress"><div id="progressBar"></div></div>
 
-  <!-- KROK 1 -->
   <div id="step1">
     <h3>01. POZNAJMY CIĘ</h3>
-
     <div class="field">
-      <label>Jak masz na imię? (opcjonalnie)</label>
+      <label for="name">Jak masz na imię? (opcjonalnie)</label>
       <input id="name" maxlength="30" placeholder="Twoje imię">
     </div>
-
     <div class="field">
-      <label>Przedział wiekowy</label>
+      <label for="age">Przedział wiekowy</label>
       <select id="age">
         <option value="under18">Poniżej 18 lat</option>
         <option value="18-24">18–24 lata</option>
@@ -258,219 +214,189 @@ hr {border:0;border-top:1px solid #26313b;margin:15px 0}
         <option value="55plus">55 lat i więcej</option>
       </select>
     </div>
-
+    <div class="field">
+      <label>Płeć (opcjonalnie)</label>
+      <div class="grid3" id="gender">
+        <button type="button" class="option" data-value="Kobieta">KOBIETA</button>
+        <button type="button" class="option" data-value="Mężczyzna">MĘŻCZYZNA</button>
+        <button type="button" class="option active" data-value="Nie podaję">NIE PODAJĘ</button>
+      </div>
+    </div>
     <div class="field">
       <label>Jak oceniasz swoje doświadczenie?</label>
       <div class="grid2" id="level">
-        <button class="option active" data-value="Początkujący">
-          POCZĄTKUJĄCY
-        </button>
-        <button class="option" data-value="Zaawansowany">
-          ZAAWANSOWANY
-        </button>
+        <button type="button" class="option active" data-value="Początkujący">POCZĄTKUJĄCY</button>
+        <button type="button" class="option" data-value="Średniozaawansowany">ŚREDNIOZAAWANSOWANY</button>
+        <button type="button" class="option" data-value="Zaawansowany">ZAAWANSOWANY</button>
       </div>
+      <p class="notice">Wybór poziomu pomaga dopasować plan, ale nie zastępuje oceny możliwości. FORMIX powinien zaczynać ostrożnie i zwiększać trudność stopniowo.</p>
     </div>
-
     <div class="field">
-      <label>Co jest dla Ciebie najważniejsze?</label>
+      <label>Co chcesz rozwijać?</label>
       <div class="grid2" id="goal">
-        <button class="option active" data-value="Sprawność i zdrowie">Sprawność</button>
-        <button class="option" data-value="Siła i technika">Siła i technika</button>
-        <button class="option" data-value="Kondycja">Kondycja</button>
-        <button class="option" data-value="Regularna aktywność">Regularność</button>
+        <button type="button" class="option active" data-value="Sprawność i zdrowie">SPRAWNOŚĆ</button>
+        <button type="button" class="option" data-value="Rozwój mięśni">ROZWÓJ MIĘŚNI</button>
+        <button type="button" class="option" data-value="Siła i technika">SIŁA I TECHNIKA</button>
+        <button type="button" class="option" data-value="Kondycja">KONDYCJA</button>
+        <button type="button" class="option" data-value="Regularna aktywność">REGULARNOŚĆ</button>
       </div>
     </div>
-
-    <button class="primary" onclick="nextStep(2)">
-      DALEJ – MIEJSCE I CZAS →
-    </button>
+    <button class="primary" onclick="nextStep(2)">DALEJ – MIEJSCE I CZAS →</button>
   </div>
 
-  <!-- KROK 2 -->
   <div id="step2" class="hidden">
     <h3>02. GDZIE I KIEDY ĆWICZYSZ?</h3>
-
     <div class="field">
       <label>Wybierz miejsce treningu</label>
       <div class="grid2" id="place">
-        <button class="option active" data-value="Siłownia">SIŁOWNIA</button>
-        <button class="option" data-value="Dom">DOM</button>
-        <button class="option" data-value="Garaż / własna siłownia">GARAŻ</button>
+        <button type="button" class="option active" data-value="Siłownia">SIŁOWNIA</button>
+        <button type="button" class="option" data-value="Dom">DOM</button>
+        <button type="button" class="option" data-value="Garaż / własna siłownia">GARAŻ</button>
       </div>
     </div>
-
     <div class="field">
       <label>Dostępny sprzęt</label>
       <div class="grid3" id="equipment">
-        <button class="option" data-value="Hantle">Hantle</button>
-        <button class="option" data-value="Sztanga">Sztanga</button>
-        <button class="option" data-value="Ławka">Ławka</button>
-        <button class="option" data-value="Drążek">Drążek</button>
-        <button class="option" data-value="Gumy">Gumy</button>
-        <button class="option" data-value="Maszyny">Maszyny</button>
-        <button class="option active" data-value="Bez sprzętu">Bez sprzętu</button>
+        <button type="button" class="option" data-value="Hantle">HANTLE</button>
+        <button type="button" class="option" data-value="Sztanga">SZTANGA</button>
+        <button type="button" class="option" data-value="Ławka">ŁAWKA</button>
+        <button type="button" class="option" data-value="Drążek">DRĄŻEK</button>
+        <button type="button" class="option" data-value="Gumy">GUMY</button>
+        <button type="button" class="option" data-value="Maszyny">MASZYNY</button>
+        <button type="button" class="option active" data-value="Bez sprzętu">BEZ SPRZĘTU</button>
       </div>
     </div>
-
     <div class="field">
       <label>Wybierz dni, w które możesz ćwiczyć</label>
       <div class="days" id="days">
-        <button class="day" data-value="Poniedziałek">Pn</button>
-        <button class="day" data-value="Wtorek">Wt</button>
-        <button class="day" data-value="Środa">Śr</button>
-        <button class="day" data-value="Czwartek">Cz</button>
-        <button class="day" data-value="Piątek">Pt</button>
-        <button class="day" data-value="Sobota">Sb</button>
-        <button class="day" data-value="Niedziela">Nd</button>
+        <button type="button" class="day" data-value="Poniedziałek">Pn</button>
+        <button type="button" class="day" data-value="Wtorek">Wt</button>
+        <button type="button" class="day" data-value="Środa">Śr</button>
+        <button type="button" class="day" data-value="Czwartek">Cz</button>
+        <button type="button" class="day" data-value="Piątek">Pt</button>
+        <button type="button" class="day" data-value="Sobota">Sb</button>
+        <button type="button" class="day" data-value="Niedziela">Nd</button>
       </div>
     </div>
-
     <div class="field">
-      <label>Preferowana godzina treningu</label>
+      <label for="trainingTime">Preferowana godzina treningu</label>
       <input id="trainingTime" type="time" value="17:00">
     </div>
-
     <div class="field">
-      <label>Jaką aktywność cardio lubisz?</label>
-      <select id="cardio">
-        <option>Spacery</option>
-        <option>Rower</option>
-        <option>Pływanie</option>
-        <option>Bieganie</option>
-        <option>Różne aktywności</option>
-        <option>Na razie bez cardio</option>
+      <label for="sessionLength">Ile czasu zwykle masz na trening?</label>
+      <select id="sessionLength">
+        <option>Do 20 minut</option>
+        <option selected>20–40 minut</option>
+        <option>40–60 minut</option>
+        <option>Ponad 60 minut</option>
       </select>
     </div>
-
+    <div class="field">
+      <label for="cardio">Jaką aktywność cardio lubisz?</label>
+      <select id="cardio">
+        <option>Spacery</option><option>Rower</option><option>Pływanie</option>
+        <option>Bieganie</option><option>Różne aktywności</option><option>Na razie bez cardio</option>
+      </select>
+    </div>
     <div class="grid2">
       <button class="secondary" onclick="nextStep(1)">← WSTECZ</button>
       <button class="primary" onclick="nextStep(3)">DALEJ →</button>
     </div>
   </div>
 
-  <!-- KROK 3 -->
   <div id="step3" class="hidden">
-    <h3>03. TWOJE PREFERENCJE ŻYWIENIOWE</h3>
-
+    <h3>03. TWOJE PREFERENCJE I BEZPIECZEŃSTWO</h3>
     <div class="field">
       <label>Zaznacz produkty, które lubisz</label>
       <div class="grid3" id="foods">
-        <button class="option" data-value="Jajka">Jajka</button>
-        <button class="option" data-value="Drób">Drób</button>
-        <button class="option" data-value="Ryby">Ryby</button>
-        <button class="option" data-value="Wołowina">Wołowina</button>
-        <button class="option" data-value="Nabiał">Nabiał</button>
-        <button class="option" data-value="Warzywa">Warzywa</button>
-        <button class="option" data-value="Owoce">Owoce</button>
-        <button class="option" data-value="Ryż i kasze">Ryż i kasze</button>
-        <button class="option" data-value="Ziemniaki">Ziemniaki</button>
-        <button class="option" data-value="Makaron">Makaron</button>
-        <button class="option" data-value="Pieczywo">Pieczywo</button>
-        <button class="option" data-value="Rośliny strączkowe">Strączki</button>
+        <button type="button" class="option" data-value="Jajka">JAJKA</button>
+        <button type="button" class="option" data-value="Drób">DRÓB</button>
+        <button type="button" class="option" data-value="Ryby">RYBY</button>
+        <button type="button" class="option" data-value="Wołowina">WOŁOWINA</button>
+        <button type="button" class="option" data-value="Nabiał">NABIAŁ</button>
+        <button type="button" class="option" data-value="Warzywa">WARZYWA</button>
+        <button type="button" class="option" data-value="Owoce">OWOCE</button>
+        <button type="button" class="option" data-value="Ryż i kasze">RYŻ I KASZE</button>
+        <button type="button" class="option" data-value="Ziemniaki">ZIEMNIAKI</button>
+        <button type="button" class="option" data-value="Makaron">MAKARON</button>
+        <button type="button" class="option" data-value="Pieczywo">PIECZYWO</button>
+        <button type="button" class="option" data-value="Rośliny strączkowe">STRĄCZKI</button>
       </div>
     </div>
-
     <div class="field">
-      <label>Produkty, których nie lubisz</label>
+      <label for="dislikes">Produkty, których nie lubisz</label>
       <textarea id="dislikes" placeholder="Wpisz produkty, których nie chcesz w propozycjach..."></textarea>
     </div>
-
     <div class="field">
-      <label>Alergie, nietolerancje lub ważne ograniczenia</label>
+      <label for="allergies">Alergie, nietolerancje lub ważne ograniczenia</label>
       <textarea id="allergies" placeholder="Wpisz informacje lub pozostaw puste..."></textarea>
     </div>
-
+    <div class="field">
+      <label for="limitations">Czy są ćwiczenia lub aktywności, których nie możesz wykonywać?</label>
+      <textarea id="limitations" placeholder="Np. ograniczenia ruchowe lub zalecenia specjalisty. Nie wpisuj diagnozy, jeśli nie chcesz."></textarea>
+    </div>
     <div class="grid2">
       <div class="field">
-        <label>Godzina pobudki</label>
+        <label for="wake">Godzina pobudki</label>
         <input id="wake" type="time" value="07:00">
       </div>
       <div class="field">
-        <label>Godzina snu</label>
+        <label for="sleep">Godzina snu</label>
         <input id="sleep" type="time" value="22:00">
       </div>
     </div>
-
     <div class="field">
-      <label>Ile posiłków dziennie preferujesz?</label>
+      <label for="meals">Ile posiłków dziennie preferujesz?</label>
       <select id="meals">
-        <option>3 posiłki</option>
-        <option selected>4 posiłki</option>
-        <option>5 posiłków</option>
-        <option>Nie mam stałej liczby</option>
+        <option>3 posiłki</option><option selected>4 posiłki</option>
+        <option>5 posiłków</option><option>Nie mam stałej liczby</option>
       </select>
     </div>
-
     <div class="field">
-      <label>Co jeszcze powinniśmy wiedzieć?</label>
+      <label for="notes">Co jeszcze powinniśmy wiedzieć?</label>
       <textarea id="notes" placeholder="Twoje preferencje i oczekiwania..."></textarea>
     </div>
-
-    <p class="notice">
-      Informacje zdrowotne wykorzystuj wyłącznie do wskazania
-      ograniczeń i potrzeby konsultacji ze specjalistą.
-      Nie traktuj ankiety jako diagnozy ani indywidualnej
-      porady dietetycznej.
-    </p>
-
+    <p class="notice">FORMIX wykorzystuje te odpowiedzi do uwzględnienia preferencji i ograniczeń. Ankieta nie jest diagnozą. Plan powinien uwzględniać odpoczynek, bezpieczną technikę i stopniowe dostosowanie trudności. Nie służy do ustalania restrykcyjnych diet ani celów redukcji lub przybierania masy ciała.</p>
     <div class="grid2">
       <button class="secondary" onclick="nextStep(2)">← WSTECZ</button>
       <button class="primary" onclick="saveProfile()">UTWÓRZ MÓJ PROFIL ✓</button>
     </div>
   </div>
-
 </section>
 
-<!-- PANEL GŁÓWNY -->
 <section id="dashboard" class="hidden">
-
   <div class="card">
     <div class="small green">TWÓJ OSOBISTY PANEL</div>
     <h2>Witaj w FORMIX<span class="green">.</span></h2>
     <p id="welcomeText">Twój profil został zapisany.</p>
     <button class="secondary" onclick="editProfile()">EDYTUJ ANKIETĘ</button>
   </div>
-
   <div class="card">
     <h3 class="green">TWÓJ PROFIL</h3>
     <div id="profileSummary" class="summary"></div>
   </div>
-
   <div class="card">
     <h3 class="green">TWÓJ HARMONOGRAM</h3>
     <div id="scheduleSummary" class="summary"></div>
   </div>
-
   <div class="card">
-    <h3 class="green">TWOJE PREFERENCJE ŻYWIENIOWE</h3>
+    <h3 class="green">TWOJE PREFERENCJE</h3>
     <div id="foodSummary" class="summary"></div>
   </div>
-
   <div class="card">
-    <h3 class="green">NASTĘPNE MODUŁY</h3>
-    <div class="summary">
-      01. Indywidualny trening<br>
-      02. Propozycje posiłków<br>
-      03. Kalendarz aktywności<br>
-      04. Przypomnienia<br>
-      05. Historia i postępy
-    </div>
-    <p class="notice">
-      To ekran profilu. Plany treningowe i propozycje posiłków
-      zostaną podłączone w kolejnych etapach.
-    </p>
+    <h3 class="green">KOLEJNE MODUŁY FORMIX</h3>
+    <div class="summary">01. Indywidualny trening<br>02. Propozycje posiłków<br>03. Kalendarz aktywności<br>04. Przypomnienia<br>05. Historia i postępy</div>
+    <p class="notice">To jest obecnie profil użytkownika. Generator planów i przypomnienia wymagają osobnego wdrożenia.</p>
   </div>
-
   <button class="secondary" onclick="resetProfile()">USUŃ LOKALNY PROFIL</button>
-
 </section>
-
 </main>
 
 <script>
-const STORAGE_KEY = "formix_profile_v2";
+const STORAGE_KEY = "formix_profile_v3";
 
 let selections = {
+  gender:"Nie podaję",
   level:"Początkujący",
   goal:"Sprawność i zdrowie",
   place:"Siłownia",
@@ -479,7 +405,7 @@ let selections = {
   foods:[]
 };
 
-function chooseSingle(id,key) {
+function bindSingle(id,key) {
   const box=document.getElementById(id);
   box.querySelectorAll("button").forEach(button=>{
     button.addEventListener("click",()=>{
@@ -489,15 +415,13 @@ function chooseSingle(id,key) {
     });
   });
 }
-
-function chooseMultiple(id,key) {
+function bindMultiple(id,key) {
   const box=document.getElementById(id);
   box.querySelectorAll("button").forEach(button=>{
     button.addEventListener("click",()=>{
       const value=button.dataset.value;
-      const list=selections[key];
-      if(list.includes(value)) {
-        selections[key]=list.filter(x=>x!==value);
+      if(selections[key].includes(value)) {
+        selections[key]=selections[key].filter(x=>x!==value);
         button.classList.remove("active");
       } else {
         selections[key].push(value);
@@ -507,152 +431,162 @@ function chooseMultiple(id,key) {
   });
 }
 
-chooseSingle("level","level");
-chooseSingle("goal","goal");
-chooseSingle("place","place");
-chooseMultiple("equipment","equipment");
-chooseMultiple("days","days");
-chooseMultiple("foods","foods");
+bindSingle("gender","gender");
+bindSingle("level","level");
+bindSingle("goal","goal");
+bindSingle("place","place");
+bindMultiple("equipment","equipment");
+bindMultiple("days","days");
+bindMultiple("foods","foods");
 
 function startSurvey() {
   document.getElementById("start").classList.add("hidden");
   document.getElementById("survey").classList.remove("hidden");
   nextStep(1);
 }
-
 function nextStep(number) {
-  if(number===2 && !selections.level) return;
   if(number===3 && selections.days.length===0) {
-    alert("Wybierz przynajmniej jeden dzień treningowy.");
+    alert("Wybierz przynajmniej jeden dzień, w którym możesz ćwiczyć.");
     return;
   }
-
   [1,2,3].forEach(n=>{
     document.getElementById("step"+n).classList.toggle("hidden",n!==number);
   });
-
   document.getElementById("stepLabel").textContent=number+" / 3";
   document.getElementById("progressBar").style.width=(number/3*100)+"%";
 }
-
 function getValue(id) {
   return document.getElementById(id).value.trim();
 }
-
 function saveProfile() {
   if(selections.days.length===0) {
-    alert("Wybierz dni treningowe.");
+    alert("Wybierz przynajmniej jeden dzień treningowy.");
     nextStep(2);
     return;
   }
-
   const profile={
     name:getValue("name"),
     age:getValue("age"),
+    gender:selections.gender,
     level:selections.level,
     goal:selections.goal,
     place:selections.place,
-    equipment:selections.equipment,
-    days:selections.days,
+    equipment:[...selections.equipment],
+    days:[...selections.days],
     trainingTime:getValue("trainingTime"),
+    sessionLength:getValue("sessionLength"),
     cardio:getValue("cardio"),
-    foods:selections.foods,
+    foods:[...selections.foods],
     dislikes:getValue("dislikes"),
     allergies:getValue("allergies"),
+    limitations:getValue("limitations"),
     wake:getValue("wake"),
     sleep:getValue("sleep"),
     meals:getValue("meals"),
     notes:getValue("notes"),
     savedAt:new Date().toISOString()
   };
-
   try {
     localStorage.setItem(STORAGE_KEY,JSON.stringify(profile));
     showDashboard(profile);
   } catch(error) {
-    alert("Nie udało się zapisać profilu w pamięci telefonu.");
+    alert("Nie udało się zapisać profilu na tym urządzeniu.");
   }
 }
-
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[char]);
+}
 function showDashboard(p) {
   document.getElementById("start").classList.add("hidden");
   document.getElementById("survey").classList.add("hidden");
   document.getElementById("dashboard").classList.remove("hidden");
-
   document.getElementById("welcomeText").textContent=
     "Witaj "+(p.name || "w FORMIX")+"! Twój profil jest zapisany.";
-
   document.getElementById("profileSummary").innerHTML=
-    "<b>Poziom:</b> "+escapeHTML(p.level)+
+    "<b>Przedział wiekowy:</b> "+escapeHTML(p.age)+
+    "<br><b>Płeć:</b> "+escapeHTML(p.gender || "Nie podano")+
+    "<br><b>Poziom:</b> "+escapeHTML(p.level)+
     "<br><b>Cel:</b> "+escapeHTML(p.goal)+
     "<br><b>Miejsce:</b> "+escapeHTML(p.place)+
-    "<br><b>Sprzęt:</b> "+escapeHTML(p.equipment.join(", "));
-
+    "<br><b>Sprzęt:</b> "+escapeHTML((p.equipment||[]).join(", "));
   document.getElementById("scheduleSummary").innerHTML=
-    "<b>Dni:</b> "+escapeHTML(p.days.join(", "))+
+    "<b>Dni:</b> "+escapeHTML((p.days||[]).join(", "))+
     "<br><b>Godzina treningu:</b> "+escapeHTML(p.trainingTime)+
+    "<br><b>Czas treningu:</b> "+escapeHTML(p.sessionLength || "Nie podano")+
     "<br><b>Cardio:</b> "+escapeHTML(p.cardio)+
     "<br><b>Pobudka:</b> "+escapeHTML(p.wake)+
     "<br><b>Sen:</b> "+escapeHTML(p.sleep);
-
   document.getElementById("foodSummary").innerHTML=
-    "<b>Lubiane produkty:</b> "+escapeHTML(p.foods.join(", ") || "Nie wybrano")+
+    "<b>Lubiane produkty:</b> "+escapeHTML((p.foods||[]).join(", ") || "Nie wybrano")+
     "<br><b>Nielubiane:</b> "+escapeHTML(p.dislikes || "Nie podano")+
+    "<br><b>Alergie i ograniczenia:</b> "+escapeHTML(p.allergies || "Nie podano")+
+    "<br><b>Ograniczenia treningowe:</b> "+escapeHTML(p.limitations || "Nie podano")+
     "<br><b>Preferowane posiłki:</b> "+escapeHTML(p.meals)+
-    "<br><b>Uwagi:</b> "+escapeHTML(p.allergies || "Nie podano");
+    "<br><b>Uwagi:</b> "+escapeHTML(p.notes || "Nie podano");
 }
-
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g,char=>({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  })[char]);
-}
-
 function editProfile() {
   const p=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");
   if(!p) return;
-
-  document.getElementById("name").value=p.name;
-  document.getElementById("age").value=p.age;
-  document.getElementById("trainingTime").value=p.trainingTime;
-  document.getElementById("cardio").value=p.cardio;
-  document.getElementById("dislikes").value=p.dislikes;
-  document.getElementById("allergies").value=p.allergies;
-  document.getElementById("wake").value=p.wake;
-  document.getElementById("sleep").value=p.sleep;
-  document.getElementById("meals").value=p.meals;
-  document.getElementById("notes").value=p.notes;
-
-  selections.level=p.level;
-  selections.goal=p.goal;
-  selections.place=p.place;
-  selections.equipment=[...p.equipment];
-  selections.days=[...p.days];
-  selections.foods=[...p.foods];
-
-  ["level","goal","place","equipment","days","foods"].forEach(id=>{
-    document.getElementById(id).querySelectorAll("button").forEach(button=>{
-      const list=selections[id];
+  const fields=["name","age","trainingTime","sessionLength","cardio","dislikes","allergies","limitations","wake","sleep","meals","notes"];
+  fields.forEach(id=>{
+    const el=document.getElementById(id);
+    if(el && p[id]!==undefined) el.value=p[id];
+  });
+  ["gender","level","goal","place"].forEach(key=>{
+    if(p[key]!==undefined) selections[key]=p[key];
+  });
+  ["equipment","days","foods"].forEach(key=>{
+    selections[key]=Array.isArray(p[key])?[...p[key]]:[];
+  });
+  ["gender","level","goal","place","equipment","days","foods"].forEach(id=>{
+    const box=document.getElementById(id);
+    box.querySelectorAll("button").forEach(button=>{
+      const selected=selections[id];
       button.classList.toggle("active",
-        Array.isArray(list)?list.includes(button.dataset.value):
-        list===button.dataset.value
+        Array.isArray(selected)?selected.includes(button.dataset.value):
+        selected===button.dataset.value
       );
     });
   });
-
   document.getElementById("dashboard").classList.add("hidden");
   document.getElementById("survey").classList.remove("hidden");
   nextStep(1);
 }
-
 function resetProfile() {
   if(!confirm("Czy na pewno usunąć zapisany profil z tego urządzenia?")) return;
   localStorage.removeItem(STORAGE_KEY);
   location.reload();
+}
+
+/* Instalowanie FORMIX jako PWA */
+let deferredInstallPrompt=null;
+const installButton=document.getElementById("installButton");
+
+window.addEventListener("beforeinstallprompt",event=>{
+  event.preventDefault();
+  deferredInstallPrompt=event;
+  installButton.textContent="ZAINSTALUJ FORMIX";
+});
+window.addEventListener("appinstalled",()=>{
+  installButton.textContent="FORMIX JEST ZAINSTALOWANY";
+  deferredInstallPrompt=null;
+});
+async function installFormix() {
+  if(deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt=null;
+    return;
+  }
+  const ua=navigator.userAgent.toLowerCase();
+  const isIOS=/iphone|ipad|ipod/.test(ua);
+  if(isIOS) {
+    alert("Aby dodać FORMIX: otwórz stronę w Safari, wybierz Udostępnij, a następnie Dodaj do ekranu początkowego.");
+  } else {
+    alert("Otwórz menu przeglądarki i wybierz „Zainstaluj aplikację” lub „Zainstaluj FORMIX”, jeśli ta opcja jest dostępna.");
+  }
 }
 
 window.addEventListener("DOMContentLoaded",()=>{
@@ -662,8 +596,12 @@ window.addEventListener("DOMContentLoaded",()=>{
   } catch(error) {
     console.error("Nie udało się odczytać profilu.",error);
   }
+  if("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    navigator.serviceWorker.register("/sw.js").catch(error=>
+      console.error("Nie udało się uruchomić Service Workera.",error)
+    );
+  }
 });
 </script>
-
 </body>
 </html>
