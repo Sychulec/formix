@@ -1,3 +1,13 @@
+const MEALS = [
+  { id: "m1", name: "Jajecznica (4 jajka) + 2 bułki + warzywa", p: 35, f: 22, c: 52, pCat: "dairy", cCat: "oats", tags: ["jajka", "jajecznica", "bułki", "pieczywo"] },
+  { id: "m2", name: "Pierś z kurczaka 200g + ziemniaki 300g + oliwa", p: 46, f: 12, c: 55, pCat: "meat", cCat: "potato", tags: ["kurczak", "drób", "ziemniaki", "oliwa"] },
+  { id: "m3", name: "Twaróg półtłusty 200g + skyr + banan + orzechy", p: 45, f: 14, c: 48, pCat: "dairy", cCat: "oats", tags: ["twaróg", "skyr", "banan", "orzechy"] },
+  { id: "m4", name: "Łosoś pieczony 160g + ryż basmati 80g + awokado", p: 36, f: 24, c: 62, pCat: "fish", cCat: "rice", tags: ["łosoś", "ryba", "ryż", "awokado"] },
+  { id: "m5", name: "Owsianka białkowa (płatki 70g + skyr + masło orzechowe)", p: 38, f: 15, c: 58, pCat: "dairy", cCat: "oats", tags: ["owsianka", "płatki", "skyr", "masło orzechowe"] },
+  { id: "m6", name: "Indyk mielony 200g + kasza gryczana 80g + oliwa", p: 44, f: 14, c: 56, pCat: "meat", cCat: "rice", tags: ["indyk", "mięso", "kasza", "oliwa"] },
+  { id: "m7", name: "Tofu wędzone 200g + ryż jaśminowy 80g + pestki dyni", p: 32, f: 18, c: 64, pCat: "plant", cCat: "rice", tags: ["tofu", "ryż", "pestki"] }
+];
+
 const EX_DB = {
   gym_upper_a: [
     ["g1", "Wyciskanie hantli skos dodatni", "8-10", 20, "Ściągnij łopatki do ławki, opuszczaj hantle kontrolowanym ruchem."],
@@ -46,12 +56,12 @@ const EX_DB = {
     ["h13", "Plank z dotykaniem barków", "30-40s", 0, "Nie kołysz biodrami na boki, mocno napnij brzuch."]
   ]
 };
-
 let d = {
   g: "female", w: 35, m: 65, h: 160, p: "", goal: "glutes",
   lvl: "beg", days: 3, mj: "body", s: 7.5, sq: "ok",
   k: 1850, bp: 120, tf: 55, wc: 215,
-  pn: 0, fn: 0, cn: 0, st: 0, dy: 0, lg: {}, reps: {}, history: []
+  pn: 0, fn: 0, cn: 0, st: 0, dy: 0, lg: {}, reps: {}, history: [],
+  diet: { p: "all", c: "all", f: "all", m: 4, like: "", hate: "" }
 };
 
 try {
@@ -172,7 +182,7 @@ function drw() {
   if (d.dy >= plans.length) d.dy = 0;
 
   document.getElementById("t-m").innerText = mp[d.mj] + " • " + d.days + " dni";
-  document.getElementById("t-i").innerText = d.m + " kg • " + lv[d.lvl] + " • Sesje: " + d.history.length;
+  document.getElementById("t-i").innerText = d.m + " kg • " + lv[d.lvl] + " • Sesje: " + (d.history ? d.history.length : 0);
   document.getElementById("kn").innerText = d.pn * 4 + d.fn * 9 + d.cn * 4;
   document.getElementById("km").innerText = d.k;
   document.getElementById("pn").innerText = d.pn;
@@ -194,3 +204,116 @@ function drw() {
   wd.value = d.dy;
 
   const pl = plans[d.dy];
+  document.getElementById("wn").innerText = pl.n;
+
+  const exl = document.getElementById("exl");
+  exl.innerHTML = "";
+  const setsCount = d.lvl === "beg" ? 3 : (d.lvl === "mid" ? 4 : 5);
+
+  pl.e.forEach(x => {
+    const baseW = (d.mj === "body") ? 0 : x[3];
+    const box = document.createElement("div");
+    box.className = "box";
+
+    const top = document.createElement("div");
+    top.className = "row";
+    top.style.marginBottom = "4px";
+    const title = document.createElement("b");
+    title.textContent = x[1];
+    const badge = document.createElement("span");
+    badge.className = "grn";
+    badge.textContent = setsCount + "x" + x[2];
+    top.append(title, badge);
+
+    const tip = document.createElement("div");
+    tip.className = "sub";
+    tip.style.marginBottom = "8px";
+    tip.textContent = x[4];
+
+    box.append(top, tip);
+
+    for (let s = 1; s <= setsCount; s++) {
+      const key = x[0] + "_s" + s;
+      const savedW = (d.lg[key] !== undefined) ? d.lg[key] : ((d.lg[x[0]] !== undefined) ? d.lg[x[0]] : baseW);
+      const savedR = (d.reps && d.reps[key] !== undefined) ? d.reps[key] : "";
+
+      const row = document.createElement("div");
+      row.className = "g4";
+      row.style.marginTop = "6px";
+
+      const lbl = document.createElement("span");
+      lbl.className = "sub";
+      lbl.textContent = "S" + s + " (kg)";
+
+      const inpW = document.createElement("input");
+      inpW.type = "number";
+      inpW.step = "0.5";
+      inpW.value = savedW;
+      inpW.onchange = function () { uw(key, x[0], this.value); };
+
+      const inpR = document.createElement("input");
+      inpR.type = "number";
+      inpR.placeholder = x[2];
+      inpR.value = savedR;
+      inpR.onchange = function () { ur(key, this.value); };
+
+      const chk = document.createElement("input");
+      chk.type = "checkbox";
+      chk.style.width = "22px";
+      chk.style.height = "22px";
+      chk.onchange = function () { if (this.checked) stT(90); };
+
+      row.append(lbl, inpW, inpR, chk);
+      box.appendChild(row);
+    }
+    exl.appendChild(box);
+  });
+
+  if (typeof renderDiet === "function") renderDiet();
+}
+
+function uw(key, exId, v) { d.lg[key] = +v || 0; d.lg[exId] = +v || 0; sv(); }
+function ur(key, v) { if (!d.reps) d.reps = {}; d.reps[key] = v; sv(); }
+function setD() { d.dy = +document.getElementById("wd").value; sv(); drw(); }
+
+function endW() {
+  const plans = buildPlan();
+  const current = plans[d.dy];
+  const today = new Date().toISOString().slice(0, 10);
+  if (!d.history) d.history = [];
+  d.history.unshift({ date: today, name: current.n, place: d.mj });
+  d.dy = (d.dy + 1) % plans.length;
+  sv();
+  drw();
+  alert("Trening zapisany w historii (" + today + ")!");
+  tab("dash");
+}
+
+function chgM() { const a = ["gym", "home", "body"]; d.mj = a[(a.indexOf(d.mj) + 1) % 3]; d.dy = 0; sv(); drw(); }
+function addS() { d.st += 1000; sv(); drw(); }
+function rstF() { d.pn = 0; d.fn = 0; d.cn = 0; sv(); drw(); }
+function addF() {
+  d.pn += +document.getElementById("ap").value || 0;
+  d.fn += +document.getElementById("af").value || 0;
+  d.cn += +document.getElementById("ac").value || 0;
+  sv(); drw(); tab("dash");
+}
+function qF(p, f, c) { d.pn += p; d.fn += f; d.cn += c; sv(); drw(); tab("dash"); }
+
+function saveDietPref() {
+  d.diet = {
+    p: document.getElementById("dp-p").value,
+    c: document.getElementById("dp-c").value,
+    f: document.getElementById("dp-f").value,
+    m: +document.getElementById("dp-m").value || 4,
+    like: document.getElementById("dp-like").value,
+    hate: document.getElementById("dp-hate").value
+  };
+  sv();
+  renderDiet();
+}
+
+function renderDiet() {
+  const list = document.getElementById("meal-list");
+  if (!list) return;
+  if (!d.diet) d.diet = { p: "all", c: "all", f: "all", m: 4, like: "", hate: "" };
