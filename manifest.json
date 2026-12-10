@@ -6,10 +6,13 @@
   "background_color": "#05070b",
   "theme_color": "#76ff03",
   "icons": [
+  "icons": [
     {
-      "src": "tlo.png",
-      "sizes": "512x512",
-      "type": "image/png"
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
     }
+  ]
+
   ]
 }
