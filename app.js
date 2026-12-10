@@ -12,27 +12,29 @@ const MEALS = [
   { id: "m6", name: "Indyk mielony 200g + kasza/ryż 80g + oliwa", p: 44, f: 14, c: 56, tags: ["indyk", "ryż", "oliwa"] },
   { id: "m7", name: "Kanapki z kurczakiem/jajkiem + skyr pitny", p: 40, f: 13, c: 54, tags: ["kurczak", "jajka", "pieczywo", "skyr"] }
 ];
-
 const EX_DB = {
   gym_upper_a: [
-    ["g1", "Modlitewnik EZ", "8-10", "Łokcie oparte stabilnie, pełny zakres ruchu."],
-    ["g2", "Ściąganie drążka wyciągu do klatki", "8-12", "Klatka wypchnięta, ciągnij łokcie w dół bez bujania tułowiem."],
-    ["g3", "Wiosłowanie hantlem w oparciu", "10-12", "Plecy proste, przyciągaj hantel w stronę biodra."],
-    ["g4", "Wyciskanie hantli siedząc (barki)", "8-12", "Napnij brzuch, nie wyginaj odcinka lędźwiowego."],
-    ["g5", "Uginanie ramion ze sztangą EZ", "10-12", "Łokcie nieruchomo przy tułowiu, pełny wyprost na dole."]
-  ],
-  gym_upper_b: [
-    ["g6", "Wyciskanie na ławce płaskiej", "6-10", "Stopy płasko na podłodze, nadgarstki prosto nad łokciami."],
-    ["g7", "Wiosłowanie siedząc wyciąg dolny", "8-12", "Przyciągaj uchwyt do dolnej części brzucha, spinaj łopatki."],
+    ["g1", "Modlitewnik EZ (Priorytet biceps)", "8-10", "Łokcie oparte stabilnie o poduszkę, pełny zakres ruchu."],
+    ["g2", "Podciąganie / Ściąganie drążka", "6-10", "Klatka wypchnięta w górę, ciągnij łokcie w dół bez bujania."],
+    ["g3", "Wyciskanie hantli skos dodatni", "8-10", "Ściągnij łopatki do ławki, kontroluj opuszczanie hantli."],
+    ["g4", "Wiosłowanie sztangą / hantlem", "8-10", "Plecy proste, przyciągaj ciężar w stronę biodra."],
     ["g8", "Wznosy hantli bokiem stojąc", "12-15", "Prowadź ruch łokciem do linii barków, lekko pochyl tułów."],
     ["g9", "Face Pull (lina do twarzy)", "12-15", "Ciągnij linę do czoła z rotacją zewnętrzną dłoni."],
-    ["g10", "Prostowanie ramion wyciąg (triceps)", "12-15", "Barki opuszczone, ruch wyłącznie w stawie łokciowym."]
+    ["g10", "Prostowanie ramion wyciąg (triceps)", "10-15", "Łokcie przyklejone do tułowia, pełny wyprost w dół."]
+  ],
+  gym_upper_b: [
+    ["g10", "Prostowanie nad głową z liną (Priorytet triceps)", "10-12", "Łokcie skierowane w górę, pełne rozciągnięcie tricepsa."],
+    ["g6", "Wyciskanie sztangi ławka płaska", "6-8", "Stopy mocno wbite w podłogę, łopatki ściągnięte do ławki."],
+    ["g7", "Wiosłowanie siedząc wyciąg dolny", "8-12", "Przyciągaj uchwyt do dolnej części brzucha, spinaj łopatki."],
+    ["g4", "OHP (Wyciskanie żołnierskie)", "6-10", "Napnij mocno brzuch i pośladki, nie wyginaj lędźwi."],
+    ["g5", "Dipy + Wznosy bokiem + Młotki (superseria)", "10-15", "Kontrolowane tempo, pełne dopięcie ramion i barków."]
   ],
   gym_lower_a: [
-    ["g11", "Wypychanie na suwnicy / Przysiad", "8-12", "Kolana kieruj zgodnie z linią palców, kontroluj zejście."],
-    ["g12", "RDL (Rumuński martwy ciąg)", "8-10", "Lekko ugięte kolana, wypychaj biodra mocno w tył."],
-    ["g13", "Uginanie nóg leżąc / siedząc", "10-15", "Kontroluj powrót ciężaru przez 2 sekundy."],
-    ["g14", "Deska (Plank) / Martwy robak", "30-45s", "Dociśnij lędźwia, oddychaj spokojnie przeponą."]
+    ["g11", "Przysiad ze sztangą / Suwnica", "6-10", "Stopy na szerokość barków, kolana kieruj na zewnątrz."],
+    ["g12", "RDL ze sztangą (dwugłowe uda)", "8-10", "Lekko ugięte kolana, wypychaj biodra mocno w tył."],
+    ["g16", "Przysiad bułgarski z hantlami", "8-12", "Stabilny tułów, zejście w pełnym zakresie ruchu."],
+    ["g15", "Hip Thrust (pośladki i siła)", "8-12", "Mocne spięcie pośladków w górze przez 1 sekundę."],
+    ["g14", "Łydki + Allachy brzuch", "12-15", "Pełne wspięcie na palce + mocne spięcie mięśni brzucha."]
   ],
   gym_glutes: [
     ["g15", "Hip Thrust (wypychanie bioder)", "8-12", "Podbródek do klatki, mocne spięcie pośladków w górze przez 1s."],
@@ -63,22 +65,35 @@ const EX_DB = {
 };
 
 let d = {
-  done: false, g: "male", w: "", m: "", h: "", p: "", goal: "strength",
+  done: false, clientId: "", trialStart: "", pro: false,
+  g: "male", w: "", m: "", h: "", p: "", goal: "strength",
   lvl: "beg", days: 3, mj: "gym", s: 7.5, sq: "ok",
   k: 2200, bp: 150, tf: 65, wc: 250,
   pn: 0, fn: 0, cn: 0, st: 0, dy: 0,
-  lg: {}, reps: {}, checks: {}, lastSession: {}, history: [],
-  diet: { m: 4, likedTags: [], hate: "" }, eatenLog: {},
-  regLogs: [], achs: [], remTime: "17:00"
+  lg: {}, reps: {}, checks: {}, lastSession: {}, history: new Array(),
+  diet: { m: 4, likedTags: new Array(), hate: "" }, customMeals: new Array(), eatenLog: {},
+  regLogs: new Array(), achs: new Array(), remTime: "17:00"
 };
 
+function ensureClient() {
+  if (!d.clientId) {
+    const rnd = Math.floor(100000 + Math.random() * 900000);
+    d.clientId = "FORMIX-" + rnd;
+  }
+  if (!d.trialStart) d.trialStart = todayStr();
+}
+
 function sv() {
+  ensureClient();
   try { localStorage.setItem("fx_neon", JSON.stringify(d)); } catch (e) {}
 }
 
 function todayStr() {
   return new Date().toISOString().slice(0, 10);
 }
+
+
+
 function buildPlan() {
   const isGym = d.mj === "gym";
   const isGlutes = d.goal === "glutes";
