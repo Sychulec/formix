@@ -1,17 +1,62 @@
 const FOOD_TAGS = [
-  "Kurczak", "Jajka", "Twaróg", "Skyr", "Ryba", "Indyk",
-  "Ziemniaki", "Ryż", "Owsianka", "Pieczywo", "Oliwa", "Orzechy"
+  "Kurczak", "Indyk", "Wołowina", "Ryba", "Jajka", "Twaróg",
+  "Skyr", "Jogurt", "Mozzarella", "Ziemniaki", "Bataty", "Ryż",
+  "Kasza", "Makaron", "Owsianka", "Pieczywo", "Oliwa", "Awokado",
+  "Orzechy", "Banan", "Owoce"
 ];
 
 const MEALS = [
-  { id: "m1", name: "Jajecznica (4 jajka) + 2 bułki + warzywa", p: 35, f: 22, c: 52, tags: ["jajka", "pieczywo"] },
-  { id: "m2", name: "Pierś z kurczaka 200g + ziemniaki 300g + oliwa", p: 46, f: 12, c: 55, tags: ["kurczak", "ziemniaki", "oliwa"] },
-  { id: "m3", name: "Twaróg 200g + skyr + banan + orzechy", p: 45, f: 14, c: 48, tags: ["twaróg", "skyr", "orzechy"] },
-  { id: "m4", name: "Łosoś pieczony 160g + ryż 80g + oliwa", p: 36, f: 24, c: 62, tags: ["ryba", "ryż", "oliwa"] },
-  { id: "m5", name: "Owsianka białkowa (płatki 70g + skyr + orzechy)", p: 38, f: 15, c: 58, tags: ["owsianka", "skyr", "orzechy"] },
-  { id: "m6", name: "Indyk mielony 200g + kasza/ryż 80g + oliwa", p: 44, f: 14, c: 56, tags: ["indyk", "ryż", "oliwa"] },
-  { id: "m7", name: "Kanapki z kurczakiem/jajkiem + skyr pitny", p: 40, f: 13, c: 54, tags: ["kurczak", "jajka", "pieczywo", "skyr"] }
+  { id: "m1", name: "Jajecznica (4 jajka) + 2 bułki + pomidor i szczypiorek", p: 35, f: 22, c: 52, tags: ["jajka", "pieczywo"] },
+  { id: "m2", name: "Pierś z kurczaka 200g + ziemniaki 300g + oliwa + surówka", p: 46, f: 12, c: 55, tags: ["kurczak", "ziemniaki", "oliwa"] },
+  { id: "m3", name: "Twaróg półtłusty 200g + skyr + banan + orzechy włoskie", p: 45, f: 14, c: 48, tags: ["twaróg", "skyr", "banan", "orzechy"] },
+  { id: "m4", name: "Łosoś pieczony 160g + ryż basmati 80g + awokado", p: 36, f: 24, c: 62, tags: ["ryba", "ryż", "awokado"] },
+  { id: "m5", name: "Owsianka białkowa (płatki 70g + skyr + masło orzechowe + owoce)", p: 38, f: 15, c: 58, tags: ["owsianka", "skyr", "orzechy", "owoce"] },
+  { id: "m6", name: "Indyk mielony 200g + kasza gryczana 80g + oliwa + ogórek", p: 44, f: 14, c: 56, tags: ["indyk", "kasza", "oliwa"] },
+  { id: "m7", name: "Kanapki z szynką z kurczaka i jajkiem + skyr pitny", p: 40, f: 13, c: 54, tags: ["kurczak", "jajka", "pieczywo", "skyr"] },
+  { id: "m8", name: "Wołowina chuda 180g + bataty pieczone 300g + oliwa", p: 42, f: 16, c: 60, tags: ["wołowina", "bataty", "oliwa"] },
+  { id: "m9", name: "Makaron pełnoziarnisty 90g + kurczak 180g + mozzarella light", p: 52, f: 14, c: 64, tags: ["makaron", "kurczak", "mozzarella"] },
+  { id: "m10", name: "Szejk regeneracyjny (WPC 30g + płatki owsiane 80g + mleko + banan)", p: 42, f: 11, c: 76, tags: ["owsianka", "banan"] },
+  { id: "m11", name: "Omlet na słodko (3 jajka + płatki owsiane 50g + jogurt + owoce)", p: 32, f: 18, c: 46, tags: ["jajka", "owsianka", "jogurt", "owoce"] },
+  { id: "m12", name: "Dorsz / Miruna pieczona 220g + ziemniaki 300g + oliwa", p: 44, f: 11, c: 52, tags: ["ryba", "ziemniaki", "oliwa"] },
+  { id: "m13", name: "Tosty z indykiem, mozzarellą i awokado (3 kromki żytnie)", p: 38, f: 19, c: 48, tags: ["pieczywo", "indyk", "mozzarella", "awokado"] },
+  { id: "m14", name: "Ryż jaśminowy 80g + indyk 200g + orzechy nerkowca 20g", p: 47, f: 13, c: 68, tags: ["ryż", "indyk", "orzechy"] }
 ];
+
+const FOOD_CALC = [
+  { n: "Płatki owsiane górskie (100g)", p: 13, f: 7, c: 62 },
+  { n: "Odżywka białkowa WPC (100g)", p: 80, f: 5, c: 7 },
+  { n: "Mleko 1,2% tłuszczu (100ml)", p: 3.3, f: 1.2, c: 4.8 },
+  { n: "Mleko 2% tłuszczu (100ml)", p: 3.3, f: 2, c: 4.8 },
+  { n: "Mleko 3,2% tłuszczu (100ml)", p: 3.2, f: 3.2, c: 4.7 },
+  { n: "Pierś z kurczaka surowa (100g)", p: 21.5, f: 1.3, c: 0 },
+  { n: "Pierś z indyka surowa (100g)", p: 21, f: 1.5, c: 0 },
+  { n: "Udko z kurczaka bez skóry (100g)", p: 19, f: 6, c: 0 },
+  { n: "Wołowina chuda / polędwica (100g)", p: 21, f: 5, c: 0 },
+  { n: "Schab wieprzowy surowy (100g)", p: 21, f: 6, c: 0 },
+  { n: "Łosoś świeży (100g)", p: 20, f: 13, c: 0 },
+  { n: "Dorsz / Mintaj filet (100g)", p: 18, f: 0.7, c: 0 },
+  { n: "Tuńczyk w sosie własnym (100g)", p: 25, f: 1, c: 0 },
+  { n: "Jajko kurze całe (100g ≈ 2 szt.)", p: 12.5, f: 9.7, c: 0.7 },
+  { n: "Twaróg chudy (100g)", p: 19.8, f: 0.5, c: 3.5 },
+  { n: "Twaróg półtłusty (100g)", p: 18.7, f: 4.7, c: 3.7 },
+  { n: "Skyr naturalny (100g)", p: 12, f: 0.2, c: 4.1 },
+  { n: "Jogurt grecki naturalny (100g)", p: 6, f: 9, c: 4 },
+  { n: "Ser mozzarella light (100g)", p: 19, f: 9, c: 2 },
+  { n: "Ser żółty Gouda (100g)", p: 25, f: 27, c: 0.1 },
+  { n: "Ryż biały / basmati suchy (100g)", p: 7, f: 0.7, c: 78 },
+  { n: "Kasza gryczana / jaglana sucha (100g)", p: 12.6, f: 3.1, c: 69 },
+  { n: "Makaron pełnoziarnisty suchy (100g)", p: 13, f: 2.5, c: 65 },
+  { n: "Ziemniaki obrane (100g)", p: 2, f: 0.1, c: 17 },
+  { n: "Bataty obrane (100g)", p: 1.6, f: 0.1, c: 20 },
+  { n: "Chleb żytni / pełnoziarnisty (100g)", p: 7, f: 1.5, c: 48 },
+  { n: "Bułka grahamka / kajzerka (100g)", p: 8.5, f: 2, c: 54 },
+  { n: "Banan bez skórki (100g)", p: 1.1, f: 0.3, c: 22.8 },
+  { n: "Jabłko / Owoce leśne (100g)", p: 0.5, f: 0.3, c: 12 },
+  { n: "Awokado (100g)", p: 2, f: 15, c: 8.5 },
+  { n: "Oliwa z oliwek / olej / masło (100g)", p: 0, f: 95, c: 0 },
+  { n: "Masło orzechowe / orzechy (100g)", p: 25, f: 50, c: 14 }
+];
+
 const EX_DB = {
   gym_upper_a: [
     ["g1", "Modlitewnik EZ (Priorytet biceps)", "8-10", "Łokcie oparte stabilnie o poduszkę, pełny zakres ruchu."],
@@ -386,26 +431,6 @@ function endW() {
 function chgM() { const a = ["gym", "home", "body"]; d.mj = a[(a.indexOf(d.mj) + 1) % 3]; d.dy = 0; sv(); drw(); }
 function addS() { d.st += 1000; sv(); drw(); }
 function rstF() { d.pn = 0; d.fn = 0; d.cn = 0; sv(); drw(); }
-const FOOD_CALC = [
-  { n: "Płatki owsiane (100g)", p: 13, f: 7, c: 62 },
-  { n: "Odżywka białkowa WPC (100g)", p: 80, f: 5, c: 7 },
-  { n: "Mleko 1,2% tłuszczu (100ml)", p: 3.3, f: 1.2, c: 4.8 },
-  { n: "Mleko 2% tłuszczu (100ml)", p: 3.3, f: 2, c: 4.8 },
-  { n: "Pierś z kurczaka surowa (100g)", p: 21.5, f: 1.3, c: 0 },
-  { n: "Pierś z indyka surowa (100g)", p: 21, f: 1.5, c: 0 },
-  { n: "Jajko kurze całe (100g ≈ 2 szt.)", p: 12.5, f: 9.7, c: 0.7 },
-  { n: "Twaróg półtłusty (100g)", p: 18.7, f: 4.7, c: 3.7 },
-  { n: "Skyr naturalny (100g)", p: 12, f: 0.2, c: 4.1 },
-  { n: "Ryż biały / basmati suchy (100g)", p: 7, f: 0.7, c: 78 },
-  { n: "Kasza gryczana sucha (100g)", p: 12.6, f: 3.1, c: 69 },
-  { n: "Ziemniaki obrane (100g)", p: 2, f: 0.1, c: 17 },
-  { n: "Chleb żytni / pełnoziarnisty (100g)", p: 7, f: 1.5, c: 48 },
-  { n: "Banan bez skórki (100g)", p: 1.1, f: 0.3, c: 22.8 },
-  { n: "Oliwa z oliwek / olej (100g)", p: 0, f: 100, c: 0 },
-  { n: "Masło orzechowe / orzechy (100g)", p: 25, f: 50, c: 14 },
-  { n: "Łosoś świeży (100g)", p: 20, f: 13, c: 0 }
-];
-
 function initGramCalc() {
   const dietView = document.getElementById("v-diet");
   if (!dietView || document.getElementById("gram-calc-box")) return;
