@@ -141,7 +141,8 @@ function todayStr() {
 
 function buildPlan() {
   const isGym = d.mj === "gym";
-  const isGlutes = d.goal === "glutes";
+    const isGlutes = d.goal === "glutes" || (d.g === "female" && d.goal !== "strength");
+
   if (isGym) {
     if (d.days === 2) return [
       { n: "Dzień 1: CAŁE CIAŁO A", e: [EX_DB.gym_lower_a[0], EX_DB.gym_upper_a[0], EX_DB.gym_upper_a[1], EX_DB.gym_lower_a[3]] },
