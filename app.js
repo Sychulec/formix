@@ -624,3 +624,217 @@ function renderTech() {
       top.onclick = function () {
         const open = body.style.display === "block";
         body.style.display = open ? "none" : "block";
+        plus.textContent = open ? "+" : "−";
+      };
+      box.append(top, body);
+      list.appendChild(box);
+    });
+  });
+}
+
+function togSec(id, plusId) {
+  const el = document.getElementById(id);
+  const pl = document.getElementById(plusId);
+  const open = el.style.display === "block";
+  el.style.display = open ? "none" : "block";
+  pl.textContent = open ? "+" : "−";
+}
+
+function chk() {
+  const nw = +document.getElementById("cw").value;
+  const ns = +document.getElementById("cs").value;
+  const note = document.getElementById("cnote").value.trim();
+  if (!d.regLogs) d.regLogs = new Array();
+  d.m = nw || d.m;
+  d.s = ns || d.s;
+  d.regLogs.unshift({
+    date: todayStr(),
+    w: d.m,
+    s: d.s,
+    note: note || (ns < 6.5 ? "Niedobór snu (<6.5h)" : "Dobra regeneracja")
+  });
+  document.getElementById("cnote").value = "";
+  sv();
+  drw();
+}
+
+function addAch() {
+  const inp = document.getElementById("ach-in");
+  const txt = inp.value.trim();
+  if (!txt) return;
+  if (!d.achs) d.achs = new Array();
+  d.achs.unshift({ text: txt, done: false });
+  inp.value = "";
+  sv();
+  renderAnalyzer();
+}
+
+function toggleAch(idx) {
+  d.achs[idx].done = !d.achs[idx].done;
+  sv();
+  renderAnalyzer();
+}
+
+function saveRem() {
+  d.remTime = document.getElementById("rem-time").value;
+  sv();
+}
+
+function exportData() {
+  const raw = JSON.stringify(d);
+  if (navigator.clipboard) navigator.clipboard.writeText(raw);
+  alert("Kopia danych FORMIX skopiowana do schowka!");
+}
+
+function renderAnalyzer() {
+  const box = document.getElementById("an-verdict");
+  if (!box) return;
+
+  const now = new Date();
+  const weekAgo = new Date(now.getTime() - 7 * 86400000).toISOString().slice(0, 10);
+  const hist = d.history || new Array();
+  const weekWorkouts = hist.filter(h => h.date >= weekAgo).length;
+  document.getElementById("an-week").textContent = "Tydzień: " + weekWorkouts + " / " + d.days + " tr.";
+
+  const pMissing = Math.max(0, d.bp - d.pn);
+  const msgs = new Array();
+  if (d.s < 6.5) msgs.push("⚠️ SEN PONIŻEJ 6.5H: Układ nerwowy przeciążony. Nie dokładaj dziś ciężaru — priorytet to sen i regeneracja.");
+  else msgs.push("✅ REGENERACJA OK: Sen (" + d.s + "h) pozwala na progresję ciężaru.");
+
+  if (weekWorkouts < d.days) msgs.push("📌 PLAN TYGODNIA: Wykonano " + weekWorkouts + " z " + d.days + " treningów. Brakuje " + (d.days - weekWorkouts) + " sesji.");
+  else msgs.push("🔥 PLAN TYGODNIA DOMKNIĘTY: " + weekWorkouts + "/" + d.days + " treningów wykonane.");
+
+  if (pMissing > 0) msgs.push("🥩 BIAŁKO: Brakuje " + pMissing + "g do dziennego celu (" + d.bp + "g) — domknij posiłki.");
+  else msgs.push("💪 BIAŁKO DOMKNIĘTE: Pełny budulec dostarczony.");
+
+  box.innerHTML = "";
+  msgs.forEach(m => {
+    const line = document.createElement("div");
+    line.style.marginBottom = "4px";
+    line.textContent = m;
+    box.appendChild(line);
+  });
+
+  const cal = document.getElementById("sec-cal");
+  cal.innerHTML = "";
+  const year = now.getFullYear();
+  const month = now.getMonth();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const trainedDates = new Set(hist.map(h => h.date));
+  const grid = document.createElement("div");
+  grid.style.display = "grid";
+  grid.style.gridTemplateColumns = "repeat(7, 1fr)";
+  grid.style.gap = "4px";
+  grid.style.textAlign = "center";
+
+  for (let day = 1; day <= daysInMonth; day++) {
+    const ds = year + "-" + String(month + 1).padStart(2, "0") + "-" + String(day).padStart(2, "0");
+    const cell = document.createElement("div");
+    const hasW = trainedDates.has(ds);
+    cell.style.padding = "6px 0";
+    cell.style.borderRadius = "6px";
+    cell.style.fontSize = "11px";
+    cell.style.fontWeight = hasW ? "800" : "400";
+    cell.style.background = hasW ? "#84ff00" : "rgba(255,255,255,0.05)";
+    cell.style.color = hasW ? "#041a08" : "#94a3b8";
+    cell.textContent = day;
+    grid.appendChild(cell);
+  }
+  cal.appendChild(grid);
+
+  const histEl = document.getElementById("sec-hist");
+  histEl.innerHTML = "";
+  if (!hist.length) {
+    histEl.textContent = "Brak zapisanych sesji treningowych.";
+    histEl.className = "sub";
+  } else {
+    hist.slice(0, 10).forEach(h => {
+      const row = document.createElement("div");
+      row.style.marginBottom = "8px";
+      row.style.fontSize = "12px";
+      const b = document.createElement("b");
+      b.className = "grn";
+      b.textContent = h.date + " • " + h.name;
+      const det = document.createElement("div");
+      det.className = "sub";
+      det.textContent = h.details || "Sesja ukończona";
+      row.append(b, det);
+      histEl.appendChild(row);
+    });
+  }
+
+  const foodEl = document.getElementById("sec-food");
+  foodEl.innerHTML = "";
+  const kNow = d.pn * 4 + d.fn * 9 + d.cn * 4;
+  const fSummary = document.createElement("div");
+  fSummary.style.fontSize = "12px";
+  fSummary.textContent = "Dzisiaj: " + kNow + " / " + d.k + " kcal | Białko: " + d.pn + "/" + d.bp + "g | Tłuszcze: " + d.fn + "/" + d.tf + "g | Węgle: " + d.cn + "/" + d.wc + "g";
+  foodEl.appendChild(fSummary);
+
+  const regEl = document.getElementById("reg-logs");
+  regEl.innerHTML = "";
+  (d.regLogs || new Array()).slice(0, 5).forEach(r => {
+    const item = document.createElement("div");
+    item.className = "sub";
+    item.style.marginTop = "4px";
+    item.textContent = r.date + " • Sen: " + r.s + "h • Waga: " + r.w + "kg — " + r.note;
+    regEl.appendChild(item);
+  });
+
+  const achEl = document.getElementById("ach-list");
+  achEl.innerHTML = "";
+  if (!d.achs || !d.achs.length) d.achs = [
+    { text: "Pierwszy tydzień pełnej regularności", done: false },
+    { text: "10 ukończonych sesji treningowych", done: false }
+  ];
+  d.achs.forEach((a, idx) => {
+    const row = document.createElement("div");
+    row.className = "row";
+    row.style.marginTop = "6px";
+    row.style.fontSize = "12px";
+    const span = document.createElement("span");
+    span.style.textDecoration = a.done ? "line-through" : "none";
+    span.style.color = a.done ? "#84ff00" : "#e2e8f0";
+    span.textContent = a.text;
+    const cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.checked = a.done;
+    cb.style.width = "20px";
+    cb.style.height = "20px";
+    cb.onchange = function () { toggleAch(idx); };
+    row.append(span, cb);
+    achEl.appendChild(row);
+  });
+
+  if (d.remTime) document.getElementById("rem-time").value = d.remTime;
+}
+
+let ti = null;
+function stT(s) {
+  clearInterval(ti);
+  let r = s;
+  ti = setInterval(function () {
+    r--;
+    const m = Math.floor(r / 60), sc = r % 60;
+    document.getElementById("tm").innerText = (m < 10 ? "0" : "") + m + ":" + (sc < 10 ? "0" : "") + sc;
+    if (r <= 0) { clearInterval(ti); document.getElementById("tm").innerText = "KONIEC!"; }
+  }, 1000);
+}
+function spT() { clearInterval(ti); document.getElementById("tm").innerText = "00:00"; }
+
+function tab(t) {
+  const a = ["dash", "work", "tech", "diet", "check"];
+  const b = ["nd", "nw", "nt", "ni", "nc"];
+  for (let i = 0; i < 5; i++) {
+    document.getElementById("v-" + a[i]).style.display = (a[i] === t) ? "block" : "none";
+    document.getElementById(b[i]).className = (a[i] === t) ? "on" : "";
+  }
+}
+
+try {
+  const saved = localStorage.getItem("fx_neon");
+  if (saved) {
+    d = Object.assign(d, JSON.parse(saved));
+    if (d.done) showApp();
+  }
+} catch (e) {}
