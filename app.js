@@ -1,72 +1,84 @@
+const FOOD_TAGS = [
+  "Kurczak", "Jajka", "Twaróg", "Skyr", "Ryba", "Indyk",
+  "Ziemniaki", "Ryż", "Owsianka", "Pieczywo", "Oliwa", "Orzechy"
+];
+
 const MEALS = [
-  { id: "m1", name: "Jajecznica (4 jajka) + 2 bułki + warzywa", p: 35, f: 22, c: 52, pCat: "dairy", cCat: "oats", tags: ["jajka", "jajecznica", "bułki", "pieczywo"] },
-  { id: "m2", name: "Pierś z kurczaka 200g + ziemniaki 300g + oliwa", p: 46, f: 12, c: 55, pCat: "meat", cCat: "potato", tags: ["kurczak", "drób", "ziemniaki", "oliwa"] },
-  { id: "m3", name: "Twaróg półtłusty 200g + skyr + banan + orzechy", p: 45, f: 14, c: 48, pCat: "dairy", cCat: "oats", tags: ["twaróg", "skyr", "banan", "orzechy"] },
-  { id: "m4", name: "Łosoś pieczony 160g + ryż basmati 80g + awokado", p: 36, f: 24, c: 62, pCat: "fish", cCat: "rice", tags: ["łosoś", "ryba", "ryż", "awokado"] },
-  { id: "m5", name: "Owsianka białkowa (płatki 70g + skyr + masło orzechowe)", p: 38, f: 15, c: 58, pCat: "dairy", cCat: "oats", tags: ["owsianka", "płatki", "skyr", "masło orzechowe"] },
-  { id: "m6", name: "Indyk mielony 200g + kasza gryczana 80g + oliwa", p: 44, f: 14, c: 56, pCat: "meat", cCat: "rice", tags: ["indyk", "mięso", "kasza", "oliwa"] },
-  { id: "m7", name: "Tofu wędzone 200g + ryż jaśminowy 80g + pestki dyni", p: 32, f: 18, c: 64, pCat: "plant", cCat: "rice", tags: ["tofu", "ryż", "pestki"] }
+  { id: "m1", name: "Jajecznica (4 jajka) + 2 bułki + warzywa", p: 35, f: 22, c: 52, tags: ["jajka", "pieczywo"] },
+  { id: "m2", name: "Pierś z kurczaka 200g + ziemniaki 300g + oliwa", p: 46, f: 12, c: 55, tags: ["kurczak", "ziemniaki", "oliwa"] },
+  { id: "m3", name: "Twaróg 200g + skyr + banan + orzechy", p: 45, f: 14, c: 48, tags: ["twaróg", "skyr", "orzechy"] },
+  { id: "m4", name: "Łosoś pieczony 160g + ryż 80g + oliwa", p: 36, f: 24, c: 62, tags: ["ryba", "ryż", "oliwa"] },
+  { id: "m5", name: "Owsianka białkowa (płatki 70g + skyr + orzechy)", p: 38, f: 15, c: 58, tags: ["owsianka", "skyr", "orzechy"] },
+  { id: "m6", name: "Indyk mielony 200g + kasza/ryż 80g + oliwa", p: 44, f: 14, c: 56, tags: ["indyk", "ryż", "oliwa"] },
+  { id: "m7", name: "Kanapki z kurczakiem/jajkiem + skyr pitny", p: 40, f: 13, c: 54, tags: ["kurczak", "jajka", "pieczywo", "skyr"] }
 ];
 
 const EX_DB = {
   gym_upper_a: [
-    ["g1", "Wyciskanie hantli skos dodatni", "8-10", 20, "Ściągnij łopatki do ławki, opuszczaj hantle kontrolowanym ruchem."],
-    ["g2", "Ściąganie drążka wyciągu do klatki", "8-12", 50, "Klatka wypchnięta, ciągnij łokcie w dół bez bujania tułowiem."],
-    ["g3", "Wiosłowanie hantlem w oparciu", "10-12", 20, "Plecy proste, przyciągaj hantel w stronę biodra."],
-    ["g4", "Wyciskanie hantli siedząc (barki)", "8-12", 14, "Napnij brzuch, nie wyginaj odcinka lędźwiowego."],
-    ["g5", "Uginanie ramion ze sztangą EZ", "10-12", 20, "Łokcie nieruchomo przy tułowiu, pełny wyprost na dole."]
+    ["g1", "Modlitewnik EZ", "8-10", "Łokcie oparte stabilnie, pełny zakres ruchu."],
+    ["g2", "Ściąganie drążka wyciągu do klatki", "8-12", "Klatka wypchnięta, ciągnij łokcie w dół bez bujania tułowiem."],
+    ["g3", "Wiosłowanie hantlem w oparciu", "10-12", "Plecy proste, przyciągaj hantel w stronę biodra."],
+    ["g4", "Wyciskanie hantli siedząc (barki)", "8-12", "Napnij brzuch, nie wyginaj odcinka lędźwiowego."],
+    ["g5", "Uginanie ramion ze sztangą EZ", "10-12", "Łokcie nieruchomo przy tułowiu, pełny wyprost na dole."]
   ],
   gym_upper_b: [
-    ["g6", "Wyciskanie na ławce płaskiej", "6-10", 60, "Stopy płasko na podłodze, nadgarstki prosto nad łokciami."],
-    ["g7", "Wiosłowanie siedząc wyciąg dolny", "8-12", 50, "Przyciągaj uchwyt do dolnej części brzucha, spinaj łopatki."],
-    ["g8", "Wznosy hantli bokiem stojąc", "12-15", 8, "Prowadź ruch łokciem do linii barków, lekko pochyl tułów."],
-    ["g9", "Face Pull (lina do twarzy)", "12-15", 20, "Ciągnij linę do czoła z rotacją zewnętrzną dłoni."],
-    ["g10", "Prostowanie ramion wyciąg (triceps)", "12-15", 20, "Barki opuszczone, ruch wyłącznie w stawie łokciowym."]
+    ["g6", "Wyciskanie na ławce płaskiej", "6-10", "Stopy płasko na podłodze, nadgarstki prosto nad łokciami."],
+    ["g7", "Wiosłowanie siedząc wyciąg dolny", "8-12", "Przyciągaj uchwyt do dolnej części brzucha, spinaj łopatki."],
+    ["g8", "Wznosy hantli bokiem stojąc", "12-15", "Prowadź ruch łokciem do linii barków, lekko pochyl tułów."],
+    ["g9", "Face Pull (lina do twarzy)", "12-15", "Ciągnij linę do czoła z rotacją zewnętrzną dłoni."],
+    ["g10", "Prostowanie ramion wyciąg (triceps)", "12-15", "Barki opuszczone, ruch wyłącznie w stawie łokciowym."]
   ],
   gym_lower_a: [
-    ["g11", "Wypychanie na suwnicy / Przysiad", "8-12", 80, "Kolana kieruj zgodnie z linią palców, kontroluj zejście."],
-    ["g12", "RDL (Rumuński martwy ciąg)", "8-10", 60, "Lekko ugięte kolana, wypychaj biodra mocno w tył."],
-    ["g13", "Uginanie nóg leżąc / siedząc", "10-15", 35, "Kontroluj powrót ciężaru przez 2 sekundy."],
-    ["g14", "Deska (Plank) / Martwy robak", "30-45s", 0, "Dociśnij lędźwia, oddychaj spokojnie przeponą."]
+    ["g11", "Wypychanie na suwnicy / Przysiad", "8-12", "Kolana kieruj zgodnie z linią palców, kontroluj zejście."],
+    ["g12", "RDL (Rumuński martwy ciąg)", "8-10", "Lekko ugięte kolana, wypychaj biodra mocno w tył."],
+    ["g13", "Uginanie nóg leżąc / siedząc", "10-15", "Kontroluj powrót ciężaru przez 2 sekundy."],
+    ["g14", "Deska (Plank) / Martwy robak", "30-45s", "Dociśnij lędźwia, oddychaj spokojnie przeponą."]
   ],
   gym_glutes: [
-    ["g15", "Hip Thrust (wypychanie bioder)", "8-12", 70, "Podbródek do klatki, mocne spięcie pośladków w górze przez 1s."],
-    ["g16", "Przysiad bułgarski z hantlami", "10-12", 12, "Lekko pochyl tułów do przodu, aby mocniej zaangażować pośladek."],
-    ["g17", "RDL z hantlami / sztangą", "10-12", 50, "Prowadź ciężar blisko nóg, rozciągnij tył uda i pośladek."],
-    ["g18", "Odwodzenie nóg na maszynie / z gumą", "15-20", 30, "Płynny ruch bez szarpania, pauza w maksymalnym odwiedzeniu."],
-    ["g19", "Martwy robak (Dead Bug — brzuch)", "12", 0, "Wciśnij odcinek lędźwiowy w matę przez cały czas trwania serii."]
+    ["g15", "Hip Thrust (wypychanie bioder)", "8-12", "Podbródek do klatki, mocne spięcie pośladków w górze przez 1s."],
+    ["g16", "Przysiad bułgarski z hantlami", "10-12", "Lekko pochyl tułów do przodu, aby mocniej zaangażować pośladek."],
+    ["g17", "RDL z hantlami / sztangą", "10-12", "Prowadź ciężar blisko nóg, rozciągnij tył uda i pośladek."],
+    ["g18", "Odwodzenie nóg na maszynie / z gumą", "15-20", "Płynny ruch bez szarpania, pauza w maksymalnym odwiedzeniu."],
+    ["g19", "Martwy robak (Dead Bug — brzuch)", "12", "Wciśnij odcinek lędźwiowy w matę przez cały czas trwania serii."]
   ],
   home_glutes: [
-    ["h1", "Mostek biodrowy jednonóż / z hantlem", "12-15", 10, "Odepchnij się z pięt, zatrzymaj mocne spięcie na górze na 2s."],
-    ["h2", "Przysiad bułgarski przy kanapie", "10-12", 8, "Lekko pochyl tułów do przodu, kolano stabilnie w linii stopy."],
-    ["h3", "RDL z hantlami / gumą oporową", "10-12", 12, "Plecy proste, wypychaj biodra w tył aż poczujesz rozciąganie."],
-    ["h4", "Odwodzenie nogi w tył w klęku (Kickbacks)", "15-20", 0, "Nie wyginaj lędźwi, ruch wychodzi wyłącznie z pośladka."],
-    ["h5", "Martwy robak (Dead Bug — brzuch)", "12", 0, "Lędźwia przyklejone do podłogi, powolny ruch kończyn."]
+    ["h1", "Mostek biodrowy jednonóż / z hantlem", "12-15", "Odepchnij się z pięt, zatrzymaj mocne spięcie na górze na 2s."],
+    ["h2", "Przysiad bułgarski przy kanapie", "10-12", "Lekko pochyl tułów do przodu, kolano stabilnie w linii stopy."],
+    ["h3", "RDL z hantlami / gumą oporową", "10-12", "Plecy proste, wypychaj biodra w tył aż poczujesz rozciąganie."],
+    ["h4", "Odwodzenie nogi w tył w klęku (Kickbacks)", "15-20", "Nie wyginaj lędźwi, ruch wychodzi wyłącznie z pośladka."],
+    ["h5", "Martwy robak (Dead Bug — brzuch)", "12", "Lędźwia przyklejone do podłogi, powolny ruch kończyn."]
   ],
   home_upper: [
-    ["h6", "Pompki (klasyczne lub o kanapę)", "8-15", 0, "Ciało w jednej linii, łokcie pod kątem 45 stopni do tułowia."],
-    ["h7", "Wiosłowanie hantlem / pod stołem", "10-12", 14, "Ściągaj łopatki mocno do siebie, otwieraj klatkę."],
-    ["h8", "Wyciskanie hantli nad głowę", "10-12", 10, "Napnij brzuch, nie wyginaj dolnego odcinka pleców."],
-    ["h9", "Dipy na krześle / Wznosy bokiem", "12-15", 6, "Barki opuszczone, pełna kontrola w dół i w górę."]
+    ["h6", "Pompki (klasyczne lub o kanapę)", "8-15", "Ciało w jednej linii, łokcie pod kątem 45 stopni do tułowia."],
+    ["h7", "Wiosłowanie hantlem / pod stołem", "10-12", "Ściągaj łopatki mocno do siebie, otwieraj klatkę."],
+    ["h8", "Wyciskanie hantli nad głowę", "10-12", "Napnij brzuch, nie wyginaj dolnego odcinka pleców."],
+    ["h9", "Dipy na krześle / Wznosy bokiem", "12-15", "Barki opuszczone, pełna kontrola w dół i w górę."]
   ],
   home_full: [
-    ["h10", "Przysiad szeroki (Sumo) z pauzą 2s", "12-15", 10, "Szeroki rozstaw stóp, kolana na zewnątrz, klatka wysoko."],
-    ["h11", "Jaskółka (RDL jednonóż)", "10", 0, "Utrzymaj równowagę, biodra równolegle do podłogi."],
-    ["h12", "Pompki wąskie / diamentowe", "8-12", 0, "Łokcie blisko ciała, mocna praca ramion i klatki."],
-    ["h13", "Plank z dotykaniem barków", "30-40s", 0, "Nie kołysz biodrami na boki, mocno napnij brzuch."]
+    ["h10", "Przysiad szeroki (Sumo) z pauzą 2s", "12-15", "Szeroki rozstaw stóp, kolana na zewnątrz, klatka wysoko."],
+    ["h11", "Jaskółka (RDL jednonóż)", "10", "Utrzymaj równowagę, biodra równolegle do podłogi."],
+    ["h12", "Pompki wąskie / diamentowe", "8-12", "Łokcie blisko ciała, mocna praca ramion i klatki."],
+    ["h13", "Plank z dotykaniem barków", "30-40s", "Nie kołysz biodrami na boki, mocno napnij brzuch."]
   ]
 };
+
 let d = {
-  g: "female", w: 35, m: 65, h: 160, p: "", goal: "glutes",
-  lvl: "beg", days: 3, mj: "body", s: 7.5, sq: "ok",
-  k: 1850, bp: 120, tf: 55, wc: 215,
-  pn: 0, fn: 0, cn: 0, st: 0, dy: 0, lg: {}, reps: {}, history: [],
-  diet: { p: "all", c: "all", f: "all", m: 4, like: "", hate: "" }
+  done: false, g: "male", w: "", m: "", h: "", p: "", goal: "strength",
+  lvl: "beg", days: 3, mj: "gym", s: 7.5, sq: "ok",
+  k: 2200, bp: 150, tf: 65, wc: 250,
+  pn: 0, fn: 0, cn: 0, st: 0, dy: 0,
+  lg: {}, reps: {}, checks: {}, lastSession: {}, history: [],
+  diet: { m: 4, likedTags: [], hate: "" }, eatenLog: {},
+  regLogs: [], achs: [], remTime: "17:00"
 };
+
 function sv() {
   try { localStorage.setItem("fx_neon", JSON.stringify(d)); } catch (e) {}
 }
 
+function todayStr() {
+  return new Date().toISOString().slice(0, 10);
+}
 function buildPlan() {
   const isGym = d.mj === "gym";
   const isGlutes = d.goal === "glutes";
@@ -120,17 +132,17 @@ function openOb() {
   document.getElementById("p1").style.display = "none";
   document.getElementById("p2").style.display = "block";
   document.getElementById("p3").style.display = "none";
-  setG(d.g);
-  document.getElementById("iw").value = d.w;
-  document.getElementById("im").value = d.m;
-  document.getElementById("ih").value = d.h;
+  setG(d.g || "male");
+  document.getElementById("iw").value = d.w || "";
+  document.getElementById("im").value = d.m || "";
+  document.getElementById("ih").value = d.h || "";
   document.getElementById("ip").value = d.p || "";
-  document.getElementById("igoal").value = d.goal;
-  document.getElementById("ilvl").value = d.lvl;
-  document.getElementById("idays").value = d.days;
-  document.getElementById("imj").value = d.mj;
-  document.getElementById("is").value = d.s;
-  document.getElementById("isq").value = d.sq;
+  document.getElementById("igoal").value = d.goal || "strength";
+  document.getElementById("ilvl").value = d.lvl || "beg";
+  document.getElementById("idays").value = d.days || 3;
+  document.getElementById("imj").value = d.mj || "gym";
+  document.getElementById("is").value = d.s || 7.5;
+  document.getElementById("isq").value = d.sq || "ok";
 }
 
 function showApp() {
@@ -141,9 +153,14 @@ function showApp() {
 }
 
 function saveP() {
-  d.w = +document.getElementById("iw").value || 35;
-  d.m = +document.getElementById("im").value || 65;
-  d.h = +document.getElementById("ih").value || 160;
+  const wVal = +document.getElementById("iw").value;
+  const mVal = +document.getElementById("im").value;
+  const hVal = +document.getElementById("ih").value;
+  if (!wVal || !mVal || !hVal) { alert("Wpisz swój wiek, wagę i wzrost!"); return; }
+
+  d.w = wVal;
+  d.m = mVal;
+  d.h = hVal;
   d.p = document.getElementById("ip").value.trim();
   d.goal = document.getElementById("igoal").value;
   d.lvl = document.getElementById("ilvl").value;
@@ -152,6 +169,8 @@ function saveP() {
   d.s = +document.getElementById("is").value || 7.5;
   d.sq = document.getElementById("isq").value;
   d.dy = 0;
+  d.done = true;
+  d.checks = {};
 
   const base = (d.g === "male") ? 5 : -161;
   const mult = d.days >= 4 ? 1.55 : 1.45;
@@ -183,6 +202,8 @@ function drw() {
   document.getElementById("cn").innerText = d.cn;
   document.getElementById("cm").innerText = d.wc;
   document.getElementById("sn").innerText = d.st;
+  document.getElementById("cw").value = d.m;
+  document.getElementById("cs").value = d.s;
 
   const wd = document.getElementById("wd");
   wd.innerHTML = "";
@@ -201,8 +222,37 @@ function drw() {
   exl.innerHTML = "";
   const setsCount = d.lvl === "beg" ? 3 : (d.lvl === "mid" ? 4 : 5);
 
+  const warmBox = document.createElement("div");
+  warmBox.className = "box";
+  warmBox.style.borderColor = "#eab308";
+  const wTitle = document.createElement("div");
+  wTitle.className = "row";
+  const wb = document.createElement("b");
+  wb.style.color = "#facc15";
+  wb.textContent = "ROZGRZEWKA OBOWIĄZKOWA (6 min)";
+  const wChk = document.createElement("input");
+  wChk.type = "checkbox";
+  wChk.style.width = "22px";
+  wChk.style.height = "22px";
+  wChk.checked = !!(d.checks && d.checks["warm_" + d.dy]);
+  wChk.onchange = function () {
+    if (!d.checks) d.checks = {};
+    d.checks["warm_" + d.dy] = this.checked;
+    sv();
+  };
+  wTitle.append(wb, wChk);
+
+  const isLower = pl.n.toLowerCase().includes("dół") || pl.n.toLowerCase().includes("pośladki") || pl.n.toLowerCase().includes("nogi");
+  const wText = document.createElement("div");
+  wText.className = "sub";
+  wText.style.marginTop = "6px";
+  wText.textContent = isLower
+    ? "1) Krążenia bioder i kolan 2 min • 2) Mostki biodrowe 2x15 • 3) Przysiad bez ciężaru 2x10 • 4) 1 seria wstępna (50% ciężaru)."
+    : "1) Krążenia ramion i łopatek 2 min • 2) Odwodzenie ramion 2x15 • 3) Pompki o podwyższenie 2x10 • 4) 1 seria wstępna (50% ciężaru).";
+  warmBox.append(wTitle, wText);
+  exl.appendChild(warmBox);
+
   pl.e.forEach(x => {
-    const baseW = (d.mj === "body") ? 0 : x[3];
     const box = document.createElement("div");
     box.className = "box";
 
@@ -218,14 +268,27 @@ function drw() {
 
     const tip = document.createElement("div");
     tip.className = "sub";
-    tip.style.marginBottom = "8px";
-    tip.textContent = x[4];
+    tip.style.marginBottom = "6px";
+    tip.textContent = x[3];
 
-    box.append(top, tip);
+    const lastInfo = document.createElement("div");
+    lastInfo.style.fontSize = "11px";
+    lastInfo.style.marginBottom = "8px";
+    const prev = d.lastSession && d.lastSession[x[0]];
+    if (prev) {
+      const canProgress = d.s >= 6.5 && d.mj !== "body";
+      lastInfo.style.color = canProgress ? "#84ff00" : "#facc15";
+      lastInfo.textContent = "Ostatnio: " + prev + (canProgress ? " • KONTROLA: Dołóż +2.5 kg lub +1 powt.!" : " • KONTROLA: Krótki sen — utrzymaj ciężar!");
+    } else {
+      lastInfo.className = "sub";
+      lastInfo.textContent = "Pierwsza sesja — wpisz swój ciężar roboczy i powtórzenia poniżej.";
+    }
+
+    box.append(top, tip, lastInfo);
 
     for (let s = 1; s <= setsCount; s++) {
       const key = x[0] + "_s" + s;
-      const savedW = (d.lg[key] !== undefined) ? d.lg[key] : ((d.lg[x[0]] !== undefined) ? d.lg[x[0]] : baseW);
+      const savedW = (d.lg[key] !== undefined) ? d.lg[key] : "";
       const savedR = (d.reps && d.reps[key] !== undefined) ? d.reps[key] : "";
 
       const row = document.createElement("div");
@@ -239,6 +302,7 @@ function drw() {
       const inpW = document.createElement("input");
       inpW.type = "number";
       inpW.step = "0.5";
+      inpW.placeholder = "kg";
       inpW.value = savedW;
       inpW.onchange = function () { uw(key, x[0], this.value); };
 
@@ -252,148 +316,109 @@ function drw() {
       chk.type = "checkbox";
       chk.style.width = "22px";
       chk.style.height = "22px";
-      chk.onchange = function () { if (this.checked) stT(90); };
+      chk.checked = !!(d.checks && d.checks[key]);
+      chk.onchange = function () {
+        if (!d.checks) d.checks = {};
+        d.checks[key] = this.checked;
+        sv();
+        if (this.checked) stT(90);
+      };
 
       row.append(lbl, inpW, inpR, chk);
       box.appendChild(row);
     }
-    exl.appendChild(box);
-  });
+const TECH_DB = {
+  g1: { start: "Usiądź stabilnie, pachy oparte o krawędź modlitewnika.", move: "Zginaj przedramiona z kontrolą, wdech w dół, wydech w górę.", err: "Odrywanie łokci od poduszki i szarpanie tułowiem.", mus: "Biceps, mięsień ramienny." },
+  g2: { start: "Chwyt nieco szerzej niż barki, klatka wypchnięta w górę.", move: "Ciągnij drążek do górnej części klatki prowadząc łokcie w dół.", err: "Zaokrąglanie barków i odchylanie się mocno do tyłu.", mus: "Najszerszy grzbietu, obły większy, biceps." },
+  g3: { start: "Jedno kolano i dłoń oparte o ławkę, plecy równolegle do podłogi.", move: "Przyciągaj hantel w stronę biodra, zatrzymaj na 1s u góry.", err: "Skręcanie tułowia i ciągnięcie ciężaru w stronę szyi.", mus: "Najszerszy grzbietu, czworoboczny, tył barku." },
+  g4: { start: "Oparcie pod kątem 80 stopni, brzuch napięty, lędźwia przyklejone.", move: "Wyciśnij hantle nad głowę po lekkim łuku bez zderzania ich.", err: "Mocne wyginanie dolnego odcinka pleców w łuk.", mus: "Przedni i środkowy akton barków, triceps." },
+  g5: { start: "Stopy na szerokość bioder, łokcie zablokowane przy bokach tułowia.", move: "Ugnij ramiona do pełnego napięcia, opuszczaj przez 2 sekundy.", err: "Bujanie biodrami do przodu przy podnoszeniu sztangi.", mus: "Biceps, przedramiona." },
+  g6: { start: "Ściągnij łopatki do ławki, stopy mocno wbite w podłogę.", move: "Opuść gryf do linii sutków (wdech) i wyciśnij pionowo (wydech).", err: "Odrywanie pośladków od ławki i rozszerzanie łokci na 90 stopni.", mus: "Klatka piersiowa, przedni bark, triceps." },
+  g7: { start: "Wyprostowane plecy, lekko ugięte kolana na podnóżku.", move: "Przyciągnij uchwyt do dolnej części brzucha spinając łopatki.", err: "Garbienie się przy prostowaniu rąk.", mus: "Środkowa część pleców, najszerszy grzbietu." },
+  g8: { start: "Lekkie pochylenie tułowia w przód, hantle po bokach ud.", move: "Unieś ramiona na boki do wysokości barków prowadząc ruch łokciem.", err: "Unoszenie kapturów do uszu i machanie ciężarem.", mus: "Środkowy akton mięśnia naramiennego." },
+  g9: { start: "Chwyt za końce liny kciukami skierowanymi do siebie.", move: "Ciągnij linę w stronę czoła z rotacją dłoni na zewnątrz.", err: "Ciągnięcie liny do klatki zamiast na wysokość twarzy.", mus: "Tył barku, stożek rotatorów, czworoboczny." },
+  g10: { start: "Łokcie przyklejone do tułowia, barki opuszczone w dół.", move: "Wyprostuj całkowicie przedramiona w dół i mocno zepnij triceps.", err: "Rozchodzenie się łokci na boki podczas wyprostu.", mus: "Triceps." },
+  g11: { start: "Stopy na szerokość barków na platformie, lędźwia dociśnięte.", move: "Opuść ciężar do kąta 90 stopni w kolanach i wypchnij z pięt.", err: "Odrywanie dolnych pleców od oparcia i schodzenie kolan do środka.", mus: "Czworogłowe uda, pośladki." },
+  g12: { start: "Stopy na szerokość bioder, kolana lekko ugięte i zablokowane.", move: "Wypychaj biodra maksymalnie w tył prowadząc ciężar blisko nóg.", err: "Zaokrąglanie pleców w dolnej fazie ruchu.", mus: "Dwugłowe uda, pośladki, prostowniki grzbietu." },
+  g13: { start: "Wałek ustawiony tuż nad piętami, biodra dociśnięte do maszyny.", move: "Ugnij nogi dynamicznie, opuszczaj z pełną kontrolą przez 2s.", err: "Podnoszenie bioder przy uginaniu nóg.", mus: "Mięśnie dwugłowe uda." },
+  g14: { start: "Łokcie pod barkami, ciało w jednej linii, podwinięta miednica.", move: "Utrzymaj maksymalne napięcie brzucha i pośladków, oddychaj spokojnie.", err: "Zapadanie się odcinka lędźwiowego w dół.", mus: "Mięsień poprzeczny i prosty brzucha (Core)." },
+  g15: { start: "Łopatki oparte o krawędź ławki, golenie pionowo w górnej fazie.", move: "Wypchnij biodra w górę z podbródkiem przy klatce, pauza 1s na górze.", err: "Przeprost w lędźwiach i patrzenie w sufit zamiast przed siebie.", mus: "Pośladek wielki i średni, tył uda." },
+  g16: { start: "Jedna stopa z przodu, druga oparta na podwyższeniu z tyłu.", move: "Zejdź biodrem w dół z lekko pochylonym tułowiem, wypchnij się z pięty.", err: "Uciekanie przedniego kolana mocno do środka.", mus: "Pośladki, czworogłowe uda." },
+  g17: { start: "Hantle przy udach, łopatki ściągnięte, neutralny kręgosłup.", move: "Cofaj biodra aż poczujesz wyraźne rozciągnięcie pod pośladkami.", err: "Robienie przysiadu zamiast ruchu zawiasowego w biodrze.", mus: "Tył uda, pośladki." },
+  g18: { start: "Plecy oparte, stopy stabilnie na podnóżkach maszyny.", move: "Rozszerz kolana na zewnątrz, zatrzymaj na 1s, wróć powoli.", err: "Odbijanie ciężaru bez kontroli fazy powrotnej.", mus: "Pośladek średni i mały." },
+  g19: { start: "Leżenie na plecach, ręce pionowo w górze, kolana ugięte pod kątem 90°.", move: "Wyprostuj powoli przeciwną rękę i nogę nie odrywając lędźwi od maty.", err: "Powstawanie luki pod dolnymi plecami przy opuszczaniu nogi.", mus: "Mięśnie głębokie brzucha." },
+  h1: { start: "Leżenie na plecach, pięta nogi roboczej blisko pośladka.", move: "Wypchnij biodra w górę z pięty, przytrzymaj spięcie pośladka przez 2s.", err: "Wypychanie ciężaru z palców stopy zamiast z pięty.", mus: "Pośladki, tył uda." },
+  h2: { start: "Stopa zakroczna oparta o kanapę, tułów lekko pochylony w przód.", move: "Zejdź kolanem tylnej nogi w stronę podłogi, wróć z przedniej pięty.", err: "Zbyt wąski rozstaw stóp powodujący utratę równowagi.", mus: "Pośladki, uda." },
+  h3: { start: "Stopy na szerokość bioder, plecy proste, brzuch napięty.", move: "Cofaj biodra maksymalnie do tyłu z lekko ugiętymi kolanami.", err: "Garbienie górnej części pleców.", mus: "Dwugłowe uda, pośladki." },
+  h4: { start: "Klęk podparty, dłonie pod barkami, kolana pod biodrami.", move: "Unieś ugiętą nogę w tył i w górę bez poruszania odcinkiem lędźwiowym.", err: "Wyginanie pleców w łuk przy wymachu nogi.", mus: "Pośladek wielki." },
+  h5: { start: "Leżenie na plecach, lędźwia wciśnięte w podłogę.", move: "Opuszczaj naprzemiennie przeciwległą rękę i nogę z wydechem.", err: "Zbyt szybkie machanie kończynami bez kontroli brzucha.", mus: "Mięśnie głębokie brzucha." },
+  h6: { start: "Dłonie nieco szerzej niż barki, ciało sztywne jak deska.", move: "Opuść klatkę w stronę podłogi/kanapy z łokciami pod kątem 45°.", err: "Rozstawianie łokci szeroko na boki i opadanie bioder.", mus: "Klatka piersiowa, barki, triceps." },
+  h7: { start: "Oparcie dłonią o krzesło/kanapę lub podciąganie pod stabilnym stołem.", move: "Przyciągnij ciężar/klatkę spinając mocno łopatki.", err: "Ciągnięcie samymi rękami bez pracy pleców.", mus: "Mięśnie grzbietu, biceps." },
+  h8: { start: "Pozycja stojąca lub siedząca, napięty brzuch i pośladki.", move: "Wyciśnij hantle nad głowę w jednej linii z uszami.", err: "Odchylanie się do tyłu przy wyciskaniu.", mus: "Barki, triceps." },
+  h9: { start: "Dłonie na krawędzi stabilnego krzesła za plecami, barki opuszczone.", move: "Ugnij łokcie do kąta 90 stopni prowadząc plecy blisko krzesła.", err: "Wysuwanie barków mocno do przodu.", mus: "Triceps." },
+  h10: { start: "Stopy szeroko na zewnątrz, palce skierowane pod kątem 45°.", move: "Usiądź głęboko między biodra, zatrzymaj na 2s na dole i wstań.", err: "Zapadanie się kolan do wewnątrz.", mus: "Przywodziciele, pośladki, czworogłowe." },
+  h11: { start: "Stanie na jednej nodze, lekko ugięte kolano nogi podporowej.", move: "Pochyl tułów w przód unosząc drugą nogę w tył w jednej linii.", err: "Otwieranie biodra w bok podczas pochylania.", mus: "Pośladki, dwugłowe uda, stabilizacja." },
+  h12: { start: "Dłonie blisko siebie pod klatką piersiową, ciało w jednej linii.", move: "Opuść klatkę do dłoni prowadząc łokcie blisko żeber.", err: "Wypychanie bioder w górę.", mus: "Triceps, wewnętrzna część klatki." },
+  h13: { start: "Podpór przodem na dłoniach, stopy nieco szerzej dla stabilizacji.", move: "Dotknij naprzemiennie dłonią przeciwnego barku bez ruchu bioder.", err: "Kołysanie miednicą na boki przy oderwaniu ręki.", mus: "Core, mięśnie skośne brzucha, barki." }
+};
 
-  if (typeof renderDiet === "function") renderDiet();
-}
-
-function uw(key, exId, v) { d.lg[key] = +v || 0; d.lg[exId] = +v || 0; sv(); }
-function ur(key, v) { if (!d.reps) d.reps = {}; d.reps[key] = v; sv(); }
-function setD() { d.dy = +document.getElementById("wd").value; sv(); drw(); }
-
-function endW() {
-  const plans = buildPlan();
-  const current = plans[d.dy];
-  const today = new Date().toISOString().slice(0, 10);
-  if (!d.history) d.history = [];
-  d.history.unshift({ date: today, name: current.n, place: d.mj });
-  d.dy = (d.dy + 1) % plans.length;
-  sv();
-  drw();
-  alert("Trening zapisany w historii (" + today + ")!");
-  tab("dash");
-}
-
-function chgM() { const a = ["gym", "home", "body"]; d.mj = a[(a.indexOf(d.mj) + 1) % 3]; d.dy = 0; sv(); drw(); }
-function addS() { d.st += 1000; sv(); drw(); }
-function rstF() { d.pn = 0; d.fn = 0; d.cn = 0; sv(); drw(); }
-function addF() {
-  d.pn += +document.getElementById("ap").value || 0;
-  d.fn += +document.getElementById("af").value || 0;
-  d.cn += +document.getElementById("ac").value || 0;
-  sv(); drw(); tab("dash");
-}
-function qF(p, f, c) { d.pn += p; d.fn += f; d.cn += c; sv(); drw(); tab("dash"); }
-
-function saveDietPref() {
-  d.diet = {
-    p: document.getElementById("dp-p").value,
-    c: document.getElementById("dp-c").value,
-    f: document.getElementById("dp-f").value,
-    m: +document.getElementById("dp-m").value || 4,
-    like: document.getElementById("dp-like").value,
-    hate: document.getElementById("dp-hate").value
-  };
-  sv();
-  renderDiet();
-}
-
-function renderDiet() {
-  const list = document.getElementById("meal-list");
+function renderTech() {
+  const list = document.getElementById("tech-list");
   if (!list) return;
-  if (!d.diet) d.diet = { p: "all", c: "all", f: "all", m: 4, like: "", hate: "" };
-  document.getElementById("dp-p").value = d.diet.p;
-  document.getElementById("dp-c").value = d.diet.c;
-  document.getElementById("dp-f").value = d.diet.f;
-  document.getElementById("dp-m").value = d.diet.m;
-  document.getElementById("dp-like").value = d.diet.like;
-  document.getElementById("dp-hate").value = d.diet.hate;
-
-  const perMeal = Math.round(d.k / d.diet.m);
-  document.getElementById("meal-avg").textContent = "~" + perMeal + " kcal / posiłek";
-
-  const hates = d.diet.hate.toLowerCase().split(",").map(s => s.trim()).filter(Boolean);
-  const likes = d.diet.like.toLowerCase().split(",").map(s => s.trim()).filter(Boolean);
-
   list.innerHTML = "";
-  const filtered = MEALS.filter(m => {
-    const text = (m.name + " " + m.tags.join(" ")).toLowerCase();
-    return !hates.some(h => text.includes(h));
-  });
+  const plans = buildPlan();
+  plans.forEach(day => {
+    const head = document.createElement("div");
+    head.className = "grn";
+    head.style.fontWeight = "800";
+    head.style.fontSize = "13px";
+    head.style.margin = "12px 0 6px";
+    head.textContent = day.n;
+    list.appendChild(head);
 
-  filtered.sort((a, b) => {
-    const score = item => {
-      let s = 0;
-      if (d.diet.p !== "all" && item.pCat === d.diet.p) s += 2;
-      if (d.diet.c !== "all" && item.cCat === d.diet.c) s += 2;
-      const text = (item.name + " " + item.tags.join(" ")).toLowerCase();
-      if (likes.some(l => text.includes(l))) s += 3;
-      return s;
-    };
-    return score(b) - score(a);
-  });
+    day.e.forEach(x => {
+      const info = TECH_DB[x[0]] || { start: x[3], move: "Kontroluj tempo.", err: "Szarpanie.", mus: "Partie główne." };
+      const box = document.createElement("div");
+      box.className = "box";
+      box.style.padding = "12px 14px";
+      box.style.marginBottom = "8px";
 
-  filtered.forEach(m => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "btn2";
-    btn.style.width = "100%";
-    btn.style.textAlign = "left";
-    btn.style.marginTop = "8px";
-    btn.style.fontSize = "12px";
-    const kcal = m.p * 4 + m.f * 9 + m.c * 4;
-    btn.textContent = m.name + " (" + kcal + " kcal • B:" + m.p + " T:" + m.f + " W:" + m.c + ")";
-    btn.onclick = function () { qF(m.p, m.f, m.c); };
-    list.appendChild(btn);
-  });
-}
+      const top = document.createElement("div");
+      top.className = "row";
+      top.style.cursor = "pointer";
+      const title = document.createElement("b");
+      title.style.fontSize = "13px";
+      title.textContent = x[1];
+      const plus = document.createElement("span");
+      plus.className = "grn";
+      plus.style.fontWeight = "900";
+      plus.style.fontSize = "18px";
+      plus.textContent = "+";
+      top.append(title, plus);
 
-function chk() {
-  const nw = +document.getElementById("cw").value;
-  const ns = +document.getElementById("cs").value;
-  const o = document.getElementById("cout");
-  o.style.display = "block";
-  if (ns < 6.5) {
-    o.textContent = "Krótki sen (<6.5h). Priorytet to regeneracja i odpoczynek — nie ucinamy kalorii!";
-  } else {
-    o.textContent = "Dobra regeneracja! Utrzymujemy zbilansowane " + d.k + " kcal oraz progresję w treningu.";
-  }
-  d.m = nw || d.m;
-  d.s = ns || d.s;
-  sv(); drw();
-}
+      const body = document.createElement("div");
+      body.style.display = "none";
+      body.style.marginTop = "10px";
+      body.style.borderTop = "1px solid rgba(118,255,3,0.2)";
+      body.style.paddingTop = "8px";
+      body.style.fontSize = "12px";
+      body.style.lineHeight = "1.5";
 
-let ti = null;
-function stT(s) {
-  clearInterval(ti);
-  let r = s;
-  ti = setInterval(function () {
-    r--;
-    const m = Math.floor(r / 60), sc = r % 60;
-    document.getElementById("tm").innerText = (m < 10 ? "0" : "") + m + ":" + (sc < 10 ? "0" : "") + sc;
-    if (r <= 0) { clearInterval(ti); document.getElementById("tm").innerText = "KONIEC!"; }
-  }, 1000);
-}
-function spT() { clearInterval(ti); document.getElementById("tm").innerText = "00:00"; }
+      [
+        ["Pozycja startowa: ", info.start],
+        ["Ruch i oddech: ", info.move],
+        ["Czego unikać: ", info.err],
+        ["Pracujące mięśnie: ", info.mus]
+      ].forEach(pair => {
+        const p = document.createElement("div");
+        p.style.marginBottom = "4px";
+        const b = document.createElement("b");
+        b.className = "grn";
+        b.textContent = pair[0];
+        p.append(b, document.createTextNode(pair[1]));
+        body.appendChild(p);
+      });
 
-function tab(t) {
-  const a = ["dash", "work", "diet", "check"], b = ["nd", "nw", "ni", "nc"];
-  for (let i = 0; i < 4; i++) {
-    document.getElementById("v-" + a[i]).style.display = (a[i] === t) ? "block" : "none";
-    document.getElementById(b[i]).className = (a[i] === t) ? "on" : "";
-  }
-}
-
-try {
-  const saved = localStorage.getItem("fx_neon");
-  if (saved) {
-    d = Object.assign(d, JSON.parse(saved));
-    showApp();
-  }
-} catch (e) {}
+      top.onclick = function () {
+        const open = body.style.display === "block";
+        body.style.display = open ? "none" : "block";
