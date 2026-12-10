@@ -58,7 +58,11 @@ const EX_DB = {
 };
 let d = {
   g: "female", w: 35, m: 65, h: 160, p: "", goal: "glutes",
-
+  lvl: "beg", days: 3, mj: "body", s: 7.5, sq: "ok",
+  k: 1850, bp: 120, tf: 55, wc: 215,
+  pn: 0, fn: 0, cn: 0, st: 0, dy: 0, lg: {}, reps: {}, history: [],
+  diet: { p: "all", c: "all", f: "all", m: 4, like: "", hate: "" }
+};
 function sv() {
   try { localStorage.setItem("fx_neon", JSON.stringify(d)); } catch (e) {}
 }
