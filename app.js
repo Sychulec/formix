@@ -1189,6 +1189,106 @@ function checkPaywall() {
   }
   renderClientBox();
 })();
+const GUIDE_STEPS = [
+  {
+    step: "KROK 1 / 5 • ZAKŁADKA START",
+    title: "Twój dzienny bilans i plan",
+    text: "Na ekranie START widzisz swój dzienny cel kalorii, białka (B), tłuszczów (T) i węglowodanów (W). Wybierz dzień treningowy z listy i kliknij ROZPOCZNIJ TRENING. Codziennie nabijaj też kroki przyciskiem +1000 kroków."
+  },
+  {
+    step: "KROK 2 / 5 • ZAKŁADKA TRENING",
+    title: "Pamięć ciężarów i kontrola progresji",
+    text: "Każdy trening zaczynasz od obowiązkowej 6-minutowej rozgrzewki. Na 1. treningu wpisujesz swój realny ciężar i powtórzenia. Od 2. sesji algorytm sam podpowiada wynik z poprzedniego tygodnia i nakazuje dołożyć +2.5 kg (chyba że spałeś poniżej 6.5h — wtedy chroni układ nerwowy)."
+  },
+  {
+    step: "KROK 3 / 5 • ZAKŁADKA TECHNIKA",
+    title: "Atlas prawidłowego wykonania",
+    text: "W zakładce TECHNIKA znajdziesz wyłącznie ćwiczenia ze swojego aktualnego planu. Kliknij znak (+) przy dowolnym ćwiczeniu, aby zobaczyć pozycję startową, tor ruchu, oddech oraz najczęstsze błędy do unikania."
+  },
+  {
+    step: "KROK 4 / 5 • ZAKŁADKA DIETA",
+    title: "Ulubione produkty i Kalkulator gramatury",
+    text: "Zaznacz produkty, które lubisz jeść, a algorytm ułoży pod nie posiłki na górze listy. Odhaczaj zjedzone dania lub wpisz wagę składnika (np. 100g płatków owsianych) w Kalkulatorze składników — aplikacja sama przeliczy i doliczy makro."
+  },
+  {
+    step: "KROK 5 / 5 • ZAKŁADKA POSTĘPY",
+    title: "Analizator, Numer Klienta i Kopia danych",
+    text: "W zakładce POSTĘPY algorytm na żywo rozlicza Twój sen, treningi i białko. Poniżej masz 6 rozwijanych sekcji (+): Kalendarz, Historię, Regenerację oraz Ustawienia, gdzie skopiujesz kopię zapasową przypisaną do Twojego Numeru Klienta FORMIX."
+  }
+];
+
+function showGuide(idx) {
+  let stepIdx = typeof idx === "number" ? idx : 0;
+  let modal = document.getElementById("fx-guide");
+  if (!modal) {
+    modal = document.createElement("div");
+    modal.id = "fx-guide";
+    modal.style.cssText = "position:fixed;inset:0;z-index:98;background:rgba(5,7,11,0.94);display:flex;align-items:center;padding:16px";
+    document.body.appendChild(modal);
+  }
+
+  const item = GUIDE_STEPS[stepIdx];
+  modal.innerHTML = "";
+
+  const card = document.createElement("div");
+  card.className = "box";
+  card.style.cssText = "max-width:400px;margin:0 auto;width:100%";
+
+  const badge = document.createElement("div");
+  badge.className = "grn";
+  badge.style.cssText = "font-size:11px;font-weight:800;letter-spacing:1.5px;margin-bottom:6px";
+  badge.textContent = item.step;
+
+  const title = document.createElement("h3");
+  title.style.cssText = "margin:0 0 10px;font-size:18px;color:#fff";
+  title.textContent = item.title;
+
+  const body = document.createElement("p");
+  body.style.cssText = "margin:0 0 16px;font-size:13px;line-height:1.55;color:#cbd5e1";
+  body.textContent = item.text;
+
+  const navRow = document.createElement("div");
+  navRow.className = "g2";
+  navRow.style.gap = "8px";
+
+  const closeBtn = document.createElement("button");
+  closeBtn.type = "button";
+  closeBtn.className = "btn2";
+  closeBtn.textContent = stepIdx === 0 ? "Zamknij" : "← Wstecz";
+  closeBtn.onclick = function () {
+    if (stepIdx === 0) modal.style.display = "none";
+    else showGuide(stepIdx - 1);
+  };
+
+  const nextBtn = document.createElement("button");
+  nextBtn.type = "button";
+  nextBtn.className = "btn";
+  nextBtn.textContent = stepIdx < GUIDE_STEPS.length - 1 ? "Dalej →" : "GOTOWE ✓";
+  nextBtn.onclick = function () {
+    if (stepIdx < GUIDE_STEPS.length - 1) showGuide(stepIdx + 1);
+    else modal.style.display = "none";
+  };
+
+  navRow.append(closeBtn, nextBtn);
+  card.append(badge, title, body, navRow);
+  modal.appendChild(card);
+  modal.style.display = "flex";
+}
+
+(function initGuideBtn() {
+  const dash = document.getElementById("v-dash");
+  if (dash && !document.getElementById("dash-guide-btn")) {
+    const btn = document.createElement("button");
+    btn.id = "dash-guide-btn";
+    btn.type = "button";
+    btn.className = "btn2";
+    btn.style.cssText = "width:100%;margin-bottom:14px;font-size:12px;color:#84ff00";
+    btn.textContent = "📘 Samouczek aplikacji (Jak to działa w 5 krokach)";
+    btn.onclick = function () { showGuide(0); };
+    dash.appendChild(btn);
+  }
+})();
+
 try {
   const saved = localStorage.getItem("fx_neon");
   if (saved) {
