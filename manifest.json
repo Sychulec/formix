@@ -7,8 +7,13 @@
   "theme_color": "#76ff03",
   "icons": [
     {
-      "src": "/Formix_%20Si%C5%82a%20w%20neonowej%20po%C5%9Bwiacie.png",
+      "src": "https://dummyimage.com",
       "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "https://dummyimage.com",
+      "sizes": "192x192",
       "type": "image/png"
     }
   ]
