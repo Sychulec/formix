@@ -924,9 +924,9 @@ function renderAnalyzer() {
     achEl.appendChild(row);
   });
 
-  if (d.remTime) document.getElementById("rem-time").value = d.remTime;
+    if (d.remTime) document.getElementById("rem-time").value = d.remTime;
+  if (typeof renderClientBox === "function") renderClientBox();
 }
-
 let ti = null;
 function stT(s) {
   clearInterval(ti);
@@ -949,10 +949,212 @@ function tab(t) {
   }
 }
 
+function getTrialDaysLeft() {
+  ensureClient();
+  const start = new Date(d.trialStart + "T00:00:00");
+  const now = new Date();
+  const diff = Math.floor((now - start) / 86400000);
+  return Math.max(0, 7 - diff);
+}
+
+function unlockPro() {
+  const inp = document.getElementById("pro-code");
+  const code = (inp ? inp.value : "").trim().toUpperCase();
+  if (code === "FORMIX2026" || code.startsWith("FXPRO")) {
+    d.pro = true;
+    sv();
+    const lock = document.getElementById("fx-paywall");
+    if (lock) lock.style.display = "none";
+    renderClientBox();
+    alert("Dostęp PRO aktywowany dla " + d.clientId + "!");
+  } else {
+    alert("Nieprawidłowy kod. Wpisz kod otrzymany po opłaceniu dostępu.");
+  }
+}
+
+function importData() {
+  const raw = prompt("Wklej skopiowany wcześniej kod kopii zapasowej FORMIX:");
+  if (!raw) return;
+  try {
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object") throw new Error();
+    d = Object.assign(d, parsed);
+    sv();
+    alert("Dane przywrócone dla " + d.clientId + "!");
+    location.reload();
+  } catch (e) {
+    alert("Błędny format kopii danych.");
+  }
+}
+
+function showLegal() {
+  let modal = document.getElementById("fx-legal");
+  if (!modal) {
+    modal = document.createElement("div");
+    modal.id = "fx-legal";
+    modal.style.cssText = "position:fixed;inset:0;z-index:99;background:rgba(5,7,11,0.96);padding:20px 14px;overflow-y:auto";
+    const card = document.createElement("div");
+    card.className = "box";
+    card.style.maxWidth = "410px";
+    card.style.margin = "0 auto";
+
+    const h = document.createElement("b");
+    h.className = "grn";
+    h.textContent = "REGULAMIN, KLAUZULA ZDROWOTNA I POLITYKA PRYWATNOŚCI";
+
+    const txt = document.createElement("div");
+    txt.className = "sub";
+    txt.style.cssText = "margin-top:10px;line-height:1.55;font-size:12px";
+    txt.innerHTML = "<p><b>1. Postanowienia ogólne:</b> Aplikacja FORMIX jest usługą cyfrową świadczoną przez osobę fizyczną w ramach działalności nierejestrowanej. Użytkownik otrzymuje 7-dniowy bezpłatny okres próbny.</p>"
+      + "<p><b>2. Aktywacja i płatności:</b> Pełny dostęp (PRO) aktywowany jest indywidualnym kodem po zaksięgowaniu opłaty (np. przelewem / BLIK z podaniem Numeru Klienta w tytule). Aktywacja kodu cyfrowego przed upływem 14 dni oznacza rozpoczęcie świadczenia za zgodą użytkownika.</p>"
+      + "<p><b>3. Klauzula zdrowotna:</b> Plany treningowe i wyliczenia żywieniowe mają charakter wyłącznie informacyjno-edukacyjny i nie zastępują konsultacji lekarskiej ani fizjoterapeutycznej. Ćwiczenia wykonujesz na własną odpowiedzialność.</p>"
+      + "<p><b>4. Prywatność i dane (RODO):</b> Twoje wyniki treningowe, waga, sen i posiłki zapisywane są lokalnie w pamięci Twojego urządzenia (localStorage). Dane podane przy płatności (imię, nazwisko, Numer Klienta) służą wyłącznie do wydania kodu dostępu i ewidencji sprzedaży.</p>";
+
+    const closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "btn";
+    closeBtn.style.marginTop = "12px";
+    closeBtn.textContent = "ZAMKNIJ";
+    closeBtn.onclick = function () { modal.style.display = "none"; };
+
+    card.append(h, txt, closeBtn);
+    modal.appendChild(card);
+    document.body.appendChild(modal);
+  }
+  modal.style.display = "block";
+}
+
+function renderClientBox() {
+  ensureClient();
+  const setSec = document.getElementById("sec-set");
+  if (!setSec) return;
+
+  let box = document.getElementById("fx-client-panel");
+  if (!box) {
+    box = document.createElement("div");
+    box.id = "fx-client-panel";
+    box.style.cssText = "margin-bottom:10px;padding:10px;border-radius:10px;background:rgba(132,255,0,0.08);border:1px solid rgba(132,255,0,0.25);font-size:12px";
+    setSec.insertBefore(box, setSec.firstChild);
+  }
+
+  const left = getTrialDaysLeft();
+  const statusText = d.pro
+    ? "Status: AKTYWNY PAKIET PRO ✓"
+    : (left > 0 ? "Status: 7-dniowy test (pozostało " + left + " dni)" : "Status: Okres próbny zakończony");
+
+  box.innerHTML = "";
+  const l1 = document.createElement("div");
+  l1.innerHTML = "Numer Klienta: <b class='grn'>" + d.clientId + "</b>";
+  const l2 = document.createElement("div");
+  l2.className = "sub";
+  l2.style.marginTop = "3px";
+  l2.textContent = statusText;
+  box.append(l1, l2);
+
+  if (!d.pro) {
+    const row = document.createElement("div");
+    row.className = "row";
+    row.style.cssText = "gap:6px;margin-top:8px";
+    const inp = document.createElement("input");
+    inp.id = "pro-code";
+    inp.type = "text";
+    inp.placeholder = "Wpisz kod PRO";
+    inp.style.cssText = "margin:0;font-size:12px;padding:8px";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn";
+    btn.style.cssText = "width:auto;padding:8px 12px;font-size:11px";
+    btn.textContent = "Aktywuj";
+    btn.onclick = unlockPro;
+    row.append(inp, btn);
+    box.appendChild(row);
+  }
+
+  if (!document.getElementById("fx-imp-btn")) {
+    const imp = document.createElement("button");
+    imp.id = "fx-imp-btn";
+    imp.type = "button";
+    imp.className = "btn2";
+    imp.style.cssText = "width:100%;margin-bottom:8px;font-size:12px";
+    imp.textContent = "📥 Przywróć dane z kopii";
+    imp.onclick = importData;
+
+    const leg = document.createElement("button");
+    leg.type = "button";
+    leg.className = "btn2";
+    leg.style.cssText = "width:100%;margin-bottom:8px;font-size:12px";
+    leg.textContent = "📄 Regulamin i Polityka Prywatności";
+    leg.onclick = showLegal;
+
+    setSec.append(imp, leg);
+  }
+}
+
+function checkPaywall() {
+  if (!d.done || d.pro) return;
+  if (getTrialDaysLeft() > 0) return;
+
+  let pw = document.getElementById("fx-paywall");
+  if (!pw) {
+    pw = document.createElement("div");
+    pw.id = "fx-paywall";
+    pw.style.cssText = "position:fixed;inset:0;z-index:90;background:rgba(5,7,11,0.96);display:flex;align-items:center;padding:16px";
+    const card = document.createElement("div");
+    card.className = "box";
+    card.style.cssText = "max-width:400px;margin:0 auto;text-align:center";
+    card.innerHTML = "<b class='grn' style='font-size:16px'>7-DNIOWY TEST ZAKOŃCZONY</b>"
+      + "<p class='sub' style='margin:8px 0;line-height:1.5'>Twoje treningi, ciężary i posiłki są bezpiecznie zapisane. Aby odblokować pełny dostęp PRO, podaj swój Numer Klienta przy płatności i wpisz otrzymany kod:</p>"
+      + "<div style='padding:10px;border-radius:10px;background:rgba(132,255,0,0.12);margin-bottom:10px'>Twój Numer Klienta: <b class='grn'>" + d.clientId + "</b></div>";
+
+    const inp = document.createElement("input");
+    inp.id = "pro-code";
+    inp.type = "text";
+    inp.placeholder = "Wpisz kod aktywacyjny";
+    inp.style.cssText = "text-align:center;margin-bottom:10px";
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn";
+    btn.textContent = "ODBLOKUJ PEŁNY DOSTĘP PRO";
+    btn.onclick = unlockPro;
+
+    const leg = document.createElement("button");
+    leg.type = "button";
+    leg.className = "btn2";
+    leg.style.cssText = "width:100%;margin-top:8px;font-size:11px";
+    leg.textContent = "Regulamin i Polityka Prywatności";
+    leg.onclick = showLegal;
+
+    card.append(inp, btn, leg);
+    pw.appendChild(card);
+    document.body.appendChild(pw);
+  }
+  pw.style.display = "flex";
+}
+
+(function initLegalStart() {
+  const p1 = document.getElementById("p1");
+  if (p1 && !document.getElementById("p1-legal")) {
+    const link = document.createElement("div");
+    link.id = "p1-legal";
+    link.className = "sub";
+    link.style.cssText = "margin-top:8px;text-decoration:underline;cursor:pointer;font-size:11px";
+    link.textContent = "Regulamin, Klauzula Zdrowotna i Polityka Prywatności";
+    link.onclick = showLegal;
+    p1.appendChild(link);
+  }
+})();
+
 try {
   const saved = localStorage.getItem("fx_neon");
   if (saved) {
     d = Object.assign(d, JSON.parse(saved));
-    if (d.done) showApp();
+    ensureClient();
+    if (d.done) {
+      showApp();
+      renderClientBox();
+      checkPaywall();
+    }
   }
 } catch (e) {}
+
