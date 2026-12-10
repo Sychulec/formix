@@ -345,7 +345,7 @@ function drw() {
         exl.appendChild(box);
   });
 
-  if (typeof renderDiet === "function") renderDiet();
+    if (typeof initGramCalc === "function") initGramCalc();
   if (typeof renderTech === "function") renderTech();
   if (typeof renderAnalyzer === "function") renderAnalyzer();
 }
@@ -386,6 +386,108 @@ function endW() {
 function chgM() { const a = ["gym", "home", "body"]; d.mj = a[(a.indexOf(d.mj) + 1) % 3]; d.dy = 0; sv(); drw(); }
 function addS() { d.st += 1000; sv(); drw(); }
 function rstF() { d.pn = 0; d.fn = 0; d.cn = 0; sv(); drw(); }
+const FOOD_CALC = [
+  { n: "Płatki owsiane (100g)", p: 13, f: 7, c: 62 },
+  { n: "Odżywka białkowa WPC (100g)", p: 80, f: 5, c: 7 },
+  { n: "Mleko 1,2% tłuszczu (100ml)", p: 3.3, f: 1.2, c: 4.8 },
+  { n: "Mleko 2% tłuszczu (100ml)", p: 3.3, f: 2, c: 4.8 },
+  { n: "Pierś z kurczaka surowa (100g)", p: 21.5, f: 1.3, c: 0 },
+  { n: "Pierś z indyka surowa (100g)", p: 21, f: 1.5, c: 0 },
+  { n: "Jajko kurze całe (100g ≈ 2 szt.)", p: 12.5, f: 9.7, c: 0.7 },
+  { n: "Twaróg półtłusty (100g)", p: 18.7, f: 4.7, c: 3.7 },
+  { n: "Skyr naturalny (100g)", p: 12, f: 0.2, c: 4.1 },
+  { n: "Ryż biały / basmati suchy (100g)", p: 7, f: 0.7, c: 78 },
+  { n: "Kasza gryczana sucha (100g)", p: 12.6, f: 3.1, c: 69 },
+  { n: "Ziemniaki obrane (100g)", p: 2, f: 0.1, c: 17 },
+  { n: "Chleb żytni / pełnoziarnisty (100g)", p: 7, f: 1.5, c: 48 },
+  { n: "Banan bez skórki (100g)", p: 1.1, f: 0.3, c: 22.8 },
+  { n: "Oliwa z oliwek / olej (100g)", p: 0, f: 100, c: 0 },
+  { n: "Masło orzechowe / orzechy (100g)", p: 25, f: 50, c: 14 },
+  { n: "Łosoś świeży (100g)", p: 20, f: 13, c: 0 }
+];
+
+function initGramCalc() {
+  const dietView = document.getElementById("v-diet");
+  if (!dietView || document.getElementById("gram-calc-box")) return;
+
+  const box = document.createElement("div");
+  box.id = "gram-calc-box";
+  box.className = "box";
+
+  const title = document.createElement("b");
+  title.className = "grn";
+  title.style.fontSize = "13px";
+  title.textContent = "⚖️ KALKULATOR SKŁADNIKÓW (Wpisz gramy)";
+
+  const sel = document.createElement("select");
+  sel.id = "gc-item";
+  sel.style.marginTop = "8px";
+  FOOD_CALC.forEach((item, idx) => {
+    const opt = document.createElement("option");
+    opt.value = idx;
+    opt.textContent = item.n;
+    sel.appendChild(opt);
+  });
+
+  const row = document.createElement("div");
+  row.className = "g2";
+  row.style.marginTop = "8px";
+
+  const inpG = document.createElement("input");
+  inpG.id = "gc-grams";
+  inpG.type = "number";
+  inpG.placeholder = "Ilość (g / ml)";
+  inpG.style.margin = "0";
+
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "btn";
+  btn.style.padding = "11px";
+  btn.style.fontSize = "12px";
+  btn.textContent = "+ Dolicz składnik";
+
+  const prev = document.createElement("div");
+  prev.id = "gc-prev";
+  prev.className = "sub";
+  prev.style.marginTop = "6px";
+  prev.textContent = "Wpisz wagę w gramach/ml, aby zobaczyć makro.";
+
+  function calcVals() {
+    const item = FOOD_CALC[+sel.value || 0];
+    const g = +inpG.value || 0;
+    const p = Math.round((item.p * g) / 100);
+    const f = Math.round((item.f * g) / 100);
+    const c = Math.round((item.c * g) / 100);
+    const kcal = p * 4 + f * 9 + c * 4;
+    return { p, f, c, kcal, g };
+  }
+
+  function updatePrev() {
+    const v = calcVals();
+    prev.textContent = v.g > 0
+      ? "Wynik: " + v.kcal + " kcal • B: " + v.p + "g | T: " + v.f + "g | W: " + v.c + "g"
+      : "Wpisz wagę w gramach/ml, aby zobaczyć makro.";
+  }
+
+  sel.onchange = updatePrev;
+  inpG.oninput = updatePrev;
+  btn.onclick = function () {
+    const v = calcVals();
+    if (v.g <= 0) { alert("Wpisz ilość w gramach lub ml!"); return; }
+    d.pn += v.p;
+    d.fn += v.f;
+    d.cn += v.c;
+    inpG.value = "";
+    updatePrev();
+    sv();
+    drw();
+  };
+
+  row.append(inpG, btn);
+  box.append(title, sel, row, prev);
+  dietView.insertBefore(box, dietView.lastElementChild);
+}
+
 function addF() {
   d.pn += +document.getElementById("ap").value || 0;
   d.fn += +document.getElementById("af").value || 0;
@@ -393,6 +495,7 @@ function addF() {
   sv(); drw(); tab("dash");
 }
 function qF(p, f, c) { d.pn += p; d.fn += f; d.cn += c; sv(); drw(); tab("dash"); }
+
 
 function toggleFoodTag(tag) {
   if (!d.diet) d.diet = { m: 4, likedTags: new Array(), hate: "" };
