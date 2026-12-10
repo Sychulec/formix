@@ -327,6 +327,208 @@ function drw() {
       row.append(lbl, inpW, inpR, chk);
       box.appendChild(row);
     }
+        exl.appendChild(box);
+  });
+
+  if (typeof renderDiet === "function") renderDiet();
+  if (typeof renderTech === "function") renderTech();
+  if (typeof renderAnalyzer === "function") renderAnalyzer();
+}
+
+function uw(key, exId, v) { d.lg[key] = v === "" ? "" : (+v || 0); d.lg[exId] = d.lg[key]; sv(); }
+function ur(key, v) { if (!d.reps) d.reps = {}; d.reps[key] = v; sv(); }
+function setD() { d.dy = +document.getElementById("wd").value; sv(); drw(); }
+
+function endW() {
+  if (!d.checks || !d.checks["warm_" + d.dy]) {
+    if (!confirm("Nie odhaczyłeś rozgrzewki! Na pewno zapisać trening bez rozgrzewki?")) return;
+  }
+  const plans = buildPlan();
+  const current = plans[d.dy];
+  const today = todayStr();
+  if (!d.history) d.history = new Array();
+  if (!d.lastSession) d.lastSession = {};
+
+  const summary = new Array();
+  current.e.forEach(x => {
+    const w = d.lg[x[0] + "_s1"] !== undefined ? d.lg[x[0] + "_s1"] : (d.lg[x[0]] || "");
+    const r = (d.reps && d.reps[x[0] + "_s1"]) ? d.reps[x[0] + "_s1"] : "";
+    if (w !== "") {
+      d.lastSession[x[0]] = w + " kg" + (r ? " × " + r + " powt." : "");
+      summary.push(x[1] + ": " + w + "kg");
+    }
+  });
+
+  d.history.unshift({ date: today, name: current.n, place: d.mj, details: summary.join(" | ") || "Ukończono" });
+  d.checks = {};
+  d.dy = (d.dy + 1) % plans.length;
+  sv();
+  drw();
+  alert("Trening zapisany (" + today + ")! Ciężary zapamiętane na kolejny tydzień.");
+  tab("dash");
+}
+
+function chgM() { const a = ["gym", "home", "body"]; d.mj = a[(a.indexOf(d.mj) + 1) % 3]; d.dy = 0; sv(); drw(); }
+function addS() { d.st += 1000; sv(); drw(); }
+function rstF() { d.pn = 0; d.fn = 0; d.cn = 0; sv(); drw(); }
+function addF() {
+  d.pn += +document.getElementById("ap").value || 0;
+  d.fn += +document.getElementById("af").value || 0;
+  d.cn += +document.getElementById("ac").value || 0;
+  sv(); drw(); tab("dash");
+}
+function qF(p, f, c) { d.pn += p; d.fn += f; d.cn += c; sv(); drw(); tab("dash"); }
+
+function toggleFoodTag(tag) {
+  if (!d.diet) d.diet = { m: 4, likedTags: new Array(), hate: "" };
+  if (!d.diet.likedTags) d.diet.likedTags = new Array();
+  const low = tag.toLowerCase();
+  const idx = d.diet.likedTags.indexOf(low);
+  if (idx >= 0) d.diet.likedTags.splice(idx, 1);
+  else d.diet.likedTags.push(low);
+  sv(); renderDiet();
+}
+
+function saveDietPref() {
+  if (!d.diet) d.diet = { m: 4, likedTags: new Array(), hate: "" };
+  d.diet.m = +document.getElementById("dp-m").value || 4;
+  d.diet.hate = document.getElementById("dp-hate").value;
+  sv(); renderDiet();
+}
+
+function toggleMealEaten(meal) {
+  const td = todayStr();
+  if (!d.eatenLog) d.eatenLog = {};
+  if (!d.eatenLog[td]) d.eatenLog[td] = new Array();
+  const idx = d.eatenLog[td].indexOf(meal.id);
+  if (idx >= 0) {
+    d.eatenLog[td].splice(idx, 1);
+    d.pn = Math.max(0, d.pn - meal.p);
+    d.fn = Math.max(0, d.fn - meal.f);
+    d.cn = Math.max(0, d.cn - meal.c);
+  } else {
+    d.eatenLog[td].push(meal.id);
+    d.pn += meal.p;
+    d.fn += meal.f;
+    d.cn += meal.c;
+  }
+  sv(); drw();
+}
+
+function renderDiet() {
+  const table = document.getElementById("meal-table");
+  if (!table) return;
+  if (!d.diet) d.diet = { m: 4, likedTags: new Array(), hate: "" };
+  if (!d.diet.likedTags) d.diet.likedTags = new Array();
+
+  document.getElementById("dp-m").value = d.diet.m;
+  document.getElementById("dp-hate").value = d.diet.hate || "";
+
+  const chips = document.getElementById("like-chips");
+  chips.innerHTML = "";
+  FOOD_TAGS.forEach(tag => {
+    const active = d.diet.likedTags.includes(tag.toLowerCase());
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "btn2";
+    b.style.padding = "7px 4px";
+    b.style.fontSize = "11px";
+    b.style.borderColor = active ? "#84ff00" : "rgba(118,255,3,0.25)";
+    b.style.color = active ? "#84ff00" : "#cbd5e1";
+    b.textContent = (active ? "✓ " : "+ ") + tag;
+    b.onclick = function () { toggleFoodTag(tag); };
+    chips.appendChild(b);
+  });
+
+  const kNow = d.pn * 4 + d.fn * 9 + d.cn * 4;
+  const bars = document.getElementById("macro-bars");
+  bars.innerHTML = "";
+  [
+    { lbl: "Kalorie", now: kNow, max: d.k, unit: "kcal" },
+    { lbl: "Białko (budulec)", now: d.pn, max: d.bp, unit: "g" },
+    { lbl: "Tłuszcze (hormony)", now: d.fn, max: d.tf, unit: "g" },
+    { lbl: "Węglowodany (energia)", now: d.cn, max: d.wc, unit: "g" }
+  ].forEach(m => {
+    const pct = Math.min(100, Math.round((m.now / Math.max(1, m.max)) * 100));
+    const wrap = document.createElement("div");
+    wrap.style.marginBottom = "8px";
+    const top = document.createElement("div");
+    top.className = "row";
+    top.style.fontSize = "12px";
+    const left = document.createElement("span");
+    left.textContent = m.lbl;
+    const right = document.createElement("b");
+    right.className = pct >= 85 ? "grn" : "";
+    right.textContent = m.now + " / " + m.max + " " + m.unit + " (" + pct + "%)";
+    top.append(left, right);
+
+    const track = document.createElement("div");
+    track.style.height = "7px";
+    track.style.background = "rgba(255,255,255,0.1)";
+    track.style.borderRadius = "6px";
+    track.style.marginTop = "4px";
+    track.style.overflow = "hidden";
+    const fill = document.createElement("div");
+    fill.style.height = "100%";
+    fill.style.width = pct + "%";
+    fill.style.background = pct >= 85 ? "#84ff00" : "#eab308";
+    track.appendChild(fill);
+    wrap.append(top, track);
+    bars.appendChild(wrap);
+  });
+
+  const pMissing = Math.max(0, d.bp - d.pn);
+  const st = document.getElementById("diet-status");
+  st.textContent = pMissing > 0 ? "Brakuje " + pMissing + "g białka!" : "Cel białka domknięty ✓";
+  st.style.color = pMissing > 0 ? "#facc15" : "#84ff00";
+
+  const hates = (d.diet.hate || "").toLowerCase().split(",").map(s => s.trim()).filter(Boolean);
+  const filtered = MEALS.filter(m => !hates.some(h => (m.name + " " + m.tags.join(" ")).toLowerCase().includes(h)));
+  filtered.sort((a, b) => b.tags.filter(t => d.diet.likedTags.includes(t)).length - a.tags.filter(t => d.diet.likedTags.includes(t)).length);
+
+  const td = todayStr();
+  const eaten = (d.eatenLog && d.eatenLog[td]) ? d.eatenLog[td] : new Array();
+  document.getElementById("meal-avg").textContent = "Zjedzone: " + eaten.length + "/" + d.diet.m;
+
+  table.innerHTML = "";
+  filtered.slice(0, d.diet.m + 1).forEach(m => {
+    const isEaten = eaten.includes(m.id);
+    const kcal = m.p * 4 + m.f * 9 + m.c * 4;
+    const card = document.createElement("div");
+    card.style.border = isEaten ? "1px solid #84ff00" : "1px solid rgba(118,255,3,0.2)";
+    card.style.background = isEaten ? "rgba(132,255,0,0.08)" : "rgba(8,11,16,0.7)";
+    card.style.borderRadius = "12px";
+    card.style.padding = "10px";
+    card.style.marginTop = "8px";
+
+    const row = document.createElement("div");
+    row.className = "row";
+    row.style.gap = "8px";
+    const info = document.createElement("div");
+    info.style.flex = "1";
+    const nm = document.createElement("div");
+    nm.style.fontSize = "12px";
+    nm.style.fontWeight = "700";
+    nm.style.textDecoration = isEaten ? "line-through" : "none";
+    nm.textContent = m.name;
+    const macros = document.createElement("div");
+    macros.className = "sub";
+    macros.style.marginTop = "3px";
+    macros.textContent = kcal + " kcal • B: " + m.p + "g | T: " + m.f + "g | W: " + m.c + "g";
+    info.append(nm, macros);
+
+    const chk = document.createElement("input");
+    chk.type = "checkbox";
+    chk.checked = isEaten;
+    chk.style.width = "24px";
+    chk.style.height = "24px";
+    chk.onchange = function () { toggleMealEaten(m); };
+    row.append(info, chk);
+    card.appendChild(row);
+    table.appendChild(card);
+  });
+}
+
 const TECH_DB = {
   g1: { start: "Usiądź stabilnie, pachy oparte o krawędź modlitewnika.", move: "Zginaj przedramiona z kontrolą, wdech w dół, wydech w górę.", err: "Odrywanie łokci od poduszki i szarpanie tułowiem.", mus: "Biceps, mięsień ramienny." },
   g2: { start: "Chwyt nieco szerzej niż barki, klatka wypchnięta w górę.", move: "Ciągnij drążek do górnej części klatki prowadząc łokcie w dół.", err: "Zaokrąglanie barków i odchylanie się mocno do tyłu.", mus: "Najszerszy grzbietu, obły większy, biceps." },
