@@ -1082,7 +1082,6 @@ function renderClientBox() {
     setSec.insertBefore(box, setSec.firstChild);
   }
 
-  const left = getTrialDaysLeft();
   const statusText = d.pro
     ? "Status: AKTYWNY PAKIET PRO ✓"
     : (left > 0 ? "Status: 7-dniowy test (pozostało " + left + " dni)" : "Status: Okres próbny zakończony");
