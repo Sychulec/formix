@@ -1048,9 +1048,29 @@ function showLegal() {
   }
   modal.style.display = "block";
 }
-
 function renderClientBox() {
   ensureClient();
+  const left = getTrialDaysLeft();
+  const statusShort = d.pro ? "PRO ✓" : (left > 0 ? "Test: " + left + " dni" : "Test zakończony");
+  const badgeHtml = "Numer Klienta: <b class='grn'>" + d.clientId + "</b><br>" + statusShort;
+
+  const topInfo = document.getElementById("t-i");
+  if (topInfo) topInfo.innerHTML = badgeHtml;
+
+  const p1 = document.getElementById("p1");
+  if (p1) {
+    let p1Tag = document.getElementById("p1-client");
+    if (!p1Tag) {
+      p1Tag = document.createElement("div");
+      p1Tag.id = "p1-client";
+      p1Tag.className = "sub";
+      p1Tag.style.cssText = "margin-bottom:10px;line-height:1.4;font-size:12px";
+      const box1 = p1.querySelector(".box");
+      if (box1) box1.insertBefore(p1Tag, box1.firstChild);
+    }
+    p1Tag.innerHTML = badgeHtml;
+  }
+
   const setSec = document.getElementById("sec-set");
   if (!setSec) return;
 
@@ -1166,10 +1186,10 @@ function checkPaywall() {
     link.style.cssText = "margin-top:8px;text-decoration:underline;cursor:pointer;font-size:11px";
     link.textContent = "Regulamin, Klauzula Zdrowotna i Polityka Prywatności";
     link.onclick = showLegal;
-    p1.appendChild(link);
+        p1.appendChild(link);
   }
+  renderClientBox();
 })();
-
 try {
   const saved = localStorage.getItem("fx_neon");
   if (saved) {
