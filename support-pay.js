@@ -1,5 +1,5 @@
 (function () {
-  const PAYMENT_URL = "https://naffy.io"; // <-- TU WKLEJ SWÓJ LINK Z NAFFY
+    const PAYMENT_URL = "https://www.naffy.io/mocopwppl/formixapppl-yyr";
   const SUPPORT_EMAIL = "formixapp@wp.pl";
 
   function getClientId() {
