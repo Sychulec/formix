@@ -50,10 +50,14 @@
     btnCal.innerHTML = "🗓️ <b>Grafik i alerty</b>";
     btnCal.style.cssText =
       "flex:1;background:#101c14;color:#76ff03;border:1px solid #244229;border-radius:12px;padding:11px 8px;font-size:12px;cursor:pointer;";
-    btnCal.onclick = function () {
-      openToolsSection("formix-org-card");
+        btnCal.onclick = function () {
+      const workNav = document.getElementById("nw");
+      if (workNav) workNav.click();
+      const orgBody = document.getElementById("fx-org-body");
+      const orgArrow = document.getElementById("fx-org-arrow");
+      if (orgBody) orgBody.style.display = "block";
+      if (orgArrow) orgArrow.textContent = "▲";
     };
-
     bar.appendChild(btnWater);
     bar.appendChild(btnCal);
 
