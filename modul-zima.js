@@ -1,5 +1,5 @@
 (function () {
-  // Opcjonalna blokada daty: działa od 1 grudnia do 6 stycznia (możesz usunąć ten warunek, jeśli ma działać zawsze)
+  // Działa automatycznie od 1 grudnia do 6 stycznia
   const teraz = new Date();
   const miesiac = teraz.getMonth(); // 11 = grudzień, 0 = styczeń
   const dzien = teraz.getDate();
@@ -9,7 +9,7 @@
   const STORAGE_KEY = 'formix_snow_disabled';
   let snowDisabled = localStorage.getItem(STORAGE_KEY) === '1';
 
-  // 1. Style CSS dla śniegu i przycisku przełączającego
+  // 1. Style CSS (śnieg + przełącznik + czapka Mikołaja na logo)
   const style = document.createElement('style');
   style.textContent = `
     #formix-snow-canvas {
@@ -41,21 +41,62 @@
       align-items: center;
       gap: 4px;
     }
-    .formix-winter-badge {
-      background: linear-gradient(135deg, rgba(14, 116, 144, 0.22), rgba(220, 38, 38, 0.18));
-      border: 1px solid rgba(125, 211, 252, 0.3);
-      color: #e0f2fe;
-      border-radius: 12px;
-      padding: 8px 12px;
-      margin: 8px 0 12px 0;
-      font-size: 12.5px;
-      text-align: center;
-      line-height: 1.4;
+    .formix-santa-anchor {
+      position: relative !important;
+      display: inline-block !important;
+    }
+    .formix-santa-hat {
+      position: absolute;
+      top: -17px;
+      left: -13px;
+      width: 32px;
+      height: 26px;
+      pointer-events: none;
+      transform: rotate(-18deg);
+      z-index: 20;
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.45));
     }
   `;
   document.head.appendChild(style);
 
-  // 2. Canvas z delikatnym śniegiem
+  // 2. Wektorowa czapka Świętego Mikołaja (SVG)
+  const santaHatSVG = `
+    <svg class="formix-santa-hat" viewBox="0 0 64 52" fill="none" xmlns="http://w3.org">
+      <!-- Czerwona czapka -->
+      <path d="M10 38C10 20 24 8 42 10C48 11 53 15 56 21C52 19 47 19 43 22C38 25 36 31 36 38H10Z" fill="#DC2626"/>
+      <path d="M10 38C10 24 19 14 31 11C24 16 20 26 20 38H10Z" fill="#B91C1C"/>
+      <!-- Biały pompon -->
+      <circle cx="56" cy="22" r="6.5" fill="#F8FAFC"/>
+      <circle cx="55" cy="21" r="4.5" fill="#FFFFFF"/>
+      <!-- Białe futerko na dole -->
+      <rect x="6" y="34" width="34" height="10" rx="5" fill="#F8FAFC"/>
+      <rect x="8" y="35" width="30" height="4" rx="2" fill="#FFFFFF"/>
+    </svg>
+  `;
+
+  function zalozCzapkeNaLogo() {
+    // Szukamy nagłówków lub elementów zawierających słowo FORMIX na górze ekranu
+    const kandydaci = document.querySelectorAll('h1, h2, strong, b, .logo, [class*="brand"], [class*="title"]');
+    let nalozono = false;
+
+    kandydaci.forEach((el) => {
+      if (nalozono) return;
+      const tekst = (el.textContent || '').trim();
+      // Dopasowujemy główne logo "FORMIX" lub "FORMIX — Twój Algorytm Formy"
+      if (/^FORMIX(\b|\s|—|-)/i.test(tekst) && !el.querySelector('.formix-santa-hat')) {
+        // Jeśli tekst jest dłuższy niż samo "FORMIX", owijamy samo pierwsze słowo, żeby czapka siadła idealnie na literze "F"
+        if (el.children.length === 0 && tekst.length > 6) {
+          el.innerHTML = el.innerHTML.replace(/^(FORMIX)/i, '<span class="formix-santa-anchor">$1' + santaHatSVG + '</span>');
+        } else {
+          el.classList.add('formix-santa-anchor');
+          el.insertAdjacentHTML('beforeend', santaHatSVG);
+        }
+        nalozono = true;
+      }
+    });
+  }
+
+  // 3. Canvas z delikatnym śniegiem
   const canvas = document.createElement('canvas');
   canvas.id = 'formix-snow-canvas';
   document.body.appendChild(canvas);
@@ -69,7 +110,6 @@
     height = canvas.height = window.innerHeight;
   });
 
-  // Mała liczba płatków (38), żeby nie obciążać baterii na telefonie
   const flakes = Array.from({ length: 38 }, () => ({
     x: Math.random() * width,
     y: Math.random() * height,
@@ -106,7 +146,7 @@
     animId = requestAnimationFrame(drawSnow);
   }
 
-  // 3. Przycisk do szybkiego wyłączenia/włączenia śniegu przez użytkownika
+  // 4. Przycisk przełączający śnieg
   const toggleBtn = document.createElement('button');
   toggleBtn.id = 'formix-snow-toggle';
   toggleBtn.type = 'button';
@@ -132,14 +172,12 @@
   document.body.appendChild(toggleBtn);
   updateSnowState();
 
-  // 4. Subtelna wstawka zimowa na górze ekranu (jeśli istnieje kontener główny)
-  window.addEventListener('DOMContentLoaded', () => {
-    const target = document.querySelector('#app, main, .container') || document.body.firstElementChild;
-    if (target && !document.querySelector('.formix-winter-badge')) {
-      const badge = document.createElement('div');
-      badge.className = 'formix-winter-badge';
-      badge.innerHTML = '🎄 <strong>Edycja Zimowa FORMIX</strong> — buduj formę w grudniu, zamiast czekać do stycznia! ❄️';
-      target.prepend(badge);
-    }
-  });
+  // Uruchomienie czapki od razu oraz po ewentualnym przeładowaniu widoku przez app.js
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', zalozCzapkeNaLogo);
+  } else {
+    zalozCzapkeNaLogo();
+  }
+  setTimeout(zalozCzapkeNaLogo, 400);
 })();
+
