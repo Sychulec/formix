@@ -1,6 +1,5 @@
 (function () {
-  const PAYMENT_URL = "https://naffy.io" + "formixapppl-yyr";
-
+    const PAYMENT_URL = "https://naffy.io" + "/mocopwppl/formixapppl-yyr";
   function isProActive() {
     for (let i = 0; i < localStorage.length; i++) {
       const val = (localStorage.getItem(localStorage.key(i)) || "").toUpperCase();
