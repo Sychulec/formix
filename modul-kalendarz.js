@@ -98,25 +98,28 @@
     if (document.getElementById("formix-org-card")) return;
 
     const host =
+      document.getElementById("work") ||
       document.getElementById("sec-set") ||
-      document.querySelector("main") ||
       document.body;
 
     const workouts = detectWorkouts();
     const todayKey = String(new Date().getDay());
+    const todayEntry = schedule[todayKey] || { workout: "Wolne / Regeneracja", time: "18:00" };
 
     const card = document.createElement("div");
     card.id = "formix-org-card";
     card.style.cssText =
-      "margin:14px auto 0 auto;max-width:480px;background:#0d1117;border:1px solid #2d3748;border-radius:14px;padding:13px;color:#f1f5f9;font-family:sans-serif;";
+      "margin:0 0 12px 0;background:#0d1117;border:1px solid #2d3748;border-radius:14px;padding:12px;color:#f1f5f9;font-family:sans-serif;";
 
     let html = `
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <span style="font-size:12px;font-weight:900;color:#76ff03;">🗓️ ORGANIZATOR DNI I GODZIN TRENINGU</span>
+      <div id="fx-org-header" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;">
+        <div>
+          <div style="font-size:12px;font-weight:900;color:#76ff03;">🗓️ ORGANIZATOR TYGODNIA I ALERTY</div>
+          <div id="fx-org-today-sub" style="font-size:11px;color:#94a3b8;margin-top:2px;">Dziś: <b style="color:#fff;">${todayEntry.workout}</b> ${todayEntry.workout !== "Wolne / Regeneracja" ? "(" + todayEntry.time + ")" : ""}</div>
+        </div>
+        <span id="fx-org-arrow" style="color:#76ff03;font-weight:900;font-size:14px;">▼</span>
       </div>
-      <div style="font-size:11px;color:#94a3b8;margin-bottom:10px;">
-        Przypisz swoje dni treningowe (np. Pon, Śr, Pt) i ustaw godzinę przypomnienia:
-      </div>
+      <div id="fx-org-body" style="display:none;margin-top:10px;padding-top:10px;border-top:1px solid #1e293b;">
     `;
 
     DAYS.forEach((day) => {
@@ -126,7 +129,11 @@
 
       const opts = workouts
         .map((w) => {
-          const selected = entry.workout === w || (w.startsWith(entry.workout) && entry.workout !== "Wolne / Regeneracja") ? "selected" : "";
+          const selected =
+            entry.workout === w ||
+            (w.startsWith(entry.workout) && entry.workout !== "Wolne / Regeneracja")
+              ? "selected"
+              : "";
           return `<option value="${w}" ${selected}>${w}</option>`;
         })
         .join("");
@@ -145,15 +152,29 @@
     });
 
     html += `
-      <button id="fx-export-cal" type="button" style="width:100%;margin-top:8px;background:#76ff03;color:#05070b;border:none;border-radius:10px;padding:10px;font-size:12px;font-weight:900;cursor:pointer;">
-        🔔 Zapisz w Kalendarzu telefonu (Alert 30 min przed)
-      </button>
-      <div style="font-size:10px;color:#94a3b8;text-align:center;margin-top:6px;">
-        Dodaje cykliczne przypomnienia na wybrane dni i godziny prosto do telefonu.
+        <button id="fx-export-cal" type="button" style="width:100%;margin-top:8px;background:#76ff03;color:#05070b;border:none;border-radius:10px;padding:10px;font-size:12px;font-weight:900;cursor:pointer;">
+          🔔 Zapisz w Kalendarzu telefonu (Alert 30 min przed)
+        </button>
       </div>
     `;
 
     card.innerHTML = html;
+
+    const header = card.querySelector("#fx-org-header");
+    const body = card.querySelector("#fx-org-body");
+    const arrow = card.querySelector("#fx-org-arrow");
+    const todaySub = card.querySelector("#fx-org-today-sub");
+
+    function refreshTodaySubtitle() {
+      const cur = schedule[todayKey] || { workout: "Wolne / Regeneracja", time: "18:00" };
+      todaySub.innerHTML = `Dziś: <b style="color:#fff;">${cur.workout}</b> ${cur.workout !== "Wolne / Regeneracja" ? "(" + cur.time + ")" : ""}`;
+    }
+
+    header.onclick = () => {
+      const open = body.style.display === "block";
+      body.style.display = open ? "none" : "block";
+      arrow.textContent = open ? "▼" : "▲";
+    };
 
     card.querySelectorAll("select[data-org-day]").forEach((sel) => {
       sel.onchange = () => {
@@ -161,6 +182,7 @@
         const timeEl = card.querySelector(`input[data-org-time="${d}"]`);
         schedule[d] = { workout: sel.value, time: timeEl ? timeEl.value : "18:00" };
         saveSchedule();
+        refreshTodaySubtitle();
       };
     });
 
@@ -170,11 +192,12 @@
         const selEl = card.querySelector(`select[data-org-day="${d}"]`);
         schedule[d] = { workout: selEl ? selEl.value : "Wolne / Regeneracja", time: inp.value };
         saveSchedule();
+        refreshTodaySubtitle();
       };
     });
 
     card.querySelector("#fx-export-cal").onclick = exportPhoneCalendar;
-    host.appendChild(card);
+    host.insertBefore(card, host.firstChild);
   }
 
   if (document.readyState === "loading") {
