@@ -97,7 +97,12 @@
   function injectOrganizer() {
     if (document.getElementById("formix-org-trigger")) return;
 
-    const workTab = document.getElementById("work") || document.body;
+        let daySelect = null;
+    document.querySelectorAll("select").forEach((s) => {
+      if ((s.textContent || "").includes("Dzień 1")) daySelect = s;
+    });
+    const anchorBox = daySelect ? daySelect.closest(".box") || daySelect.parentElement : null;
+
     const todayKey = String(new Date().getDay());
 
     const triggerBtn = document.createElement("button");
@@ -212,7 +217,13 @@
     modal.querySelector("#fx-export-cal").onclick = exportPhoneCalendar;
 
     updateTriggerLabel();
-    workTab.insertBefore(triggerBtn, workTab.firstChild);
+        if (anchorBox && anchorBox.parentNode) {
+      anchorBox.parentNode.insertBefore(triggerBtn, anchorBox);
+    } else {
+      const fallback = document.getElementById("sec-set") || document.body;
+      fallback.insertBefore(triggerBtn, fallback.firstChild);
+    }
+
     document.body.appendChild(modal);
   }
 
