@@ -1,5 +1,5 @@
 {
-  "name": "FORMIX — Twój Algorytm Formy",
+  "name": "FORMIX",
   "short_name": "FORMIX",
   "start_url": "/",
   "display": "standalone",
@@ -9,12 +9,14 @@
     {
       "src": "https://dummyimage.com",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "https://dummyimage.com",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
