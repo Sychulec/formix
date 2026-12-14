@@ -72,11 +72,14 @@
   function pobierzProfil() {
     try {
       const p = JSON.parse(localStorage.getItem('formix_profile') || '{}');
+      const kcalEl = document.getElementById('dkcal') || document.getElementById('kcal-val');
+      const kcalTxt = kcalEl ? (kcalEl.textContent || '').replace(/[^\d]/g, '') : '';
       return {
         wiek: document.getElementById('iw')?.value || p.age || '',
         waga: document.getElementById('im')?.value || p.weight || '',
         wzrost: document.getElementById('ih')?.value || p.height || '',
-        cel: document.getElementById('igoal')?.value || p.goal || 'rekompozycja',
+        cel: document.getElementById('igoal')?.value || p.goal || 'sprawność i kompozycja',
+        kcal: p.kcal || kcalTxt || '',
       };
     } catch (e) {
       return {};
@@ -125,73 +128,75 @@
 
   function renderujRaportSylwetki(d, previewUrl, profil) {
     const bmiTekst = obliczBMI(profil.waga, profil.wzrost);
-    const ocenaNum = parseFloat(d.ocena) || 7.5;
-    const proc = Math.min(100, Math.max(10, Math.round(ocenaNum * 10)));
 
     return [
       '<div style="background:linear-gradient(180deg,#0b1019 0%,#06090f 100%);border:1px solid rgba(132,255,0,0.45);border-radius:16px;padding:14px;color:#f8fafc;margin-top:12px;">',
       '<div style="text-align:center;margin-bottom:12px;">',
-      '<div style="font-size:10px;letter-spacing:2px;color:#84ff00;font-weight:800;">● FORMIX • ANALIZA SYLWETKI AI COACH</div>',
-      '<div style="font-size:15px;font-weight:900;margin-top:3px;">TWÓJ INDYWIDUALNY RAPORT SYLWETKI</div>',
-      '<div style="display:inline-block;margin-top:4px;padding:2px 8px;border:1px solid rgba(132,255,0,0.35);border-radius:6px;font-size:9.5px;color:#a3e635;">ANALIZA W LOCIE • 100% PRYWATNOŚCI</div>',
+      '<div style="font-size:10px;letter-spacing:2px;color:#84ff00;font-weight:800;">● FORMIX • ANALIZA FUNKCJONALNA AI</div>',
+      '<div style="font-size:15px;font-weight:900;margin-top:3px;">PODSUMOWANIE POSTAWY I PROPORCJI</div>',
+      '<div style="display:inline-block;margin-top:4px;padding:2px 8px;border:1px solid rgba(132,255,0,0.35);border-radius:6px;font-size:9.5px;color:#a3e635;">PRZETWARZANE W LOCIE • BEZ ZAPISU W BAZIE</div>',
       '</div>',
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;margin-bottom:12px;">',
       '<div style="border:1px solid rgba(132,255,0,0.35);border-radius:12px;overflow:hidden;background:#05070b;">',
       '<img src="' + previewUrl + '" style="width:100%;height:175px;object-fit:cover;display:block;" />',
-      '<div style="background:rgba(5,7,11,0.85);padding:4px;text-align:center;font-size:9.5px;color:#94a3b8;">Analizowane w pamięci telefonu</div>',
+      '<div style="background:rgba(5,7,11,0.85);padding:4px;text-align:center;font-size:9.5px;color:#94a3b8;">Podgląd lokalny (niezapisywany)</div>',
       '</div>',
-      '<div style="display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;">',
+      '<div style="display:flex;flex-direction:column;gap:8px;text-align:left;">',
+      '<div style="width:100%;background:rgba(132,255,0,0.08);border:1px solid rgba(132,255,0,0.28);border-radius:10px;padding:8px;">',
+      '<div style="font-size:9.5px;color:#84ff00;font-weight:800;letter-spacing:0.8px;">PROFIL FUNKCJONALNY</div>',
+      '<div style="font-size:12.5px;font-weight:900;color:#fff;margin-top:2px;">' + (d.typBudowy || 'Zrównoważony') + '</div>',
+      '<div style="font-size:10.5px;color:#cbd5e1;margin-top:3px;line-height:1.35;">' + (d.podtytul || 'Dobra baza do systematycznego treningu') + '</div>',
+      '</div>',
       (profil.wiek || profil.wzrost || profil.waga
-        ? '<div style="width:100%;background:rgba(255,255,255,0.04);border-radius:10px;padding:7px;font-size:11px;text-align:left;line-height:1.45;color:#cbd5e1;">' +
+        ? '<div style="width:100%;background:rgba(255,255,255,0.04);border-radius:10px;padding:7px;font-size:11px;line-height:1.45;color:#cbd5e1;">' +
           (profil.wiek ? '• Wiek: <b>' + profil.wiek + ' lat</b><br>' : '') +
           (profil.wzrost ? '• Wzrost: <b>' + profil.wzrost + ' cm</b><br>' : '') +
           (profil.waga ? '• Waga: <b>' + profil.waga + ' kg</b><br>' : '') +
-          (bmiTekst ? '• BMI: <b style="color:#84ff00">' + bmiTekst + '</b>' : '') +
+          (bmiTekst ? '• BMI (wg ankiety): <b style="color:#84ff00">' + bmiTekst + '</b>' : '') +
           '</div>'
-        : ''),
-      '<div style="width:86px;height:86px;border-radius:50%;background:conic-gradient(#84ff00 ' + proc + '%, rgba(255,255,255,0.1) 0);display:flex;align-items:center;justify-content:center;">',
-      '<div style="width:68px;height:68px;border-radius:50%;background:#090d16;display:flex;flex-direction:column;align-items:center;justify-content:center;">',
-      '<span style="font-size:18px;font-weight:900;color:#84ff00;line-height:1;">' + d.ocena + '<span style="font-size:11px;color:#94a3b8;">/10</span></span>',
-      '</div></div>',
-      '<div style="font-size:11px;font-weight:800;color:#e2e8f0;">' + (d.podtytul || 'Dobry punkt wyjścia!') + '</div>',
+        : '<div style="font-size:10.5px;color:#94a3b8;padding:4px;">Uzupełnij wiek, wzrost i wagę w zakładce START, aby uwzględnić BMI i dokładne kalorie.</div>'),
       '</div></div>',
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">',
       '<div style="background:rgba(132,255,0,0.07);border:1px solid rgba(132,255,0,0.25);border-radius:10px;padding:9px;">',
-      '<div style="font-size:10.5px;font-weight:800;color:#84ff00;margin-bottom:5px;">MOCNE STRONY</div>',
+      '<div style="font-size:10.5px;font-weight:800;color:#84ff00;margin-bottom:5px;">ATUTY I PROPORCJE</div>',
       '<div style="font-size:11px;line-height:1.45;color:#e2e8f0;">' + (d.mocneStrony || []).map((x) => '✓ ' + x).join('<br>') + '</div></div>',
       '<div style="background:rgba(250,204,21,0.07);border:1px solid rgba(250,204,21,0.25);border-radius:10px;padding:9px;">',
-      '<div style="font-size:10.5px;font-weight:800;color:#facc15;margin-bottom:5px;">DO POPRAWY</div>',
+      '<div style="font-size:10.5px;font-weight:800;color:#facc15;margin-bottom:5px;">PRIORYTETY TRENINGOWE</div>',
       '<div style="font-size:11px;line-height:1.45;color:#e2e8f0;">' + (d.doPoprawy || []).map((x) => '▲ ' + x).join('<br>') + '</div></div>',
       '</div>',
-      '<div style="font-size:10px;letter-spacing:1.2px;color:#94a3b8;font-weight:800;text-align:center;margin:8px 0 6px;">PROGNOZA TRANSFORMACJI FORMIX</div>',
+      '<div style="font-size:10px;letter-spacing:1px;color:#94a3b8;font-weight:800;text-align:center;margin:8px 0 2px;">ORIENTACYJNE SCENARIUSZE POSTĘPU</div>',
+      '<div style="font-size:9.5px;color:#64748b;text-align:center;margin-bottom:6px;">(Szacunek poglądowy — efekty zależą od systematyczności, diety i regeneracji)</div>',
       '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px;">',
       '<div style="background:rgba(255,255,255,0.04);border-radius:9px;padding:7px;font-size:10px;line-height:1.35;"><b style="color:#84ff00;">① 3 MIESIĄCE</b><br>' + (d.prognoza3m || []).map((x) => '• ' + x).join('<br>') + '</div>',
       '<div style="background:rgba(255,255,255,0.04);border-radius:9px;padding:7px;font-size:10px;line-height:1.35;"><b style="color:#84ff00;">② 6 MIESIĘCY</b><br>' + (d.prognoza6m || []).map((x) => '• ' + x).join('<br>') + '</div>',
       '<div style="background:rgba(255,255,255,0.04);border-radius:9px;padding:7px;font-size:10px;line-height:1.35;"><b style="color:#84ff00;">③ 12 MIESIĘCY</b><br>' + (d.prognoza12m || []).map((x) => '• ' + x).join('<br>') + '</div>',
       '</div>',
       '<div style="background:rgba(132,255,0,0.12);border:1px solid rgba(132,255,0,0.45);border-radius:10px;padding:9px;text-align:center;">',
-      '<div style="font-size:10px;font-weight:800;color:#84ff00;letter-spacing:1px;">REKOMENDOWANY PLAN</div>',
+      '<div style="font-size:10px;font-weight:800;color:#84ff00;letter-spacing:1px;">SUGEROWANY KIERUNEK</div>',
       '<div style="font-size:11.5px;font-weight:800;color:#fff;margin-top:3px;">' + (d.planPodsumowanie || '') + '</div>',
       (d.wskazowka ? '<div style="font-size:11px;color:#cbd5e1;margin-top:4px;">💡 ' + d.wskazowka + '</div>' : ''),
-      '</div></div>'
+      '</div>',
+      '<div style="font-size:9.5px;color:#64748b;text-align:center;margin-top:8px;line-height:1.35;">Raport generowany przez AI na podstawie obrazu i danych z ankiety. Ma charakter wyłącznie edukacyjno-treningowy i nie stanowi porady medycznej.</div>',
+      '</div>'
     ].join('');
   }
 
   function renderujRaportPosilku(d, previewUrl) {
     return [
       '<div style="background:linear-gradient(180deg,#0b1019 0%,#06090f 100%);border:1px solid rgba(132,255,0,0.45);border-radius:16px;padding:14px;color:#f8fafc;margin-top:12px;">',
-      '<div style="font-size:10px;letter-spacing:2px;color:#84ff00;font-weight:800;">● FORMIX • SKANER POSIŁKU AI</div>',
-      '<div style="font-size:16px;font-weight:900;margin:3px 0 10px;">' + (d.nazwaPosilku || 'Analiza posiłku') + '</div>',
+      '<div style="font-size:10px;letter-spacing:2px;color:#84ff00;font-weight:800;">● FORMIX • SZACOWANIE POSIŁKU AI</div>',
+      '<div style="font-size:16px;font-weight:900;margin:3px 0 2px;">' + (d.nazwaPosilku || 'Analiza posiłku') + '</div>',
+      '<div style="font-size:10px;color:#94a3b8;margin-bottom:10px;">Wartości szacunkowe na podstawie rozpoznania wizualnego</div>',
       '<div style="display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:center;margin-bottom:10px;">',
       '<img src="' + previewUrl + '" style="width:110px;height:110px;object-fit:cover;border-radius:10px;border:1px solid rgba(132,255,0,0.35);" />',
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;text-align:center;">',
-      '<div style="background:rgba(132,255,0,0.12);border-radius:8px;padding:7px;"><b style="color:#84ff00;font-size:15px;">' + (d.kcal || 0) + '</b><div style="font-size:10px;color:#94a3b8;">KCAL</div></div>',
-      '<div style="background:rgba(255,255,255,0.05);border-radius:8px;padding:7px;"><b style="color:#fff;font-size:15px;">' + (d.bialko || 0) + 'g</b><div style="font-size:10px;color:#94a3b8;">BIAŁKO</div></div>',
-      '<div style="background:rgba(255,255,255,0.05);border-radius:8px;padding:7px;"><b style="color:#fff;font-size:15px;">' + (d.tluszcze || 0) + 'g</b><div style="font-size:10px;color:#94a3b8;">TŁUSZCZE</div></div>',
-      '<div style="background:rgba(255,255,255,0.05);border-radius:8px;padding:7px;"><b style="color:#fff;font-size:15px;">' + (d.wegle || 0) + 'g</b><div style="font-size:10px;color:#94a3b8;">WĘGLE</div></div>',
+      '<div style="background:rgba(132,255,0,0.12);border-radius:8px;padding:7px;"><b style="color:#84ff00;font-size:15px;">~' + (d.kcal || 0) + '</b><div style="font-size:10px;color:#94a3b8;">KCAL (SZAC.)</div></div>',
+      '<div style="background:rgba(255,255,255,0.05);border-radius:8px;padding:7px;"><b style="color:#fff;font-size:15px;">~' + (d.bialko || 0) + 'g</b><div style="font-size:10px;color:#94a3b8;">BIAŁKO</div></div>',
+      '<div style="background:rgba(255,255,255,0.05);border-radius:8px;padding:7px;"><b style="color:#fff;font-size:15px;">~' + (d.tluszcze || 0) + 'g</b><div style="font-size:10px;color:#94a3b8;">TŁUSZCZE</div></div>',
+      '<div style="background:rgba(255,255,255,0.05);border-radius:8px;padding:7px;"><b style="color:#fff;font-size:15px;">~' + (d.wegle || 0) + 'g</b><div style="font-size:10px;color:#94a3b8;">WĘGLE</div></div>',
       '</div></div>',
       '<div style="background:rgba(255,255,255,0.04);border-radius:10px;padding:9px;font-size:11.5px;line-height:1.45;margin-bottom:8px;">',
-      '<b style="color:#84ff00;">Rozpoznane składniki:</b><br>' + (d.skladniki || []).map((x) => '• ' + x).join('<br>'),
+      '<b style="color:#84ff00;">Rozpoznane składniki (szacunek):</b><br>' + (d.skladniki || []).map((x) => '• ' + x).join('<br>'),
       '</div>',
       '<div style="font-size:11.5px;color:#cbd5e1;line-height:1.45;">💡 ' + (d.ocenaPosilku || '') + '</div>',
       '</div>'
@@ -207,12 +212,12 @@
     sekcja.style.display = 'none';
     sekcja.innerHTML = [
       '<div class="box">',
-      '<div style="font-size:10.5px;letter-spacing:2px;color:#84ff00;font-weight:800;margin-bottom:4px;">ANALIZA W LOCIE • 100% PRYWATNOŚCI</div>',
-      '<h3 style="margin:0 0 6px;font-size:17px;">AI Coach — Sylwetka & Posiłek</h3>',
-      '<p class="sub" style="margin:0 0 10px;line-height:1.45;">Wybierz tryb i zrób zdjęcie. Obraz przetwarzany jest wyłącznie w pamięci i <b style="color:#e2e8f0;">nigdy nie jest zapisywany</b>.</p>',
+      '<div style="font-size:10.5px;letter-spacing:2px;color:#84ff00;font-weight:800;margin-bottom:4px;">ANALIZA W LOCIE • BEZ ZAPISU W BAZIE</div>',
+      '<h3 style="margin:0 0 6px;font-size:17px;">AI Coach — Postawa & Posiłek</h3>',
+      '<p class="sub" style="margin:0 0 10px;line-height:1.45;">Wybierz tryb i zrób zdjęcie. Obraz jest przesyłany wyłącznie w locie do analizy AI i <b style="color:#e2e8f0;">nie jest zapisywany</b> w aplikacji.</p>',
       '<div id="ai-limit-badge" style="background:rgba(132,255,0,0.1);border:1px solid rgba(132,255,0,0.35);border-radius:10px;padding:7px 10px;font-size:11.5px;font-weight:800;color:#a3e635;text-align:center;margin-bottom:12px;"></div>',
       '<div class="g2" style="margin-bottom:12px;">',
-      '<button type="button" id="ai-mode-body" class="btn2" style="border-color:#84ff00;color:#84ff00;font-size:12px;">💪 Analiza Sylwetki</button>',
+      '<button type="button" id="ai-mode-body" class="btn2" style="border-color:#84ff00;color:#84ff00;font-size:12px;">💪 Analiza Postawy</button>',
       '<button type="button" id="ai-mode-meal" class="btn2" style="font-size:12px;">🍽️ Skaner Posiłku</button>',
       '</div>',
       '<input type="file" id="ai-photo-input" accept="image/*" style="display:none;" />',
@@ -259,7 +264,7 @@
       const status = document.getElementById('ai-status');
       const container = document.getElementById('ai-report-container');
       status.style.display = 'block';
-      status.textContent = '⏳ Skanuję w locie przez AI Coach FORMIX...';
+      status.textContent = '⏳ Analizuję w locie przez Google Gemini...';
       container.innerHTML = '';
 
       try {
@@ -286,7 +291,7 @@
         zapiszZuzycieSkanu();
         odswiezPasekLimitu();
 
-        status.textContent = '✅ Analiza gotowa (zdjęcie usunięte z pamięci)';
+        status.textContent = '✅ Analiza gotowa (obraz nie został zapisany w bazie)';
         container.innerHTML =
           wybranyTryb === 'sylwetka'
             ? renderujRaportSylwetki(json.data, prepared.preview, profil)
