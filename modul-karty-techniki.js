@@ -123,7 +123,7 @@
       const btn = document.createElement('button');
       btn.id = 'btn-open-formix-atlas';
       btn.type = 'button';
-      btn.textContent = '🖼️ Otwórz Atlas Kart Graficznych (35 plansz)';
+      btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#84ff00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Otwórz Atlas Kart Graficznych (35 plansz)';
       btn.style.cssText =
         'width:100%; margin:10px 0 12px 0; padding:12px; border-radius:12px; ' +
         'border:1px solid #84ff00; background:linear-gradient(135deg, rgba(132,255,0,0.2), rgba(76,175,80,0.25)); ' +
