@@ -161,3 +161,117 @@
       <div class="box">
         <div style="font-size:10.5px;letter-spacing:2px;color:#84ff00;font-weight:800;margin-bottom:4px;">ANALIZA W LOCIE • 100% PRYWATNOŚCI</div>
         <h3 style="margin:0 0 6px;font-size:17px;">AI Coach — Sylwetka & Posiłek</h3>
+        <p class="sub" style="margin:0 0 12px;line-height:1.45;">Wybierz tryb i zrób zdjęcie. Obraz przetwarzany jest wyłącznie w pamięci i <b style="color:#e2e8f0;">nigdy nie jest zapisywany</b>.</p>
+
+        <div class="g2" style="margin-bottom:12px;">
+          <button type="button" id="ai-mode-body" class="btn2" style="border-color:#84ff00;color:#84ff00;font-size:12px;">💪 Analiza Sylwetki</button>
+          <button type="button" id="ai-mode-meal" class="btn2" style="font-size:12px;">🍽️ Skaner Posiłku</button>
+        </div>
+
+        <input type="file" id="ai-photo-input" accept="image/*" style="display:none;" />
+        <button type="button" id="btn-ai-pick" class="btn">📷 Zrób zdjęcie lub wybierz z galerii</button>
+
+        <div id="ai-status" style="display:none;margin-top:12px;text-align:center;color:#84ff00;font-size:13px;font-weight:700;"></div>
+        <div id="ai-report-container"></div>
+      </div>
+    `;
+    p3.appendChild(sekcja);
+
+    const btnBody = document.getElementById('ai-mode-body');
+    const btnMeal = document.getElementById('ai-mode-meal');
+    const input = document.getElementById('ai-photo-input');
+    const btnPick = document.getElementById('btn-ai-pick');
+
+    btnBody.addEventListener('click', () => {
+      wybranyTryb = 'sylwetka';
+      btnBody.style.borderColor = '#84ff00'; btnBody.style.color = '#84ff00';
+      btnMeal.style.borderColor = 'rgba(118,255,3,0.3)'; btnMeal.style.color = '#e2e8f0';
+    });
+
+    btnMeal.addEventListener('click', () => {
+      wybranyTryb = 'posilek';
+      btnMeal.style.borderColor = '#84ff00'; btnMeal.style.color = '#84ff00';
+      btnBody.style.borderColor = 'rgba(118,255,3,0.3)'; btnBody.style.color = '#e2e8f0';
+    });
+
+    btnPick.addEventListener('click', () => input.click());
+
+    input.addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      const status = document.getElementById('ai-status');
+      const container = document.getElementById('ai-report-container');
+      status.style.display = 'block';
+      status.textContent = '⏳ Skanuję w locie przez AI Coach FORMIX...';
+      container.innerHTML = '';
+
+      try {
+        const prepared = await przygotujObraz(file);
+        const profil = pobierzProfil();
+
+        const res = await fetch(WORKER_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            imageBase64: prepared.base64,
+            mimeType: prepared.mimeType,
+            mode: wybranyTryb,
+            profil: profil,
+          }),
+        });
+
+        const json = await res.json();
+        if (!json.ok || !json.data) {
+          status.textContent = '❌ ' + (json.error || 'Nie udało się przeanalizować zdjęcia.');
+          return;
+        }
+
+        status.textContent = '✅ Analiza gotowa (zdjęcie usunięte z pamięci)';
+        container.innerHTML =
+          wybranyTryb === 'sylwetka'
+            ? renderujRaportSylwetki(json.data, prepared.preview, profil)
+            : renderujRaportPosilku(json.data, prepared.preview);
+      } catch (err) {
+        status.textContent = '❌ Błąd połączenia z serwerem AI.';
+      } finally {
+        input.value = '';
+      }
+    });
+  }
+
+  function dodajSzostaZakladke() {
+    const nav = document.querySelector('.nav');
+    if (!nav || document.getElementById('nav-aifoto')) return;
+
+    nav.style.gridTemplateColumns = 'repeat(6, 1fr)';
+    const btn = document.createElement('button');
+    btn.id = 'nav-aifoto';
+    btn.type = 'button';
+    btn.textContent = 'AI FOTO';
+    nav.appendChild(btn);
+
+    btn.addEventListener('click', () => {
+      zbudujWidokAI();
+      document.querySelectorAll('#p3 > div[id^="v-"]').forEach((v) => {
+        v.style.display = v.id === 'v-aifoto' ? 'block' : 'none';
+      });
+      nav.querySelectorAll('button').forEach((b) => b.classList.remove('on'));
+      btn.classList.add('on');
+    });
+
+    nav.querySelectorAll('button:not(#nav-aifoto)').forEach((other) => {
+      other.addEventListener('click', () => {
+        const vAi = document.getElementById('v-aifoto');
+        if (vAi) vAi.style.display = 'none';
+        btn.classList.remove('on');
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => { zbudujWidokAI(); dodajSzostaZakladke(); });
+  } else {
+    zbudujWidokAI(); dodajSzostaZakladke();
+  }
+})();
