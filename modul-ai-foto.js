@@ -313,8 +313,7 @@
     btn.id = 'nav-aifoto';
     btn.type = 'button';
     btn.textContent = 'AI FOTO';
-    nav.appendChild(btn);
-
+    nav.insertBefore(btn, nav.firstChild);
     btn.addEventListener('click', () => {
       zbudujWidokAI();
       odswiezPasekLimitu();
