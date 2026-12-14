@@ -1,5 +1,5 @@
 (function () {
-  const GITHUB_API = 'https://' + 'https://github.com';
+  const GITHUB_API = 'https://' + ['api', 'github', 'com'].join('.') + '/repos/Sychulec/formix/contents/karty';
   let listaObrazow = [];
 
   async function pobierzKarty() {
