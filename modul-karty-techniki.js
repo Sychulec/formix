@@ -77,7 +77,8 @@
       modal.innerHTML = `
         <div style="max-width:600px; width:100%; margin:0 auto 12px auto; display:flex; justify-content:space-between; align-items:center;">
           <div>
-            <div style="color:#84ff00; font-weight:900; font-size:16px; letter-spacing:1px;">🖼️ ATLAS KART FORMIX</div>
+            <div style="color:#84ff00; font-weight:900; font-size:16px; letter-spacing:1px; display:flex; align-items:center; gap:7px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#84ff00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>ATLAS KART FORMIX</div>
+
             <div style="color:#94a3b8; font-size:11.5px;">Kliknij dowolną kartę, aby powiększyć lub przesuwać</div>
           </div>
           <button type="button" id="btn-gallery-close" style="background:#1e293b; color:#f8fafc; border:1px solid rgba(255,255,255,0.25); border-radius:10px; padding:8px 14px; font-weight:800; font-size:12px; cursor:pointer;">✕ Zamknij</button>
