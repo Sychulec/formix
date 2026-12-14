@@ -1,5 +1,6 @@
 (function () {
-  const WORKER_URL = 'https://' + ['formix-ai', 'mocop', 'workers', 'dev'].join('.');
+  const WORKER_URL = 'https://' + ['formix-ai-api', 'mocop', 'workers', 'dev'].join('.');
+
   let wybranyTryb = 'sylwetka';
 
   function pobierzProfil() {
