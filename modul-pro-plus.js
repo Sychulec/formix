@@ -62,26 +62,49 @@
     return id;
   }
 
-  function statusProInfo() {
+  // SYNCHRONIZACJA Z GŁÓWNYM KONTEM FORMIX ("fx_neon") NA 30 DNI
+  function ustawPelnyDostep30Dni(kodVal, expiresAt) {
     try {
-      const s = JSON.parse(localStorage.getItem('formix_sub') || '{}');
-      if (s.expiresAt) {
-        const pozostaloMs = s.expiresAt - Date.now();
-        if (pozostaloMs > 0) {
-          const dni = Math.max(1, Math.ceil(pozostaloMs / (24 * 60 * 60 * 1000)));
-          return { aktywne: true, dni: dni };
-        }
+      localStorage.setItem('formix_pro', '1');
+      localStorage.setItem('formix_sub', JSON.stringify({ active: true, code: kodVal, expiresAt: expiresAt }));
+      const neon = JSON.parse(localStorage.getItem('fx_neon') || '{}');
+      neon.pro = true;
+      neon.proCode = kodVal;
+      neon.proExpiresAt = expiresAt;
+      localStorage.setItem('fx_neon', JSON.stringify(neon));
+    } catch (e) {}
+  }
+
+  function sprawdzWaznosc30Dni() {
+    try {
+      const neon = JSON.parse(localStorage.getItem('fx_neon') || '{}');
+      const sub = JSON.parse(localStorage.getItem('formix_sub') || '{}');
+      const exp = neon.proExpiresAt || sub.expiresAt || 0;
+      if (exp && Date.now() > exp) {
+        neon.pro = false;
+        delete neon.proExpiresAt;
+        localStorage.setItem('fx_neon', JSON.stringify(neon));
+        localStorage.removeItem('formix_pro');
+        localStorage.setItem('formix_sub', JSON.stringify({ active: false, expired: true, expiresAt: exp }));
         return { aktywne: false, wygaslo: true, dni: 0 };
       }
-      if (s.active === true || localStorage.getItem('formix_pro') === '1') {
-        return { aktywne: true, dni: 30 };
+      if (exp && Date.now() <= exp) {
+        if (!neon.pro) {
+          neon.pro = true;
+          localStorage.setItem('fx_neon', JSON.stringify(neon));
+        }
+        const dni = Math.max(1, Math.ceil((exp - Date.now()) / (24 * 60 * 60 * 1000)));
+        return { aktywne: true, wygaslo: false, dni: dni };
+      }
+      if (neon.pro === true || sub.active === true || localStorage.getItem('formix_pro') === '1') {
+        return { aktywne: true, wygaslo: false, dni: 30 };
       }
       return { aktywne: false, wygaslo: false, dni: 0 };
     } catch (e) {
       return { aktywne: false, wygaslo: false, dni: 0 };
     }
   }
-
+  sprawdzWaznosc30Dni();
   function pobierzWywiadPro() {
     try { return JSON.parse(localStorage.getItem(WYWIAD_KEY) || '{}'); } catch (e) { return {}; }
   }
@@ -94,16 +117,17 @@
     };
     try {
       const p = JSON.parse(localStorage.getItem('formix_profile') || '{}');
+      const neon = JSON.parse(localStorage.getItem('fx_neon') || '{}');
       const kmEl = document.getElementById('km');
       const kcalVal = kmEl && kmEl.textContent ? kmEl.textContent.trim() : '';
-      const rawCel = document.getElementById('igoal')?.value || p.goal || '';
+      const rawCel = document.getElementById('igoal')?.value || neon.goal || p.goal || '';
       return {
-        wiek: document.getElementById('iw')?.value || p.age || '',
-        waga: document.getElementById('im')?.value || p.weight || '',
-        wzrost: document.getElementById('ih')?.value || p.height || '',
+        wiek: document.getElementById('iw')?.value || neon.w || p.age || '',
+        waga: document.getElementById('im')?.value || neon.m || p.weight || '',
+        wzrost: document.getElementById('ih')?.value || neon.h || p.height || '',
         cel: rawCel,
         celOpis: celNazwy[rawCel] || 'poprawa sprawności i sylwetki',
-        kcal: p.kcal || (kcalVal !== '2200' ? kcalVal : ''),
+        kcal: neon.k || p.kcal || (kcalVal !== '2200' ? kcalVal : ''),
         wywiadPro: pobierzWywiadPro()
       };
     } catch (e) {
@@ -152,24 +176,34 @@
       }
     } catch (e) {}
   }
+
+  async function weryfikujKodNaSerwerze(kodVal) {
+    const r = await fetch(WORKER_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ mode: 'verify_code', kod: kodVal, deviceId: pobierzDeviceId() })
+    });
+    return await r.json();
+  }
   function renderujWidokPro() {
     const kontener = document.getElementById('v-proplus');
     if (!kontener) return;
 
-    const info = statusProInfo();
+    const info = sprawdzWaznosc30Dni();
 
     if (!info.aktywne) {
       kontener.innerHTML = [
         '<div class="box">',
         '<div style="text-align:center;">',
         '<div style="font-size:10.5px;letter-spacing:2px;color:#84ff00;font-weight:800;margin-bottom:6px;">FORMIX PRO+ • DOSTĘP 30-DNIOWY</div>',
-        '<h3 style="margin:0 0 6px;font-size:18px;">' + (info.wygaslo ? 'Twój 30-dniowy dostęp wygasł' : 'Aktywuj FORMIX PRO+ (30 dni)') + '</h3>',
+        '<h3 style="margin:0 0 6px;font-size:18px;">' + (info.wygaslo ? 'Twój 30-dniowy dostęp wygasł' : 'Aktywuj pełny FORMIX PRO+ (30 dni)') + '</h3>',
         '<p class="sub" style="margin:0 0 12px;line-height:1.45;">Wszystkie Twoje zapisane dane i plan zostają zachowane. Wpisz swój jednorazowy kod z maila (ważny na 1 urządzeniu przez 30 dni):</p>',
         '</div>',
         '<input id="pro-code-input" placeholder="Wpisz kod np. FX-8492-A7C1" style="text-align:center;letter-spacing:1.5px;font-weight:800;text-transform:uppercase;margin-bottom:8px;">',
-        '<button type="button" id="btn-activate-code" class="btn" style="margin-bottom:8px;">AKTYWUJ KOD NA 30 DNI</button>',
+        '<button type="button" id="btn-activate-code" class="btn" style="margin-bottom:8px;">AKTYWUJ CAŁY FORMIX NA 30 DNI</button>',
         '<div id="pro-code-msg" style="display:none;text-align:center;font-size:12px;font-weight:700;margin-bottom:10px;"></div>',
         '<div style="text-align:left;background:rgba(255,255,255,0.04);border:1px solid rgba(132,255,0,0.25);border-radius:11px;padding:10px;font-size:11.5px;line-height:1.55;color:#cbd5e1;margin-bottom:12px;">',
+        '✓ <b>Pełny dostęp do całego planu treningowego i diety</b> (bez limitu 7 dni)<br>',
         '✓ <b>Czat z Trenerem i Dietetykiem AI 24/7</b> (15 pytań dziennie)<br>',
         '✓ <b>Szczegółowy wywiad PRO (12 pytań)</b> — kontuzje, tryb pracy, wykluczenia<br>',
         '✓ <b>Baza PRO+</b> — +24 produkty do bilansu oraz +16 ćwiczeń z zamiennikami',
@@ -189,20 +223,16 @@
         msg.textContent = 'Weryfikacja kodu na serwerze...';
 
         try {
-          const r = await fetch(WORKER_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ mode: 'verify_code', kod: kodVal, deviceId: pobierzDeviceId() })
-          });
-          const j = await r.json();
+          const j = await weryfikujKodNaSerwerze(kodVal);
           if (!j.ok || !j.expiresAt) {
             msg.style.color = '#f87171';
             msg.textContent = j.error || 'Nie udało się aktywować kodu.';
             return;
           }
-          localStorage.setItem('formix_pro', '1');
-          localStorage.setItem('formix_sub', JSON.stringify({ active: true, code: kodVal, expiresAt: j.expiresAt }));
-          renderujWidokPro();
+          ustawPelnyDostep30Dni(kodVal, j.expiresAt);
+          msg.style.color = '#84ff00';
+          msg.textContent = 'Aktywowano cały FORMIX PRO+ na 30 dni! Odświeżam...';
+          setTimeout(() => { location.reload(); }, 900);
         } catch (err) {
           msg.style.color = '#f87171';
           msg.textContent = 'Błąd połączenia z serwerem weryfikacji.';
@@ -259,7 +289,6 @@
       '</div>',
       '</div>'
     ].join('');
-
     const prodListEl = document.getElementById('pro-prod-list');
     BAZA_PRODUKTOW_PRO.forEach((p) => {
       const row = document.createElement('div');
@@ -313,7 +342,6 @@
       msg.style.display = 'block';
       setTimeout(() => { msg.style.display = 'none'; }, 3000);
     });
-
     const btnSend = document.getElementById('btn-pro-send');
     const chatInput = document.getElementById('pro-chat-input');
     const chatBox = document.getElementById('pro-chat-box');
@@ -364,6 +392,40 @@
       }
     });
   }
+
+  // PRZECHWYCENIE GŁÓWNEGO PRZYCISKU "AKTYWUJ" W USTAWIENIACH / BLOKADZIE KONTA
+  document.addEventListener('click', async (e) => {
+    const btn = e.target && e.target.closest('button');
+    if (!btn || btn.id === 'btn-activate-code') return;
+    if ((btn.textContent || '').trim().toUpperCase() !== 'AKTYWUJ') return;
+
+    const kontener = btn.parentElement;
+    const inp = kontener && kontener.querySelector('input');
+    const kodVal = inp ? (inp.value || '').trim().toUpperCase() : '';
+    if (!kodVal.startsWith('FX-')) return;
+
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    btn.disabled = true;
+    const staryTxt = btn.textContent;
+    btn.textContent = '...';
+
+    try {
+      const j = await weryfikujKodNaSerwerze(kodVal);
+      if (!j.ok || !j.expiresAt) {
+        alert(j.error || 'Nieprawidłowy kod aktywacyjny.');
+      } else {
+        ustawPelnyDostep30Dni(kodVal, j.expiresAt);
+        alert('Aktywowano pełny FORMIX PRO+ na 30 dni! Wszystkie Twoje zapisane dane zostały zachowane.');
+        location.reload();
+      }
+    } catch (err) {
+      alert('Błąd połączenia z serwerem weryfikacji.');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = staryTxt;
+    }
+  }, true);
 
   function inicjujProPlus() {
     const p3 = document.getElementById('p3');
