@@ -3,6 +3,7 @@
   const PAYMENT_URL = 'https://naffy.io' + '/mocopwppl/formixapppl-yyr';
   const WYWIAD_KEY = 'formix_wywiad_pro_v1';
   const CHAT_LIMIT_KEY = 'formix_chat_usage_v1';
+  const DEVICE_KEY = 'formix_device_uid_v1';
   const MAX_PYTAN_DZIENNIE = 15;
   let historiaCzatu = [];
 
@@ -52,28 +53,44 @@
     { partia: 'Brzuch / Core', nazwa: 'Deska boczna (Side Plank)', zamiennik: 'Spacer farmera z jednym ciężarem (Suitcase Carry)' }
   ];
 
-  function czyPro() {
+  function pobierzDeviceId() {
+    let id = localStorage.getItem(DEVICE_KEY);
+    if (!id) {
+      id = 'DEV-' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+      localStorage.setItem(DEVICE_KEY, id);
+    }
+    return id;
+  }
+
+  function statusProInfo() {
     try {
       const s = JSON.parse(localStorage.getItem('formix_sub') || '{}');
-      return s.active === true || localStorage.getItem('formix_pro') === '1';
+      if (s.expiresAt) {
+        const pozostaloMs = s.expiresAt - Date.now();
+        if (pozostaloMs > 0) {
+          const dni = Math.max(1, Math.ceil(pozostaloMs / (24 * 60 * 60 * 1000)));
+          return { aktywne: true, dni: dni };
+        }
+        return { aktywne: false, wygaslo: true, dni: 0 };
+      }
+      if (s.active === true || localStorage.getItem('formix_pro') === '1') {
+        return { aktywne: true, dni: 30 };
+      }
+      return { aktywne: false, wygaslo: false, dni: 0 };
     } catch (e) {
-      return false;
+      return { aktywne: false, wygaslo: false, dni: 0 };
     }
   }
 
   function pobierzWywiadPro() {
-    try {
-      return JSON.parse(localStorage.getItem(WYWIAD_KEY) || '{}');
-    } catch (e) {
-      return {};
-    }
+    try { return JSON.parse(localStorage.getItem(WYWIAD_KEY) || '{}'); } catch (e) { return {}; }
   }
 
   function pobierzProfilPelny() {
     const celNazwy = {
       strength: 'budowa siły i masy mięśniowej',
-      recomp: 'redukcja tkanki tłuszczowej i ujędrnienie',
-      glutes: 'wzmocnienie pośladków, brzucha i proporcji'
+      recomp: 'redukcja tkanki tłuszczowej i ujędrnienie sylwetki',
+      glutes: 'wzmocnienie pośladków, brzucha i poprawa proporcji'
     };
     try {
       const p = JSON.parse(localStorage.getItem('formix_profile') || '{}');
@@ -135,26 +152,62 @@
       }
     } catch (e) {}
   }
-
   function renderujWidokPro() {
     const kontener = document.getElementById('v-proplus');
     if (!kontener) return;
 
-    if (!czyPro()) {
+    const info = statusProInfo();
+
+    if (!info.aktywne) {
       kontener.innerHTML = [
-        '<div class="box" style="text-align:center;">',
-        '<div style="font-size:10.5px;letter-spacing:2px;color:#84ff00;font-weight:800;margin-bottom:6px;">FORMIX PRO+ • STREFA SUBSKRYBENTA</div>',
-        '<h3 style="margin:0 0 8px;font-size:18px;">Odblokuj pełne wsparcie trenerskie</h3>',
-        '<p class="sub" style="margin:0 0 14px;line-height:1.5;">W wersji 7-dniowej korzystasz z podstawowego planu. Po aktywacji pakietu <b style="color:#e2e8f0;">FORMIX PRO</b> zyskujesz dostęp do:</p>',
-        '<div style="text-align:left;background:rgba(255,255,255,0.04);border:1px solid rgba(132,255,0,0.28);border-radius:12px;padding:12px;font-size:12px;line-height:1.65;color:#e2e8f0;margin-bottom:14px;">',
-        '✓ <b>Rozszerzony wywiad PRO (12 pytań)</b> — dopasowanie pod kontuzje, tryb pracy, liczbę kroków i wykluczenia w diecie<br>',
-        '✓ <b>Czat z Trenerem i Dietetykiem AI 24/7</b> — zadawaj własne pytania o trening, technikę i posiłki (15 pytań dziennie)<br>',
-        '✓ <b>Rozszerzona baza produktów i ćwiczeń PRO</b> — +24 gotowe produkty do szybkiego bilansu oraz +16 ćwiczeń z zamiennikami pod kontuzje<br>',
-        '✓ <b>3 analizy AI Coach dziennie</b> — pełna analiza postawy i szacowanie posiłków ze zdjęć',
+        '<div class="box">',
+        '<div style="text-align:center;">',
+        '<div style="font-size:10.5px;letter-spacing:2px;color:#84ff00;font-weight:800;margin-bottom:6px;">FORMIX PRO+ • DOSTĘP 30-DNIOWY</div>',
+        '<h3 style="margin:0 0 6px;font-size:18px;">' + (info.wygaslo ? 'Twój 30-dniowy dostęp wygasł' : 'Aktywuj FORMIX PRO+ (30 dni)') + '</h3>',
+        '<p class="sub" style="margin:0 0 12px;line-height:1.45;">Wszystkie Twoje zapisane dane i plan zostają zachowane. Wpisz swój jednorazowy kod z maila (ważny na 1 urządzeniu przez 30 dni):</p>',
         '</div>',
-        '<a href="' + PAYMENT_URL + '" target="_blank" rel="noopener" class="btn" style="display:block;text-decoration:none;text-align:center;">ODBLOKUJ PRO (KOD: START10 — 39 ZŁ)</a>',
+        '<input id="pro-code-input" placeholder="Wpisz kod np. FX-8492-A7C1" style="text-align:center;letter-spacing:1.5px;font-weight:800;text-transform:uppercase;margin-bottom:8px;">',
+        '<button type="button" id="btn-activate-code" class="btn" style="margin-bottom:8px;">AKTYWUJ KOD NA 30 DNI</button>',
+        '<div id="pro-code-msg" style="display:none;text-align:center;font-size:12px;font-weight:700;margin-bottom:10px;"></div>',
+        '<div style="text-align:left;background:rgba(255,255,255,0.04);border:1px solid rgba(132,255,0,0.25);border-radius:11px;padding:10px;font-size:11.5px;line-height:1.55;color:#cbd5e1;margin-bottom:12px;">',
+        '✓ <b>Czat z Trenerem i Dietetykiem AI 24/7</b> (15 pytań dziennie)<br>',
+        '✓ <b>Szczegółowy wywiad PRO (12 pytań)</b> — kontuzje, tryb pracy, wykluczenia<br>',
+        '✓ <b>Baza PRO+</b> — +24 produkty do bilansu oraz +16 ćwiczeń z zamiennikami',
+        '</div>',
+        '<a href="' + PAYMENT_URL + '" target="_blank" rel="noopener" class="btn2" style="display:block;text-decoration:none;text-align:center;color:#84ff00;border-color:#84ff00;font-size:12.5px;">NIE MASZ KODU? KUP DOSTĘP NA NAFFY (KOD: START10)</a>',
         '</div>'
       ].join('');
+
+      document.getElementById('btn-activate-code').addEventListener('click', async () => {
+        const inp = document.getElementById('pro-code-input');
+        const msg = document.getElementById('pro-code-msg');
+        const kodVal = (inp.value || '').trim().toUpperCase();
+        if (!kodVal) return;
+
+        msg.style.display = 'block';
+        msg.style.color = '#84ff00';
+        msg.textContent = 'Weryfikacja kodu na serwerze...';
+
+        try {
+          const r = await fetch(WORKER_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ mode: 'verify_code', kod: kodVal, deviceId: pobierzDeviceId() })
+          });
+          const j = await r.json();
+          if (!j.ok || !j.expiresAt) {
+            msg.style.color = '#f87171';
+            msg.textContent = j.error || 'Nie udało się aktywować kodu.';
+            return;
+          }
+          localStorage.setItem('formix_pro', '1');
+          localStorage.setItem('formix_sub', JSON.stringify({ active: true, code: kodVal, expiresAt: j.expiresAt }));
+          renderujWidokPro();
+        } catch (err) {
+          msg.style.color = '#f87171';
+          msg.textContent = 'Błąd połączenia z serwerem weryfikacji.';
+        }
+      });
       return;
     }
 
@@ -163,7 +216,10 @@
 
     kontener.innerHTML = [
       '<div class="box">',
-      '<div style="font-size:10px;letter-spacing:1.8px;color:#84ff00;font-weight:800;margin-bottom:4px;">FORMIX PRO+ • AKTYWNY DOSTĘP</div>',
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">',
+      '<span style="font-size:10px;letter-spacing:1.5px;color:#84ff00;font-weight:800;">FORMIX PRO+ • AKTYWNY</span>',
+      '<span style="font-size:10.5px;background:rgba(132,255,0,0.14);color:#a3e635;padding:2px 8px;border-radius:6px;font-weight:700;">Pozostało: ' + info.dni + ' dni</span>',
+      '</div>',
       '<h3 style="margin:0 0 10px;font-size:17px;">Centrum Trenera i Dietetyka PRO</h3>',
       '<div class="g3" style="margin-bottom:12px;">',
       '<button type="button" id="subtab-chat" class="btn2" style="border-color:#84ff00;color:#84ff00;font-size:11px;padding:9px 6px;">Czat AI 24/7</button>',
@@ -171,7 +227,6 @@
       '<button type="button" id="subtab-baza" class="btn2" style="font-size:11px;padding:9px 6px;">Baza PRO+</button>',
       '</div>',
 
-      // PANEL 1: CZAT Z TRENEREM AI
       '<div id="pro-panel-chat">',
       '<div style="font-size:11px;color:#a3e635;margin-bottom:8px;">Pozostało pytań dzisiaj: <b id="chat-limit-txt">' + limitCzatu.pozostalo + ' / ' + MAX_PYTAN_DZIENNIE + '</b> (AI uwzględnia Twój wywiad PRO)</div>',
       '<div id="pro-chat-box" style="background:rgba(5,7,11,0.85);border:1px solid rgba(132,255,0,0.25);border-radius:10px;padding:10px;height:190px;overflow-y:auto;font-size:12px;line-height:1.45;margin-bottom:8px;">',
@@ -181,7 +236,6 @@
       '<button type="button" id="btn-pro-send" class="btn">Wyślij pytanie do Trenera AI</button>',
       '</div>',
 
-      // PANEL 2: SZCZEGÓŁOWY WYWIAD PRO (12 PYTAŃ)
       '<div id="pro-panel-wywiad" style="display:none;">',
       '<p class="sub" style="margin:0 0 10px;line-height:1.4;">Uzupełnij dodatkowe informacje (pytania 6–12 wywiadu trenerskiego), aby Trener AI dopasowywał odpowiedzi pod Twoje ograniczenia i tryb dnia.</p>',
       '<div style="margin-bottom:8px;"><span class="sub">6–7. Kontuzje, bóle stawów lub ograniczenia ruchowe</span><input id="wp-kontuzje" value="' + (w.kontuzje || '') + '" placeholder="np. lekki ból prawego kolana, brak kontuzji"></div>',
@@ -196,7 +250,6 @@
       '<div id="wp-saved-msg" style="display:none;text-align:center;color:#84ff00;font-size:12px;font-weight:700;margin-top:8px;">Wywiad PRO zapisany — Trener AI już z niego korzysta!</div>',
       '</div>',
 
-      // PANEL 3: ROZSZERZONA BAZA PRODUKTÓW I ĆWICZEŃ PRO
       '<div id="pro-panel-baza" style="display:none;">',
       '<div style="font-size:11px;font-weight:800;color:#84ff00;margin-bottom:6px;">Dodatkowe produkty PRO (+1 kliknięcie do bilansu dnia)</div>',
       '<div id="pro-prod-msg" style="display:none;background:rgba(132,255,0,0.15);color:#a3e635;padding:6px 8px;border-radius:8px;font-size:11px;font-weight:700;margin-bottom:6px;"></div>',
