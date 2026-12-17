@@ -280,4 +280,42 @@
     injectCustomPlanButtons();
     renderOrganizerBox();
   }, 600);
+    const MUSCLE_MAP = [
+    { keys: ["wyciskanie sztangi na ławce", "płaskiej", "skośnej", "rozpiętki", "pompki", "klatk"], id: "bench", grp: "Klatka piersiowa" },
+    { keys: ["podciąganie", "drążk", "wiosłowanie", "ściąganie", "plec", "martwy ciąg"], id: "row", grp: "Plecy i najszerszy grzbietu" },
+    { keys: ["żołnierskie", "ohp", "wznosy", "bark", "face pull"], id: "ohp", grp: "Barki (naramienne)" },
+    { keys: ["przysiad", "suwnic", "prostowanie nóg", "bułgarski", "wykroki", "nog"], id: "squat", grp: "Nogi (czworogłowe)" },
+    { keys: ["hip thrust", "pośladk", "rdl", "rumuński", "dwugłow"], id: "rdl", grp: "Pośladki i dwugłowe uda" },
+    { keys: ["biceps", "uginanie ramion", "młotkow"], id: "curl", grp: "Biceps" },
+    { keys: ["triceps", "prostowanie ramion", "francusk"], id: "tri", grp: "Triceps" },
+    { keys: ["brzuch", "allach", "plank", "deska"], id: "abs", grp: "Brzuch i core" }
+  ];
+
+  function attachCardsToCustomExercises() {
+    const vWork = document.getElementById("v-work");
+    if (!vWork || typeof d === "undefined" || !d.useCustomPlan) return;
+
+    vWork.querySelectorAll(".box").forEach((box) => {
+      if (box.dataset.cardLinked) return;
+      const titleEl = box.querySelector("b, h3, .ex-name") || box;
+      const txt = (titleEl.textContent || "").toLowerCase();
+      const match = MUSCLE_MAP.find((m) => m.keys.some((k) => txt.includes(k)));
+      if (match) {
+        box.dataset.cardLinked = "1";
+        const badge = document.createElement("div");
+        badge.style.cssText = "margin-top:6px;display:flex;align-items:center;justify-content:space-between;padding:5px 8px;border-radius:8px;background:rgba(132,255,0,0.08);border:1px solid var(--neon-border);font-size:11px;";
+        badge.innerHTML = `<span>🎯 Partia: <b class="grn">${match.grp}</b></span><button type="button" class="btn2" style="padding:3px 8px;font-size:10px;" onclick="tab('tech')">Zobacz kartę 3D →</button>`;
+        box.appendChild(badge);
+      }
+    });
+  }
+
+  const prevDrwCards = window.drw;
+  if (typeof prevDrwCards === "function") {
+    window.drw = function () {
+      prevDrwCards.apply(this, arguments);
+      attachCardsToCustomExercises();
+    };
+  }
+  setTimeout(attachCardsToCustomExercises, 650);
 })();
