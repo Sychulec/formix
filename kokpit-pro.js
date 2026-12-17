@@ -160,3 +160,42 @@
   document.addEventListener("DOMContentLoaded", buildNewCockpit);
   setTimeout(buildNewCockpit, 400);
 })();
+  // Pasek szybkich pytań pod oknem AI (identyczny jak w PRO MAX)
+  function enhanceAiChipsAndNav() {
+    const aiCard = document.querySelector(".fx-ai-card");
+    if (aiCard && !document.getElementById("fx-ai-chips-bar")) {
+      const chips = document.createElement("div");
+      chips.id = "fx-ai-chips-bar";
+      chips.style.cssText = "display:flex;gap:6px;overflow-x:auto;margin-top:9px;padding-bottom:2px;";
+      const qs = [
+        ["Plan na dziś", "Przypomnij mój dzisiejszy plan treningowy"],
+        ["Bilans makro", "Ile kalorii, białka, węgli i tłuszczów mi dziś brakuje?"],
+        ["Posiłek pod makro", "Zaproponuj szybki posiłek pod moje brakujące makro"],
+        ["Ocena proporcji", "Oceń moje proporcje i wskaźnik pasa do wzrostu"],
+        ["+1000 kroków", "ADD_STEPS"]
+      ];
+      chips.innerHTML = qs
+        .map(
+          (q) =>
+            `<button type="button" style="flex-shrink:0;background:rgba(15,21,30,0.95);border:1px solid var(--neon-border);color:#fff;font-size:11px;font-weight:700;padding:6px 11px;border-radius:16px;cursor:pointer;" data-q="${q[1]}">${q[0]}</button>`
+        )
+        .join("");
+      aiCard.appendChild(chips);
+
+      chips.querySelectorAll("button").forEach((b) => {
+        b.onclick = function () {
+          const val = b.getAttribute("data-q");
+          if (val === "ADD_STEPS") {
+            if (typeof addS === "function") addS();
+            syncCockpitData();
+            return;
+          }
+          const inp = document.getElementById("fx-ai-q");
+          if (inp) inp.value = val;
+          window.sendCockpitAi();
+        };
+      });
+    }
+  }
+
+  setTimeout(enhanceAiChipsAndNav, 500);
