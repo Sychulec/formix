@@ -18,7 +18,26 @@
   ];
 
   function injectCustomPlanButtons() {
-    // 1. Przycisk na ekranie ankiety (p2)
+    const p1 = document.getElementById("p1");
+    if (p1 && !document.getElementById("p1-custom-banner")) {
+      const card = document.createElement("div");
+      card.id = "p1-custom-banner";
+      card.className = "box";
+      card.style.cssText =
+        "margin-top:12px;text-align:center;border:1.5px solid var(--neon);background:rgba(12,16,22,0.95);";
+      card.innerHTML = `
+        <b class="grn" style="font-size:13.5px;display:block;margin-bottom:4px;">MASZ SWÓJ PLAN I MAKRO?</b>
+        <p class="sub" style="margin:0 0 10px;line-height:1.4;color:#e2e8f0;">
+          Nie musisz go zmieniać — wpisz swoje białko, węgle, tłuszcze, wodę i ułóż własny trening.
+        </p>
+        <button type="button" class="btn" onclick="openCustomPlanModal()">
+          ⚙️ USTAW TU →
+        </button>
+      `;
+      const p1Inner = p1.querySelector(".wrap") || p1;
+      p1Inner.appendChild(card);
+    }
+
     const p2Box = document.querySelector("#p2 .box");
     if (p2Box && !document.getElementById("btn-open-custom-p2")) {
       const btn = document.createElement("button");
@@ -31,7 +50,6 @@
       p2Box.appendChild(btn);
     }
 
-    // 2. Karta Organizera na ekranie głównym (pod 4 pierścieniami)
     const cockpit = document.getElementById("fx-new-cockpit");
     if (cockpit && !document.getElementById("fx-organizer-box")) {
       const org = document.createElement("div");
@@ -103,7 +121,6 @@
     if (typeof sv === "function") sv();
     renderOrganizerBox();
   };
-
   window.openCustomPlanModal = function () {
     const old = document.getElementById("fx-custom-plan-modal");
     if (old) old.remove();
@@ -219,6 +236,12 @@
     d.useCustomPlan = true;
     d.dy = 0;
     d.done = true;
+
+    if (!d.clientId) d.clientId = "FORMIX-" + Math.floor(100000 + Math.random() * 900000);
+    if (!d.trialStart) d.trialStart = new Date().toISOString().slice(0, 10);
+    if (!d.s) d.s = 7.5;
+    if (!d.diet) d.diet = { m: 4, likedTags: [], hate: "" };
+    if (typeof ensureClient === "function") ensureClient();
 
     if (typeof sv === "function") sv();
     if (typeof drw === "function") drw();
