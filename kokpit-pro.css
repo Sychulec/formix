@@ -125,3 +125,7 @@ body {
 .fx-ring-pct { font-size: 13px; font-weight: 900; color: #fff; }
 .fx-ring-sub { font-size: 8.5px; color: #94a3b8; }
 .fx-ring-lbl { font-size: 11px; font-weight: 800; color: #fff; margin-top: 5px; display: block; }
+/* Ukryj stare tło oraz stary blok nagłówka nad nowym kokpitem */
+.bg-fixed, .bg-tint { display: none !important; }
+#v-dash > .box:first-of-type { display: none !important; }
+#v-dash { padding-top: 8px !important; }
