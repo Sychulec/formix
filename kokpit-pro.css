@@ -129,3 +129,15 @@ body {
 .bg-fixed, .bg-tint { display: none !important; }
 #v-dash > .box:first-of-type { display: none !important; }
 #v-dash { padding-top: 8px !important; }
+/* Ukrycie starego nagłówka z czapką Mikołaja i śniegu */
+.wrap > .box:first-child,
+#snow-toggle,
+[id*="snow"],
+button[onclick*="snow"] {
+  display: none !important;
+}
+.wrap {
+  max-width: 480px !important;
+  margin: 0 auto !important;
+  padding: 6px 10px 88px !important;
+}
