@@ -11,11 +11,6 @@
     const savedTheme = localStorage.getItem("fx_theme") || "green";
     window.setFxTheme(savedTheme);
 
-    // Ukryj stary nagłówek z ogromnym napisem FORMIX, zostaw resztę działających kart pod spodem
-    Array.from(vDash.children).forEach((el, idx) => {
-      if (idx === 0) el.style.display = "none";
-    });
-
     const wrap = document.createElement("div");
     wrap.id = "fx-new-cockpit";
     wrap.innerHTML = `
@@ -40,6 +35,13 @@
         <div class="fx-ai-bar">
           <input type="text" id="fx-ai-q" placeholder="Zapytaj Agenta (np. co zjeść po treningu?)..." onkeypress="if(event.key==='Enter') sendCockpitAi()" />
           <button type="button" class="fx-ai-send" onclick="sendCockpitAi()">➤</button>
+        </div>
+        <div id="fx-ai-chips-bar" style="display:flex;gap:6px;overflow-x:auto;margin-top:9px;padding-bottom:2px;">
+          <button type="button" class="fx-chip-btn" data-q="Przypomnij mój dzisiejszy plan treningowy">Plan na dziś</button>
+          <button type="button" class="fx-chip-btn" data-q="Ile kalorii, białka, węgli i tłuszczów mi dziś brakuje?">Bilans makro</button>
+          <button type="button" class="fx-chip-btn" data-q="Zaproponuj szybki posiłek pod moje brakujące makro">Posiłek pod makro</button>
+          <button type="button" class="fx-chip-btn" data-q="Oceń moje proporcje i wskaźnik pasa do wzrostu">Ocena proporcji</button>
+          <button type="button" class="fx-chip-btn" data-q="ADD_STEPS">+1000 kroków</button>
         </div>
       </div>
 
@@ -79,6 +81,22 @@
     `;
 
     vDash.insertBefore(wrap, vDash.firstChild);
+
+    wrap.querySelectorAll(".fx-chip-btn").forEach((b) => {
+      b.style.cssText = "flex-shrink:0;background:rgba(15,21,30,0.95);border:1px solid var(--neon-border);color:#fff;font-size:11px;font-weight:700;padding:6px 11px;border-radius:16px;cursor:pointer;";
+      b.onclick = function () {
+        const val = b.getAttribute("data-q");
+        if (val === "ADD_STEPS") {
+          if (typeof addS === "function") addS();
+          syncCockpitData();
+          return;
+        }
+        const inp = document.getElementById("fx-ai-q");
+        if (inp) inp.value = val;
+        window.sendCockpitAi();
+      };
+    });
+
     syncCockpitData();
   }
 
@@ -121,85 +139,6 @@
       .join("");
   }
 
-  window.sendCockpitAi = async function () {
-    const inp = document.getElementById("fx-ai-q");
-    const box = document.getElementById("fx-ai-msg");
-    const q = (inp ? inp.value : "").trim();
-    if (!q || !box) return;
-    inp.value = "";
-    box.innerHTML = `<b class="grn">FORMIX AI:</b> Analizuję Twój plan i makro...`;
-
-    try {
-      const api = typeof API_URL !== "undefined" ? API_URL : "https://" + ["formix-ai-api", "mocop", "workers", "dev"].join(".");
-      const res = await fetch(api, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          mode: "czat",
-          pytanie: q,
-          profil: typeof d !== "undefined" ? { wiek: d.w, waga: d.m, wzrost: d.h, cel: d.goal, kcal: d.k } : {}
-        })
-      });
-      const data = await res.json();
-      const reply = String(data.reply || data.error || "Gotowe!").replace(/\*\*(.*?)\*\*/g, "<b class='grn'>$1</b>");
-      box.innerHTML = `<b class="grn">FORMIX AI:</b> ${reply}`;
-    } catch (e) {
-      box.innerHTML = `<b class="grn">FORMIX AI:</b> Błąd połączenia z serwerem.`;
-    }
-  };
-
-  const origDrw = window.drw;
-  if (typeof origDrw === "function") {
-    window.drw = function () {
-      origDrw.apply(this, arguments);
-      buildNewCockpit();
-      syncCockpitData();
-    };
-  }
-
-  document.addEventListener("DOMContentLoaded", buildNewCockpit);
-  setTimeout(buildNewCockpit, 400);
-})();
-  // Pasek szybkich pytań pod oknem AI (identyczny jak w PRO MAX)
-  function enhanceAiChipsAndNav() {
-    const aiCard = document.querySelector(".fx-ai-card");
-    if (aiCard && !document.getElementById("fx-ai-chips-bar")) {
-      const chips = document.createElement("div");
-      chips.id = "fx-ai-chips-bar";
-      chips.style.cssText = "display:flex;gap:6px;overflow-x:auto;margin-top:9px;padding-bottom:2px;";
-      const qs = [
-        ["Plan na dziś", "Przypomnij mój dzisiejszy plan treningowy"],
-        ["Bilans makro", "Ile kalorii, białka, węgli i tłuszczów mi dziś brakuje?"],
-        ["Posiłek pod makro", "Zaproponuj szybki posiłek pod moje brakujące makro"],
-        ["Ocena proporcji", "Oceń moje proporcje i wskaźnik pasa do wzrostu"],
-        ["+1000 kroków", "ADD_STEPS"]
-      ];
-      chips.innerHTML = qs
-        .map(
-          (q) =>
-            `<button type="button" style="flex-shrink:0;background:rgba(15,21,30,0.95);border:1px solid var(--neon-border);color:#fff;font-size:11px;font-weight:700;padding:6px 11px;border-radius:16px;cursor:pointer;" data-q="${q[1]}">${q[0]}</button>`
-        )
-        .join("");
-      aiCard.appendChild(chips);
-
-      chips.querySelectorAll("button").forEach((b) => {
-        b.onclick = function () {
-          const val = b.getAttribute("data-q");
-          if (val === "ADD_STEPS") {
-            if (typeof addS === "function") addS();
-            syncCockpitData();
-            return;
-          }
-          const inp = document.getElementById("fx-ai-q");
-          if (inp) inp.value = val;
-          window.sendCockpitAi();
-        };
-      });
-    }
-  }
-
-  setTimeout(enhanceAiChipsAndNav, 500);
-  // 1. Dodaj nowoczesne ikony SVG do dolnego menu nawigacji
   function upgradeBottomNavIcons() {
     const NAV_SVGS = {
       "START": '<svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>',
@@ -221,7 +160,6 @@
     });
   }
 
-  // 2. Zakładka DIETA dokładnie w stylu PRO MAX
   function upgradeDietViewToProMax() {
     const vDiet = document.getElementById("v-diet");
     if (!vDiet || typeof d === "undefined") return;
@@ -249,38 +187,15 @@
     const barsHtml = bars
       .map((b) => {
         const pct = Math.min(100, Math.round((b.now / Math.max(1, b.max)) * 100));
-        return `
-          <div style="margin-bottom:9px;">
-            <div class="row" style="font-size:12px;margin-bottom:3px;">
-              <span style="color:#e2e8f0;font-weight:700;">${b.lbl}</span>
-              <b class="grn">${b.now} / ${b.max}${b.u} (${pct}%)</b>
-            </div>
-            <div style="height:7px;background:rgba(255,255,255,0.1);border-radius:6px;overflow:hidden;">
-              <div style="height:100%;width:${pct}%;background:var(--neon);box-shadow:0 0 8px var(--neon);"></div>
-            </div>
-          </div>`;
+        return `<div style="margin-bottom:9px;"><div class="row" style="font-size:12px;margin-bottom:3px;"><span style="color:#e2e8f0;font-weight:700;">${b.lbl}</span><b class="grn">${b.now} / ${b.max}${b.u} (${pct}%)</b></div><div style="height:7px;background:rgba(255,255,255,0.1);border-radius:6px;overflow:hidden;"><div style="height:100%;width:${pct}%;background:var(--neon);"></div></div></div>`;
       })
       .join("");
 
-    topBox.innerHTML = `
-      <div class="row" style="margin-bottom:10px;padding-top:4px;">
-        <button type="button" class="btn2" onclick="tab('dash')">← START</button>
-        <b class="grn" style="font-size:12px;">${pNow >= pMax ? "Cel białka domknięty ✓" : "Bilans dnia na żywo"}</b>
-      </div>
-      <div class="box" style="margin-bottom:12px;">
-        ${barsHtml}
-        <div class="row" style="margin-top:8px;">
-          <span class="sub">Zjedzone posiłki</span>
-          <button type="button" class="btn2" onclick="if(typeof rstF==='function')rstF()">Resetuj dzień</button>
-        </div>
-      </div>
-    `;
+    topBox.innerHTML = `<div class="row" style="margin-bottom:10px;padding-top:4px;"><button type="button" class="btn2" onclick="tab('dash')">← START</button><b class="grn" style="font-size:12px;">${pNow >= pMax ? "Cel białka domknięty ✓" : "Bilans dnia na żywo"}</b></div><div class="box" style="margin-bottom:12px;">${barsHtml}<div class="row" style="margin-top:8px;"><span class="sub">Zjedzone posiłki</span><button type="button" class="btn2" onclick="if(typeof rstF==='function')rstF()">Resetuj dzień</button></div></div>`;
 
     vDiet.querySelectorAll(".box").forEach((box) => {
       const txt = box.innerText || "";
-      if (txt.includes("2. KONTROLA BILANSU I MAKRO")) {
-        box.style.display = "none";
-      }
+      if (txt.includes("2. KONTROLA BILANSU I MAKRO")) box.style.display = "none";
       if (txt.includes("1. CO LUBISZ JEŚĆ?")) {
         const hiddenBody = box.querySelector("[style*='display:none'], [style*='display: none']");
         if (hiddenBody) hiddenBody.style.display = "block";
@@ -288,17 +203,49 @@
     });
   }
 
-  const prevDrwRef = window.drw;
-  if (typeof prevDrwRef === "function") {
+  window.sendCockpitAi = async function () {
+    const inp = document.getElementById("fx-ai-q");
+    const box = document.getElementById("fx-ai-msg");
+    const q = (inp ? inp.value : "").trim();
+    if (!q || !box) return;
+    inp.value = "";
+    box.innerHTML = `<b class="grn">FORMIX AI:</b> Analizuję Twój plan i makro...`;
+
+    try {
+      const api = typeof API_URL !== "undefined" ? API_URL : "https://" + ["formix-ai-api", "mocop", "workers", "dev"].join(".");
+      const res = await fetch(api, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          mode: "czat",
+          pytanie: q,
+          profil: typeof d !== "undefined" ? { wiek: d.w, waga: d.m, wzrost: d.h, cel: d.goal, kcal: d.k } : {}
+        })
+      });
+      const data = await res.json();
+      const reply = String(data.reply || data.error || "Gotowe!").replace(/\*\*(.*?)\*\*/g, "<b class='grn'>$1</b>");
+      box.innerHTML = `<b class="grn">FORMIX AI:</b> ${reply}`;
+    } catch (e) {
+      box.innerHTML = `<b class="grn">FORMIX AI:</b> Błąd połączenia z serwerem.`;
+    }
+  };
+
+  function runAllUpgrades() {
+    buildNewCockpit();
+    syncCockpitData();
+    upgradeBottomNavIcons();
+    upgradeDietViewToProMax();
+  }
+
+  const origDrw = window.drw;
+  if (typeof origDrw === "function") {
     window.drw = function () {
-      prevDrwRef.apply(this, arguments);
-      upgradeBottomNavIcons();
-      upgradeDietViewToProMax();
+      origDrw.apply(this, arguments);
+      runAllUpgrades();
     };
   }
 
-  setTimeout(() => {
-    upgradeBottomNavIcons();
-    upgradeDietViewToProMax();
-  }, 500);
+  runAllUpgrades();
+  document.addEventListener("DOMContentLoaded", runAllUpgrades);
+  setTimeout(runAllUpgrades, 400);
 })();
