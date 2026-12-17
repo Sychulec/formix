@@ -141,3 +141,38 @@ button[onclick*="snow"] {
   margin: 0 auto !important;
   padding: 6px 10px 88px !important;
 }
+#p3 > .box:first-child { display: none !important; }
+
+nav, .nav, .bottom-nav {
+  background: rgba(6, 9, 13, 0.98) !important;
+  border-top: 1px solid var(--neon-border) !important;
+  padding: 6px 2px 8px !important;
+}
+nav button, .nav button, .bottom-nav button {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  font-size: 9px !important;
+  font-weight: 800 !important;
+  position: relative !important;
+}
+nav button svg, .nav button svg, .bottom-nav button svg {
+  width: 18px !important;
+  height: 18px !important;
+  fill: currentColor !important;
+}
+nav button.on, .nav button.on, .bottom-nav button.on {
+  color: var(--neon) !important;
+}
+nav button.on::after, .nav button.on::after, .bottom-nav button.on::after {
+  content: "" !important;
+  position: absolute !important;
+  bottom: -8px !important;
+  width: 50% !important;
+  height: 3px !important;
+  background: var(--neon) !important;
+  border-radius: 3px !important;
+  box-shadow: 0 0 8px var(--neon) !important;
+}
