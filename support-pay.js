@@ -1,6 +1,6 @@
 (function () {
-      const PAYMENT_URL = "https://naffy.io" + "/mocopwppl/formixapppl-yyr";
-  const SUPPORT_EMAIL = "formixapp@wp.pl";
+  const PAYMENT_URL = "https://stripe.com" + "/28E3cvayE4mqaai0Dk0gw00";
+  const SUPPORT_EMAIL = "mocop@wp.pl";
 
   function getClientId() {
     const match = document.body.innerText.match(/FORMIX-\d+/);
