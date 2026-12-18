@@ -9,34 +9,36 @@
   let domyslnaPrzerwa = 45;
   let aktualneCwIdx = 0;
   let planNaZywo = [];
-  let najlepszyGlosPL = null;
+  let lektorPL = null;
 
-  function zaladujNajlepszyGlos() {
+  function wybierzLektora() {
     try {
       const glosy = window.speechSynthesis.getVoices() || [];
       const pl = glosy.filter((g) => (g.lang || '').toLowerCase().includes('pl'));
-      najlepszyGlosPL =
-        pl.find((g) => /google|paulina|zosia|maja|online|natural/i.test(g.name)) ||
-        pl[0] ||
-        null;
+      lektorPL = pl.find((g) => /google|paulina|zosia|maja|online|natural/i.test(g.name)) || pl[0] || null;
     } catch (e) {}
   }
   if (window.speechSynthesis) {
-    zaladujNajlepszyGlos();
-    window.speechSynthesis.onvoiceschanged = zaladujNajlepszyGlos;
+    wybierzLektora();
+    window.speechSynthesis.onvoiceschanged = wybierzLektora;
+  }
+
+  function ustawStatus(txt) {
+    const el = document.getElementById('vc-status-txt');
+    if (el) el.textContent = txt;
   }
 
   function mow(tekst, poZakonczeniu) {
-    ustawStatusGlosowy(tekst);
+    ustawStatus(tekst);
     try {
       window.speechSynthesis.cancel();
-      if (!najlepszyGlosPL) zaladujNajlepszyGlos();
+      if (!lektorPL) wybierzLektora();
       const u = new SpeechSynthesisUtterance(tekst);
       u.lang = 'pl-PL';
-      if (najlepszyGlosPL) u.voice = najlepszyGlosPL;
+      if (lektorPL) u.voice = lektorPL;
       u.volume = 1.0;
-      u.rate = 0.98;
-      u.pitch = 1.02;
+      u.rate = 0.96;
+      u.pitch = 1.0;
       u.onend = () => { if (typeof poZakonczeniu === 'function') poZakonczeniu(); };
       u.onerror = () => { if (typeof poZakonczeniu === 'function') poZakonczeniu(); };
       window.speechSynthesis.speak(u);
@@ -45,43 +47,32 @@
     }
   }
 
-  function ustawStatusGlosowy(msg) {
-    const el = document.getElementById('vc-status-txt');
-    if (el) el.textContent = msg;
-  }
-
-  function otworzZakladkeTrening() {
-    const przyciski = Array.from(document.querySelectorAll('.nav button, nav button'));
-    const btnTr = przyciski.find((b) => /trening/i.test(b.textContent || ''));
-    if (btnTr) btnTr.click();
-  }
-
-  function skanujPlanTreningowy() {
-    const kontener = document.querySelector('#v-trening, #v-train, #p3');
-    if (!kontener) return [];
-    const karty = Array.from(kontener.querySelectorAll('.box, .card, div')).filter((el) => {
-      const cbs = el.querySelectorAll('input[type="checkbox"]');
-      return cbs.length >= 2 && cbs.length <= 6 && !el.querySelector('.box');
-    });
-
+  function skanujPlanZExl() {
+    const exl = document.getElementById('exl');
+    if (!exl) return [];
+    const karty = Array.from(exl.children);
     const wynik = [];
+
     karty.forEach((k) => {
-      const naglowek = k.querySelector('b, strong, h3, h4');
-      const nazwa = naglowek ? naglowek.textContent.trim() : '';
-      if (!nazwa || /rozgrzewka|stoper/i.test(nazwa)) return;
+      const wierszeG4 = Array.from(k.querySelectorAll('.g4'));
+      if (!wierszeG4.length) return;
+      const bEl = k.querySelector('b');
+      const nazwa = bEl ? bEl.textContent.trim() : 'Ćwiczenie';
+      const grnEl = k.querySelector('.grn');
+      const zakres = grnEl ? grnEl.textContent.trim() : '';
 
-      const cbs = Array.from(k.querySelectorAll('input[type="checkbox"]'));
-      const wiersze = cbs.map((cb) => {
-        const row = cb.closest('div') || cb.parentElement;
-        const inputs = row ? Array.from(row.querySelectorAll('input:not([type="checkbox"])')) : [];
+      const serie = wierszeG4.map((w) => {
+        const inputs = Array.from(w.querySelectorAll('input'));
         return {
-          checkbox: cb,
           kgInput: inputs[0] || null,
-          repsInput: inputs[1] || null
+          repsInput: inputs[1] || null,
+          checkbox: inputs[2] || null
         };
-      });
+      }).filter((s) => s.checkbox);
 
-      wynik.push({ element: k, nazwa: nazwa, serie: wiersze });
+      if (serie.length) {
+        wynik.push({ element: k, nazwa: nazwa, zakres: zakres, serie: serie });
+      }
     });
     return wynik;
   }
@@ -94,7 +85,7 @@
     });
   }
 
-  function parsujWynikZGlosu(cmd) {
+  function parsujWynik(cmd) {
     let kg = null;
     let reps = null;
 
@@ -104,7 +95,7 @@
     const mReps = cmd.match(/(\d+)\s*(?:powt|razy|powtórze|powtorze)/);
     if (mReps) reps = mReps[1];
 
-    if (!kg && !reps) {
+    if (kg === null && reps === null) {
       const liczby = cmd.match(/\b\d+(?:[.,]\d+)?\b/g);
       if (liczby && liczby.length >= 2) {
         kg = liczby[0].replace(',', '.');
@@ -117,9 +108,8 @@
     }
     return { kg, reps };
   }
-
-  function zapiszSerieWPlanu(kg, reps) {
-    if (!planNaZywo.length) planNaZywo = skanujPlanTreningowy();
+  function zapiszSerie(kg, reps) {
+    if (!planNaZywo.length) planNaZywo = skanujPlanZExl();
     const cw = planNaZywo[aktualneCwIdx];
     if (!cw) return null;
 
@@ -127,17 +117,15 @@
     if (wolna) {
       if (wolna.kgInput && kg !== null) {
         wolna.kgInput.value = kg;
-        wolna.kgInput.dispatchEvent(new Event('input', { bubbles: true }));
-        wolna.kgInput.dispatchEvent(new Event('change', { bubbles: true }));
+        if (typeof wolna.kgInput.onchange === 'function') wolna.kgInput.onchange();
       }
       if (wolna.repsInput && reps !== null) {
         wolna.repsInput.value = reps;
-        wolna.repsInput.dispatchEvent(new Event('input', { bubbles: true }));
-        wolna.repsInput.dispatchEvent(new Event('change', { bubbles: true }));
+        if (typeof wolna.repsInput.onchange === 'function') wolna.repsInput.onchange();
       }
       wolna.checkbox.checked = true;
-      wolna.checkbox.dispatchEvent(new Event('change', { bubbles: true }));
-      wolna.checkbox.dispatchEvent(new Event('click', { bubbles: true }));
+      if (typeof wolna.checkbox.onchange === 'function') wolna.checkbox.onchange();
+      if (typeof window.spT === 'function') window.spT();
     }
 
     const zrobione = cw.serie.filter((s) => s.checkbox.checked).length;
@@ -146,15 +134,13 @@
     if (zrobione >= razem) {
       aktualneCwIdx += 1;
       podswietlCwiczenie(aktualneCwIdx);
-      const nastepne = planNaZywo[aktualneCwIdx];
-      return nastepne
-        ? { koniecCw: true, nastepne: nastepne }
-        : { koniecTreningu: true };
+      const nast = planNaZywo[aktualneCwIdx];
+      return nast ? { koniecCw: true, nastepne: nast } : { koniecTreningu: true };
     }
     return { koniecCw: false, nrSerii: zrobione + 1, razem: razem, cw: cw };
   }
 
-  function startPrzerwy(sekundy, tekstPoPrzerwie) {
+  function startPrzerwy(sekundy, tekstPo) {
     clearInterval(timerPrzerwy);
     pozostaloSek = sekundy;
     const badge = document.getElementById('vc-timer-badge');
@@ -170,13 +156,13 @@
       if (pozostaloSek <= 0) {
         clearInterval(timerPrzerwy);
         if (badge) badge.style.display = 'none';
-        mow(tekstPoPrzerwie, () => { if (aktywny) nasluchuj(); });
+        mow(tekstPo, () => { if (aktywny) nasluchuj(); });
       }
     }, 1000);
   }
 
-  async function zapytajAgentaGlosowo(tekst) {
-    ustawStatusGlosowy('Pytam Agenta AI: "' + tekst + '"...');
+  async function zapytajAgenta(tekst) {
+    ustawStatus('Pytam Trenera AI: "' + tekst + '"...');
     try {
       const profil = JSON.parse(localStorage.getItem('formix_profile') || '{}');
       const r = await fetch(WORKER_URL, {
@@ -188,13 +174,13 @@
       const odp = (j && j.reply) ? j.reply.replace(/[*#_]/g, '') : 'Zapisano.';
       mow(odp, () => { if (aktywny) nasluchuj(); });
     } catch (e) {
-      mow('Brak internetu. Możesz dalej dyktować serie i przerwy.', () => { if (aktywny) nasluchuj(); });
+      mow('Brak połączenia z siecią. Możesz dalej dyktować serie.', () => { if (aktywny) nasluchuj(); });
     }
   }
 
   function obsluzKomende(raw) {
     const cmd = raw.toLowerCase().trim();
-    ustawStatusGlosowy('Usłyszałem: "' + raw + '"');
+    ustawStatus('Usłyszałem: "' + raw + '"');
 
     if (cmd.includes('stop') || cmd.includes('wyłącz') || cmd.includes('koniec trybu')) {
       zatrzymajAsystenta();
@@ -214,31 +200,31 @@
         const zrobione = cw.serie.filter((s) => s.checkbox.checked).length;
         mow('Teraz robisz: ' + cw.nazwa + ', seria ' + (zrobione + 1) + ' z ' + cw.serie.length + '.', () => { if (aktywny) nasluchuj(); });
       } else {
-        mow('Otwórz zakładkę Trening, abym odczytał Twój plan.', () => { if (aktywny) nasluchuj(); });
+        mow('Nie widzę ćwiczeń na liście.', () => { if (aktywny) nasluchuj(); });
       }
       return;
     }
 
     if (cmd.includes('zrobion') || cmd.includes('gotowe') || cmd.includes('zaliczon') || cmd.includes('seria') || /\d+\s*(kg|kilo|powt)/.test(cmd)) {
-      const { kg, reps } = parsujWynikZGlosu(cmd);
-      const stan = zapiszSerieWPlanu(kg, reps);
-      const infoZapisu = (kg ? kg + ' kilo, ' : '') + (reps ? reps + ' powtórzeń, ' : '');
+      const { kg, reps } = parsujWynik(cmd);
+      const stan = zapiszSerie(kg, reps);
+      const info = (kg !== null ? kg + ' kilo, ' : '') + (reps !== null ? reps + ' powtórzeń, ' : '');
 
       if (!stan) {
-        mow('Zapisano ' + infoZapisu + 'przerwa ' + domyslnaPrzerwa + ' sekund.');
-        startPrzerwy(domyslnaPrzerwa, 'Koniec przerwy! Wchodzisz w kolejną serię.');
+        mow('Zapisano ' + info + 'przerwa ' + domyslnaPrzerwa + ' sekund.');
+        startPrzerwy(domyslnaPrzerwa, 'Koniec przerwy! Kolejna seria.');
         return;
       }
       if (stan.koniecTreningu) {
-        mow('Zapisano ostatnią serię! Cały dzisiejszy trening ukończony. Gratulacje!');
+        mow('Zapisano ostatnią serię! Cały dzisiejszy trening ukończony. Kliknij Zapisz trening na dole ekranu.');
         zatrzymajAsystenta();
         return;
       }
       if (stan.koniecCw) {
-        mow('Zapisano ' + infoZapisu + 'ćwiczenie ukończone! Przerwa ' + domyslnaPrzerwa + ' sekund. Następne: ' + stan.nastepne.nazwa + '.');
+        mow('Zapisano ' + info + 'ćwiczenie ukończone! Przerwa ' + domyslnaPrzerwa + ' sekund. Następne ćwiczenie to: ' + stan.nastepne.nazwa + '.');
         startPrzerwy(domyslnaPrzerwa, 'Koniec przerwy! Zaczynamy pierwsze podejście: ' + stan.nastepne.nazwa + '.');
       } else {
-        mow('Zapisano ' + infoZapisu + 'przerwa ' + domyslnaPrzerwa + ' sekund, start!');
+        mow('Zapisano ' + info + 'przerwa ' + domyslnaPrzerwa + ' sekund, start!');
         startPrzerwy(domyslnaPrzerwa, 'Koniec przerwy! Czas na serię ' + stan.nrSerii + ' z ' + stan.razem + ' w ćwiczeniu ' + stan.cw.nazwa + '.');
       }
       return;
@@ -256,7 +242,7 @@
       return;
     }
 
-    zapytajAgentaGlosowo(raw);
+    zapytajAgenta(raw);
   }
 
   function nasluchuj() {
@@ -288,7 +274,7 @@
     }
     const badge = document.getElementById('vc-timer-badge');
     if (badge) badge.style.display = 'none';
-    ustawStatusGlosowy('Asystent głosowy wyłączony.');
+    ustawStatus('Asystent głosowy wyłączony.');
   }
 
   function uruchomAsystenta() {
@@ -297,10 +283,11 @@
       return;
     }
     aktywny = true;
-    otworzZakladkeTrening();
+    if (typeof window.tab === 'function') window.tab('work');
+    if (typeof window.drw === 'function') window.drw();
 
     setTimeout(() => {
-      planNaZywo = skanujPlanTreningowy();
+      planNaZywo = skanujPlanZExl();
       aktualneCwIdx = planNaZywo.findIndex((c) => c.serie.some((s) => !s.checkbox.checked));
       if (aktualneCwIdx < 0) aktualneCwIdx = 0;
       podswietlCwiczenie(aktualneCwIdx);
@@ -323,7 +310,7 @@
           if (aktywny) nasluchuj();
         });
       }
-    }, 250);
+    }, 200);
   }
 
   function wstawPanelGlosowy() {
