@@ -2,7 +2,6 @@
   const WORKER_URL = 'https://' + ['formix-ai-api', 'mocop', 'workers', 'dev'].join('.');
   const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
 
-  let rozpoznawanie = null;
   let timerPrzerwy = null;
   let pozostaloSek = 0;
   let domyslnaPrzerwa = 45;
@@ -10,6 +9,7 @@
   let planNaZywo = [];
   let lektorPL = null;
   let nasluchujeTeraz = false;
+  let rozpoznawanie = null;
 
   function wybierzLektora() {
     try {
@@ -28,6 +28,14 @@
     if (el) el.textContent = txt;
   }
 
+  function ustawOdznakeStartu(tekst, aktywna) {
+    const badge = document.getElementById('vc-home-badge');
+    if (!badge) return;
+    badge.textContent = tekst;
+    badge.style.color = aktywna ? '#ff4d4d' : '#84ff00';
+    badge.style.borderColor = aktywna ? 'rgba(255,77,77,0.45)' : 'rgba(132,255,0,0.4)';
+  }
+
   function ustawStanPrzycisku(stan) {
     const btn = document.getElementById('btn-voice-coach');
     if (!btn) return;
@@ -36,11 +44,13 @@
       btn.style.background = '#e10606';
       btn.style.color = '#ffffff';
       btn.style.borderColor = '#ff4d4d';
+      ustawOdznakeStartu('• SŁUCHA', true);
     } else {
       btn.textContent = '🎙️ NACIŚNIJ I MÓW (NP. 40 KG 12 POWT.)';
       btn.style.background = 'rgba(132,255,0,0.16)';
       btn.style.color = '#84ff00';
       btn.style.borderColor = '#84ff00';
+      ustawOdznakeStartu('• UŚPIONY', false);
     }
   }
 
@@ -115,7 +125,6 @@
     }
     return { kg, reps };
   }
-
   function zapiszSerie(kg, reps) {
     planNaZywo = skanujPlanZExl();
     aktualneCwIdx = planNaZywo.findIndex((c) => c.serie.some((s) => !s.checkbox.checked));
@@ -158,14 +167,17 @@
       badge.style.display = 'inline-block';
       badge.textContent = 'Przerwa: ' + pozostaloSek + 's';
     }
+    ustawOdznakeStartu('• PRZERWA ' + pozostaloSek + 'S', true);
 
     timerPrzerwy = setInterval(() => {
       pozostaloSek -= 1;
       if (badge) badge.textContent = 'Przerwa: ' + Math.max(0, pozostaloSek) + 's';
+      ustawOdznakeStartu('• PRZERWA ' + Math.max(0, pozostaloSek) + 'S', true);
       if (pozostaloSek === 10) mow('Dziesięć sekund do końca przerwy.');
       if (pozostaloSek <= 0) {
         clearInterval(timerPrzerwy);
         if (badge) badge.style.display = 'none';
+        ustawOdznakeStartu('• UŚPIONY', false);
         mow(tekstPo);
       }
     }, 1000);
@@ -200,23 +212,12 @@
     }
 
     if (cmd.includes('co teraz') || cmd.includes('jakie ćwiczenie') || cmd.includes('start')) {
-      if (typeof window.tab === 'function') window.tab('work');
-      if (typeof window.drw === 'function') window.drw();
-      planNaZywo = skanujPlanZExl();
-      aktualneCwIdx = planNaZywo.findIndex((c) => c.serie.some((s) => !s.checkbox.checked));
-      if (aktualneCwIdx < 0) aktualneCwIdx = 0;
-      podswietlCwiczenie(aktualneCwIdx);
-      const cw = planNaZywo[aktualneCwIdx];
-      if (cw) {
-        const nr = cw.serie.filter((s) => s.checkbox.checked).length + 1;
-        mow('Teraz: ' + cw.nazwa + ', seria ' + nr + ' z ' + cw.serie.length + '. Asystent uśpiony na czas serii.');
-      }
+      otworzTrybTreningowy(true);
       return;
     }
 
     const { kg, reps } = parsujWynik(cmd);
     if (kg !== null || reps !== null || cmd.includes('zrobion') || cmd.includes('gotowe') || cmd.includes('seria')) {
-      if (typeof window.tab === 'function') window.tab('work');
       const stan = zapiszSerie(kg, reps);
       const info = (kg !== null ? kg + ' kilo, ' : '') + (reps !== null ? reps + ' powtórzeń, ' : '');
 
@@ -254,11 +255,10 @@
       return;
     }
 
-    if (typeof window.tab === 'function') window.tab('work');
     window.speechSynthesis.cancel();
     nasluchujeTeraz = true;
     ustawStanPrzycisku('slucha');
-    ustawStatus('Słucham tylko jednej komendy — powiedz np. „40 kilo 12 powtórzeń”...');
+    ustawStatus('Słucham jednej komendy — powiedz np. „40 kilo 12 powtórzeń”...');
 
     try {
       rozpoznawanie = new SpeechRec();
@@ -269,13 +269,12 @@
       rozpoznawanie.onresult = (e) => {
         nasluchujeTeraz = false;
         ustawStanPrzycisku('spi');
-        const tekst = e.results[0][0].transcript;
-        obsluzJednaKomende(tekst);
+        obsluzJednaKomende(e.results[0][0].transcript);
       };
       rozpoznawanie.onerror = () => {
         nasluchujeTeraz = false;
         ustawStanPrzycisku('spi');
-        ustawStatus('Nie usłyszałem komendy — naciśnij przycisk i powiedz wynik jeszcze raz.');
+        ustawStatus('Nie usłyszałem — naciśnij przycisk i powiedz wynik ponownie.');
       };
       rozpoznawanie.onend = () => {
         nasluchujeTeraz = false;
@@ -288,39 +287,84 @@
     }
   }
 
-  function wstawPanelGlosowy() {
-    if (document.getElementById('voice-coach-bar')) return;
+  function otworzTrybTreningowy(czytajNaGlos) {
+    if (typeof window.tab === 'function') window.tab('work');
+    if (typeof window.drw === 'function') window.drw();
 
-    const pigulka = Array.from(document.querySelectorAll('button, span, div')).find(
-      (el) => (el.textContent || '').trim() === 'Plan na dziś'
-    );
-    const wierszPigulek = pigulka ? pigulka.parentElement : null;
-    const kontenerRobota = wierszPigulek ? wierszPigulek.parentElement : document.querySelector('#p3');
-    if (!kontenerRobota) return;
+    setTimeout(() => {
+      planNaZywo = skanujPlanZExl();
+      aktualneCwIdx = planNaZywo.findIndex((c) => c.serie.some((s) => !s.checkbox.checked));
+      if (aktualneCwIdx < 0) aktualneCwIdx = 0;
+      podswietlCwiczenie(aktualneCwIdx);
 
-    const bar = document.createElement('div');
-    bar.id = 'voice-coach-bar';
-    bar.style.cssText = 'margin:8px 0;width:100%;';
-    bar.innerHTML = [
-      '<button type="button" id="btn-voice-coach" style="width:100%;display:flex;align-items:center;justify-content:space-between;padding:9px 14px;border-radius:999px;border:1px solid rgba(132,255,0,0.42);background:#070a0f;color:#e2e8f0;font-weight:700;font-size:12px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,0.45);">',
-      '<span>🎙️ Asystent głosowy • Naciśnij i mów</span>',
-      '<span id="vc-timer-badge" style="padding:2px 8px;border-radius:999px;background:rgba(132,255,0,0.14);color:#84ff00;font-size:10px;font-weight:800;">● UŚPIONY</span>',
-      '</button>',
-      '<div id="vc-status-txt" style="margin-top:5px;font-size:10.5px;color:#94a3b8;text-align:center;">Kliknij po serii i powiedz np. „40 kilo 12 powtórzeń” lub „Co teraz?”.</div>'
-    ].join('');
-
-    if (wierszPigulek) {
-      kontenerRobota.insertBefore(bar, wierszPigulek);
-    } else {
-      kontenerRobota.appendChild(bar);
-    }
-    document.getElementById('btn-voice-coach').addEventListener('click', kliknijMow);
+      const cw = planNaZywo[aktualneCwIdx];
+      if (cw) {
+        const nr = cw.serie.filter((s) => s.checkbox.checked).length + 1;
+        const msg = 'Teraz: ' + cw.nazwa + ', seria ' + nr + ' z ' + cw.serie.length + '. Po serii kliknij Naciśnij i mów.';
+        if (czytajNaGlos) mow(msg);
+        else ustawStatus(msg);
+      }
+    }, 150);
   }
 
+  function zbudujInterfejsGlosowy() {
+    // 1. KARTA NA EKRANIE START (POD ROBOTEM, NAD KAFELKAMI)
+    if (!document.getElementById('vc-home-card')) {
+      const kafelki = Array.from(document.querySelectorAll('#v-dash div, #v-dash button')).find(
+        (el) => /AI FOTO/i.test(el.textContent || '') && el.parentElement && el.parentElement.children.length >= 2
+      );
+      const siatkaKafelkow = kafelki ? kafelki.parentElement : null;
+      const rodzicStart = siatkaKafelkow ? siatkaKafelkow.parentElement : document.getElementById('v-dash');
+
+      if (rodzicStart) {
+        const card = document.createElement('div');
+        card.id = 'vc-home-card';
+        card.style.cssText = 'position:relative;margin:10px 0 12px;padding:15px 16px;border-radius:18px;background:linear-gradient(135deg, rgba(168,85,247,0.16), rgba(14,16,26,0.96));border:1.5px solid rgba(192,132,252,0.75);box-shadow:0 0 18px rgba(168,85,247,0.22);cursor:pointer;display:flex;align-items:center;justify-content:space-between;';
+        card.innerHTML = [
+          '<div>',
+          '<div style="font-size:15px;font-weight:900;letter-spacing:0.6px;color:#ffffff;font-style:italic;">ASYSTENT GŁOSOWY TRENING</div>',
+          '<div style="color:#a855f7;font-weight:900;font-size:15px;margin-top:4px;">»</div>',
+          '</div>',
+          '<div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">',
+          '<span id="vc-home-badge" style="padding:3px 9px;border-radius:999px;background:rgba(10,14,20,0.9);border:1px solid rgba(132,255,0,0.4);color:#84ff00;font-size:10px;font-weight:900;letter-spacing:0.5px;">• UŚPIONY</span>',
+          '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#9333ea" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>',
+          '</div>'
+        ].join('');
+
+        card.addEventListener('click', () => otworzTrybTreningowy(true));
+
+        if (siatkaKafelkow) {
+          rodzicStart.insertBefore(card, siatkaKafelkow);
+        } else {
+          rodzicStart.insertBefore(card, rodzicStart.firstChild);
+        }
+      }
+    }
+
+    // 2. PANEL STEROWANIA GŁOSEM NA EKRANIE TRENING (#v-work)
+    if (!document.getElementById('voice-coach-bar')) {
+      const workView = document.getElementById('v-work');
+      if (workView) {
+        const bar = document.createElement('div');
+        bar.id = 'voice-coach-bar';
+        bar.style.cssText = 'position:sticky;top:0;z-index:50;margin:0 0 10px;padding:10px;border-radius:12px;background:rgba(8,11,17,0.96);border:1px solid rgba(132,255,0,0.45);backdrop-filter:blur(8px);';
+        bar.innerHTML = [
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">',
+          '<button type="button" id="btn-voice-coach" style="flex:1;padding:11px;border-radius:10px;border:1px solid #84ff00;background:rgba(132,255,0,0.16);color:#84ff00;font-weight:900;font-size:12px;cursor:pointer;">🎙️ NACIŚNIJ I MÓW (NP. 40 KG 12 POWT.)</button>',
+          '<span id="vc-timer-badge" style="display:none;padding:9px 10px;border-radius:9px;background:#e10606;color:#fff;font-weight:900;font-size:12px;">Przerwa: 45s</span>',
+          '</div>',
+          '<div id="vc-status-txt" style="margin-top:6px;font-size:11px;color:#cbd5e1;line-height:1.4;">Asystent uśpiony (mikrofon wyłączony). Naciśnij po serii i powiedz np. „40 12” lub „Co teraz?”.</div>'
+        ].join('');
+
+        workView.insertBefore(bar, workView.firstChild);
+        document.getElementById('btn-voice-coach').addEventListener('click', kliknijMow);
+      }
+    }
+  }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', wstawPanelGlosowy);
+    document.addEventListener('DOMContentLoaded', zbudujInterfejsGlosowy);
   } else {
-    wstawPanelGlosowy();
+    zbudujInterfejsGlosowy();
   }
 })();
