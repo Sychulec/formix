@@ -290,23 +290,33 @@
 
   function wstawPanelGlosowy() {
     if (document.getElementById('voice-coach-bar')) return;
-    const cel = document.querySelector('#p3');
-    if (!cel) return;
+
+    const pigulka = Array.from(document.querySelectorAll('button, span, div')).find(
+      (el) => (el.textContent || '').trim() === 'Plan na dziś'
+    );
+    const wierszPigulek = pigulka ? pigulka.parentElement : null;
+    const kontenerRobota = wierszPigulek ? wierszPigulek.parentElement : document.querySelector('#p3');
+    if (!kontenerRobota) return;
 
     const bar = document.createElement('div');
     bar.id = 'voice-coach-bar';
-    bar.style.cssText = 'position:sticky;top:0;z-index:50;margin:0 0 10px;padding:10px;border-radius:12px;background:rgba(8,11,17,0.96);border:1px solid rgba(132,255,0,0.45);backdrop-filter:blur(8px);';
+    bar.style.cssText = 'margin:8px 0;width:100%;';
     bar.innerHTML = [
-      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">',
-      '<button type="button" id="btn-voice-coach" style="flex:1;padding:10px 12px;border-radius:10px;border:1px solid #84ff00;background:rgba(132,255,0,0.16);color:#84ff00;font-weight:800;font-size:12px;cursor:pointer;">🎙️ NACIŚNIJ I MÓW (NP. 40 KG 12 POWT.)</button>',
-      '<span id="vc-timer-badge" style="display:none;padding:8px 10px;border-radius:9px;background:#e10606;color:#fff;font-weight:900;font-size:12px;">Przerwa: 45s</span>',
-      '</div>',
-      '<div id="vc-status-txt" style="margin-top:6px;font-size:11px;color:#cbd5e1;line-height:1.4;">Asystent uśpiony (mikrofon wyłączony). Naciśnij po serii i powiedz np. „40 12” lub „Co teraz?”.</div>'
+      '<button type="button" id="btn-voice-coach" style="width:100%;display:flex;align-items:center;justify-content:space-between;padding:9px 14px;border-radius:999px;border:1px solid rgba(132,255,0,0.42);background:#070a0f;color:#e2e8f0;font-weight:700;font-size:12px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,0.45);">',
+      '<span>🎙️ Asystent głosowy • Naciśnij i mów</span>',
+      '<span id="vc-timer-badge" style="padding:2px 8px;border-radius:999px;background:rgba(132,255,0,0.14);color:#84ff00;font-size:10px;font-weight:800;">● UŚPIONY</span>',
+      '</button>',
+      '<div id="vc-status-txt" style="margin-top:5px;font-size:10.5px;color:#94a3b8;text-align:center;">Kliknij po serii i powiedz np. „40 kilo 12 powtórzeń” lub „Co teraz?”.</div>'
     ].join('');
 
-    cel.insertBefore(bar, cel.firstChild);
+    if (wierszPigulek) {
+      kontenerRobota.insertBefore(bar, wierszPigulek);
+    } else {
+      kontenerRobota.appendChild(bar);
+    }
     document.getElementById('btn-voice-coach').addEventListener('click', kliknijMow);
   }
+
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', wstawPanelGlosowy);
