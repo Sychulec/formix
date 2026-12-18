@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formix Admin Analytics</title>
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: #05070b; color: #f8fafc; padding: 16px; }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid rgba(132,255,0,0.25); }
+    .badge { font-size: 11px; font-weight: 800; letter-spacing: 1.5px; color: #84ff00; text-transform: uppercase; }
+    h1 { margin: 4px 0 0; font-size: 20px; }
+    .btn { background: #84ff00; color: #05070b; border: none; border-radius: 10px; padding: 10px 14px; font-weight: 800; font-size: 12px; cursor: pointer; }
+    .login-box, .card { background: #0c1017; border: 1px solid rgba(132,255,0,0.22); border-radius: 14px; padding: 16px; }
+    input { width: 100%; background: #05070b; border: 1px solid rgba(132,255,0,0.35); color: #fff; padding: 12px; border-radius: 10px; font-size: 14px; margin-bottom: 10px; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+    @media (min-width: 560px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+    .stat-label { font-size: 11px; color: #94a3b8; margin-bottom: 4px; }
+    .stat-val { font-size: 24px; font-weight: 900; color: #84ff00; }
+    .stat-sub { font-size: 10.5px; color: #cbd5e1; margin-top: 2px; }
+    h2 { font-size: 14px; margin: 0 0 10px; color: #e2e8f0; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    th { color: #94a3b8; font-weight: 700; font-size: 11px; }
+    .err { color: #f87171; font-size: 12px; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div>
+        <div class="badge">FORMIX • PANEL WŁAŚCICIELA</div>
+        <h1>Formix Admin Analytics</h1>
+      </div>
+      <button id="btn-refresh" class="btn" style="display:none;">Odśwież</button>
+    </div>
+
+    <div id="login-view" class="login-box">
+      <div class="stat-label">Podaj hasło administratora, aby wczytać statystyki na żywo:</div>
+      <input type="password" id="pass-input" placeholder="Hasło administratora">
+      <button id="btn-login" class="btn" style="width:100%;">Zaloguj do statystyk</button>
+      <div id="login-err" class="err"></div>
+    </div>
+
+    <div id="dash-view" style="display:none;">
+      <div class="grid">
+        <div class="card"><div class="stat-label">Łącznie użytkowników</div><div class="stat-val" id="s-total">0</div><div class="stat-sub">Unikalne urządzenia</div></div>
+        <div class="card"><div class="stat-label">Nowi dzisiaj</div><div class="stat-val" id="s-new">0</div><div class="stat-sub" id="s-today-date">-</div></div>
+        <div class="card"><div class="stat-label">Aktywni dzisiaj</div><div class="stat-val" id="s-active">0</div><div class="stat-sub">Sesje w ostatnich 24h</div></div>
+        <div class="card"><div class="stat-label">Powracający</div><div class="stat-val" id="s-ret">0</div><div class="stat-sub">Wrócili min. 2 dni</div></div>
+        <div class="card"><div class="stat-label">7-dniowe triale</div><div class="stat-val" id="s-trials">0</div><div class="stat-sub">Rozpoczęte testy</div></div>
+        <div class="card"><div class="stat-label">Kraje</div><div class="stat-val" id="s-countries-cnt">0</div><div class="stat-sub">Różne lokalizacje</div></div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px;">
+        <h2>Kraje użytkowników</h2>
+        <table>
+          <thead><tr><th>Kraj</th><th>Liczba użytkowników</th><th>Udział</th></tr></thead>
+          <tbody id="tbl-countries"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>Statystyki dzienne (ostatnie 14 dni)</h2>
+        <table>
+          <thead><tr><th>Data</th><th>Nowi</th><th>Aktywni</th><th>Triale 7-dniowe</th></tr></thead>
+          <tbody id="tbl-daily"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WORKER_URL = 'https://' + ['formix-ai-api', 'mocop', 'workers', 'dev'].join('.');
+    const STORE_KEY = 'formix_admin_secret';
+
+    async function loadStats(secret) {
+      const errEl = document.getElementById('login-err');
+      errEl.textContent = '';
+      try {
+        const res = await fetch(WORKER_URL + '?stats=' + encodeURIComponent(secret));
+        if (!res.ok) throw new Error('Błąd połączenia');
+        const json = await res.json();
+        if (!json.ok || !json.stats) {
+          errEl.textContent = 'Nieprawidłowe hasło administratora.';
+          localStorage.removeItem(STORE_KEY);
+          return;
+        }
+        localStorage.setItem(STORE_KEY, secret);
+        document.getElementById('login-view').style.display = 'none';
+        document.getElementById('dash-view').style.display = 'block';
+        document.getElementById('btn-refresh').style.display = 'inline-block';
+
+        const st = json.stats;
+        const dzis = new Date().toISOString().slice(0, 10);
+        const todayData = (st.daily && st.daily[dzis]) || { newUsers: 0, activeUsers: 0, trials: 0 };
+
+        document.getElementById('s-total').textContent = st.totalUsers || 0;
+        document.getElementById('s-new').textContent = todayData.newUsers || 0;
+        document.getElementById('s-today-date').textContent = dzis;
+        document.getElementById('s-active').textContent = todayData.activeUsers || 0;
+        document.getElementById('s-ret').textContent = st.returningUsers || 0;
+        document.getElementById('s-trials').textContent = st.trialsStarted || 0;
+
+        const krajeArr = Object.entries(st.countries || {}).sort((a, b) => b[1] - a[1]);
+        document.getElementById('s-countries-cnt').textContent = krajeArr.length;
+        const total = Math.max(1, st.totalUsers || 1);
+        const cBody = document.getElementById('tbl-countries');
+        cBody.innerHTML = krajeArr.length
+          ? krajeArr.map(([k, v]) => `<tr><td><b>${k}</b></td><td>${v}</td><td>${Math.round((v / total) * 100)}%</td></tr>`).join('')
+          : '<tr><td colspan="3" style="color:#94a3b8;">Brak danych — wejdź raz na formixapp.pl, aby zapisać pierwszą wizytę.</td></tr>';
+
+        const dniArr = Object.entries(st.daily || {}).sort((a, b) => b[0].localeCompare(a[0])).slice(0, 14);
+        const dBody = document.getElementById('tbl-daily');
+        dBody.innerHTML = dniArr.length
+          ? dniArr.map(([d, v]) => `<tr><td><b>${d}</b></td><td>+${v.newUsers || 0}</td><td>${v.activeUsers || 0}</td><td>${v.trials || 0}</td></tr>`).join('')
+          : '<tr><td colspan="4" style="color:#94a3b8;">Brak zapisanych dni.</td></tr>';
+      } catch (e) {
+        errEl.textContent = 'Nie udało się pobrać danych z serwera.';
+      }
+    }
+
+    document.getElementById('btn-login').addEventListener('click', () => {
+      const val = document.getElementById('pass-input').value.trim();
+      if (val) loadStats(val);
+    });
+    document.getElementById('btn-refresh').addEventListener('click', () => {
+      const saved = localStorage.getItem(STORE_KEY);
+      if (saved) loadStats(saved);
+    });
+
+    const savedSecret = localStorage.getItem(STORE_KEY);
+    if (savedSecret) loadStats(savedSecret);
+  </script>
+</body>
+</html>
